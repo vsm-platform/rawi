@@ -103,6 +103,15 @@ body{background:#0E1024}
 .now{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #EDE3D4;border-radius:20px;padding:12px 14px}
 .now .dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 5px rgba(0,0,0,.05)}
 .wchips{display:flex;flex-wrap:wrap;gap:8px}
+.dest{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dst{position:relative;height:170px;border-radius:22px;overflow:hidden;padding:0;text-align:start;color:#fff;background:#000}
+.dst .art,.dst .art svg{position:absolute;inset:0;width:100%;height:100%}
+.dst .ov{position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(10,10,30,.85))}
+.dst .ct{position:absolute;inset-inline:12px;bottom:10px;display:grid;gap:2px;font-size:12.5px}
+.dst b{font-size:19px}
+.advb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px;border-radius:22px;padding:14px 16px;min-height:0;text-align:start;color:#fff;background:linear-gradient(110deg,#C8452F,#E07A55 55%,#E3A55B)}
+.advb b{display:block;font-size:17px}.advb .small{opacity:.9}
+.advb .go{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;font-size:18px}
 /* ===== الشريط السفلي ===== */
 .tabs button{opacity:.6}
 .tabs button span.bg{display:grid;place-items:center;gap:1px;padding:5px 14px;border-radius:16px}
@@ -152,14 +161,14 @@ body{background:#0E1024}
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import {esc,rnd,scene,dist,keyOf,proj,WIL,LANGS,UI,SEED_STORIES,LC,STAR,LINE,GRAD_DARK} from './data.js';
+import {esc,rnd,scene,dist,keyOf,proj,FOCUS,WIL,LANGS,UI,SEED_STORIES,LC,STAR,LINE,GRAD_DARK} from './data.js';
 import {getStore,track,audioSrc} from './store.js';
 import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store=await getStore();
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('rawi:me:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rawi:me:'+k,JSON.stringify(v))}catch{}}};
 let STORIES=SEED_STORIES, SET={anywhere:true,thr:50,fund:20}, CROWD=null;
-const S={lang:ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),time:'night',tab:'home',mapW:null,cur:0,
+const S={lang:ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),time:'night',tab:'home',mapW:null,cat:'all',cur:0,
  unlocked:ls.get('unlocked',{}),booked:ls.get('booked',{}),code:ls.get('code',null),chat:[],playing:false,prog:0,line:0,timer:null,speaking:false,typing:false};
 const stars=()=>Object.keys(S.unlocked).length;
 const L=k=>UI[k][S.lang]||UI[k].en||UI[k].ar;
@@ -212,24 +221,26 @@ function render(){
    <button data-modal="safety"><span class="ti" style="background:#FBEBD3;color:#8A5414">${ic(I.shield)}</span>${T('السلامة','Safety')}</button>
    <a href="tel:9999"><span class="ti" style="background:#FADADA;color:#A32D2D">${ic(I.phone)}</span>9999</a>
   </div>
+  <button class="advb" data-tab="exp" data-cat="adv"><span><b>${T('مغامرات مع أهل المكان','Adventures with locals')}</b><span class="small">${T('دراجات الرمال في المنترب · المشي إلى كهف مقل','Dune bikes in Al Mintirib · Hike to Muqal cave')}</span></span><span class="go">←</span></button>
   <div class="sec"><h3>${T('حكايات تنتظرك','Stories waiting for you')}</h3><button data-tab="jour">${T('الكل','All')}</button></div>
   <div class="rail">${all.map(x=>`<button class="rc" data-sid="${x.id}">${scene(x.kind,x.ph)}<span class="ov"></span><span class="lk">${S.unlocked[x.id]?'✦':'🔒'} ${esc(x.time)}</span><span class="ct"><b style="font-size:17px">${esc(tr(x.title))}</b><span style="font-size:12px;opacity:.85">${esc(x.teller)} · ${esc(WIL[x.w]?.ar||x.village)}</span></span></button>`).join('')}</div>
   <div class="sec"><h3>${T('الوادي الآن','The wadi now')}</h3><span class="small mut">${CROWD?ago(CROWD.ts):''}</span></div>
   <div class="now"><span class="dot" style="background:${CL().c}"></span><div style="flex:1"><b>${CL().t}</b><div class="small mut">${T('برك وادي بني خالد','Wadi Bani Khalid pools')} · ${CL().d}</div></div></div>
-  <div class="sec"><h3>${T('الولايات السبع','The seven wilayats')}</h3></div>
-  <div class="wchips">${Object.entries(WIL).map(([k,v])=>`<button class="chip" data-wil="${k}">${v.ar}</button>`).join('')}</div>
+  <div class="sec"><h3>${T('وجهتان، حكايات كثيرة','Two destinations, many stories')}</h3></div>
+  <div class="dest">${FOCUS.map(k=>{const xs=all.filter(x=>x.w===k);return `<button class="dst" data-wil="${k}"><span class="art">${scene(k==='wbk'?'wadi':'dunes',k==='wbk'?'morning':'sunset')}</span><span class="ov"></span><span class="ct"><b>${WIL[k].ar}</b><span>${k==='wbk'?T('أودية وأفلاج وكهوف','Wadis, falaj and caves'):T('رمال ونجوم ومغامرات','Sands, stars and adventure')}</span><span class="small">${xs.length} ${T('حكايات','stories')} · ${xs.filter(x=>x.exp?.p).length} ${T('تجارب','experiences')}</span></span></button>`}).join('')}</div>
   <p class="note" style="text-align:center;margin:22px 0 4px">${T('لا تسجيل ولا بيانات شخصية','No sign-up, no personal data')} · ${T('حكايات حقيقية بأصوات أهلها','Real stories, local voices')}</p></div>`;
  }else if(S.tab==='jour'){
   scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><h2>${L('jt')}</h2><span style="opacity:.6;font-size:13px">${pl.length} · ${[...new Set(pl.map(s=>WIL[s.w]?.ar))].join(' ← ')}</span>
   <div class="chips" style="margin-top:12px">${[['hours',T('ساعات','Hours')],['day',T('يوم كامل','Full day')],['night',T('يوم + ليلة في الرمال','Day + desert night')]].map(([k,l])=>`<button class="chip ${S.time===k?'on':''}" data-time="${k}">${l}</button>`).join('')}</div></div>
   ${pl.map((s,i)=>`<button class="card" data-open="${i}" style="height:${i===0?220:180}px">${scene(s.kind,s.ph)}<span class="ov"></span><span class="tm">${esc(s.time)}</span><span class="lk">${S.unlocked[s.id]?'✦':'🔒 '+L('lock')}</span><span class="ct"><span class="who"><span class="av" style="background:${s.tcol}">${esc(s.ini||s.teller?.[0]||'ر')}</span>${esc(s.teller)} · ${esc(s.village)}</span><b style="font-size:20px">${esc(tr(s.title))}</b><span style="font-size:13px;opacity:.85">${esc(s.site)} · ${esc(s.min)}${s.exp?.p?` · ${esc(s.exp.t)} ${s.exp.p} ر.ع`:''}</span></span></button>`).join('')}`;
  }else if(S.tab==='exp'){
-  const xs=all.filter(x=>x.exp?.p);
-  scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><button class="chip" data-tab="home" style="margin-bottom:8px">${T('→ الرئيسية','← Home')}</button><h2>${T('تجارب مع الأهالي','Experiences with locals')}</h2><span style="opacity:.6;font-size:13px">${T('احجز مباشرة مع صاحب الحكاية عبر واتساب','Book directly with the storyteller on WhatsApp')}</span></div>
-  <div style="padding:0 16px">${xs.map(x=>`<div class="xc"><button class="th" data-sid="${x.id}" aria-label="${esc(tr(x.title))}">${scene(x.kind,x.ph)}</button><div class="bd"><b>${esc(x.exp.t)}</b><span class="small mut">${esc(x.teller)} · ${esc(WIL[x.w]?.ar||x.village)} · ${esc(x.exp.d)}</span><span class="small" style="opacity:.8">«${esc(tr(x.title))}»</span><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span class="pr">${x.exp.p} <small style="font-size:12px">ر.ع</small></span><button class="btn2" style="min-height:38px;border-radius:999px;font-size:13px" data-book="${x.id}">${S.booked[x.id]?'✓ ':'💬 '}${T('احجز','Book')}</button></div></div></div>`).join('')}</div>`;
+  const CATS=[['all',T('الكل','All')],['adv',T('مغامرات','Adventure')],['her',T('تراث وطعام','Heritage & food')],['night',T('ليالي الرمال','Desert nights')]],xs=all.filter(x=>x.exp?.p&&(S.cat==='all'||(x.exp.c||'her')===S.cat));
+  scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><button class="chip" data-tab="home" style="margin-bottom:8px">${T('→ الرئيسية','← Home')}</button><h2>${T('تجارب مع الأهالي','Experiences with locals')}</h2><span style="opacity:.6;font-size:13px">${T('احجز مباشرة مع صاحب الحكاية عبر واتساب','Book directly with the storyteller on WhatsApp')}</span>
+  <div class="chips" style="margin-top:12px">${CATS.map(([k,l])=>`<button class="chip ${S.cat===k?'on':''}" data-cat="${k}">${l}</button>`).join('')}</div></div>
+  <div style="padding:0 16px">${xs.map(x=>`<div class="xc"><button class="th" data-sid="${x.id}" aria-label="${esc(tr(x.title))}">${scene(x.kind,x.ph)}</button><div class="bd"><b>${esc(x.exp.t)}</b><span class="small mut">${esc(x.teller)} · ${esc(WIL[x.w]?.ar||x.village)} · ${esc(x.exp.d)}</span><span class="small" style="opacity:.8">«${esc(tr(x.title))}»</span>${x.exp.c==='adv'?`<span class="tg" style="background:#FDE6DC;color:#A8461F;width:max-content">⚡ ${T('مغامرة','Adventure')}</span>`:''}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span class="pr">${x.exp.p} <small style="font-size:12px">ر.ع</small></span><button class="btn2" style="min-height:38px;border-radius:999px;font-size:13px" data-book="${x.id}">${S.booked[x.id]?'✓ ':'💬 '}${T('احجز','Book')}</button></div></div></div>`).join('')}</div>`;
  }else if(S.tab==='map'){
-  scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><button class="chip" data-tab="home" style="margin-bottom:8px">${T('→ الرئيسية','← Home')}</button><h2>${T('خريطة الحكايات','Story map')}</h2><span style="opacity:.6;font-size:13px">${T('شمال الشرقية · اضغط على راوٍ لتسمع حكايته','North Al Sharqiyah · tap a storyteller')}</span></div>
-  <div style="padding:0 16px">${mapSvg(all)}<div class="wchips" style="margin-top:12px">${Object.entries(WIL).map(([k,v])=>`<button class="chip ${S.mapW===k?'on':''}" data-wil="${k}">${v.ar} · ${all.filter(x=>x.w===k).length}</button>`).join('')}</div>
+  scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><button class="chip" data-tab="home" style="margin-bottom:8px">${T('→ الرئيسية','← Home')}</button><h2>${T('خريطة الحكايات','Story map')}</h2><span style="opacity:.6;font-size:13px">${T('بدية ووادي بني خالد · اضغط على راوٍ لتسمع حكايته','Bidiya and Wadi Bani Khalid · tap a storyteller')}</span></div>
+  <div style="padding:0 16px">${mapSvg(all)}<div class="wchips" style="margin-top:12px">${FOCUS.map(k=>[k,WIL[k]]).map(([k,v])=>`<button class="chip ${S.mapW===k?'on':''}" data-wil="${k}">${v.ar} · ${all.filter(x=>x.w===k).length}</button>`).join('')}</div>
   ${S.mapW?`<div style="margin-top:12px">${all.filter(x=>x.w===S.mapW).map(x=>`<button class="now" style="width:100%;margin-bottom:8px;text-align:start" data-sid="${x.id}"><span class="av" style="background:${x.tcol}">${esc(x.ini||x.teller?.[0])}</span><div style="flex:1"><b>${esc(tr(x.title))}</b><div class="small mut">${esc(x.teller)} · ${esc(x.site)}</div></div><span>←</span></button>`).join('')||`<p class="note">${T('لا توجد حكايات منشورة في هذه الولاية بعد. هل تعرف راويًا منها؟','No stories here yet.')}</p>`}</div>`:''}</div>`;
  }else if(S.tab==='story'){
   if(!st){S.tab='jour';return render()}
@@ -238,7 +249,7 @@ function render(){
   const tl=S.lang!=='ar'&&(cur[S.lang]||cur.en);
   scr.innerHTML=`<div class="pl"><button class="back" data-tab="jour">→ ${L('t2')}</button><div class="scene">${scene(s.kind,s.ph)}</div><div class="ctrl">
   <div class="who" style="font-size:14px"><span class="av" style="background:${s.tcol};width:44px;height:44px;font-size:18px">${esc(s.ini||s.teller?.[0])}</span><div><b style="font-size:20px;display:block">${esc(tr(s.title))}</b><span style="opacity:.7">${esc(s.teller)} · ${esc(s.village)}</span></div></div>
-  ${s.safe?`<div class="warn">⚠️ ${L('safety')}</div>`:''}
+  ${s.bike?`<div class="warn">🪖 ${L('bikesafe')}</div>`:s.safe?`<div class="warn">⚠️ ${L('safety')}</div>`:''}
   ${s.w==='wbk'&&CROWD?`<div class="warn" style="background:${['#1F5A4E','#5A4A1F','#5A2238'][CROWD.level]}">${['🟢','🟡','🔴'][CROWD.level]} ${CL().t} · ${ago(CROWD.ts)}</div>`:''}
   <div class="wave ${S.playing||S.speaking?'play':''}">${bars}</div>
   <div class="sub">${S.prog>0?(tl?`<span class="o" dir="rtl">${esc(cur.ar)}</span><span class="t" dir="${LANGS[S.lang].dir}">${esc(tl)}</span>`:`<span class="t">${esc(cur.ar)}</span>`):`<span class="o">${open?'✦ الحكاية كاملة':L('lock')} · ${esc(s.min)}${S.lang!=='ar'?' · '+LANGS[S.lang].n:''}</span>`}</div>
@@ -263,11 +274,11 @@ function chatUpdate(){const el=$('#msgs');if(S.tab==='chat'&&el){el.innerHTML=ms
 function mapSvg(all){
  const pins=all.map(x=>{const[px,py]=proj(x.lat,x.lng);return {x,px,py}});
  const route=plan().map(x=>proj(x.lat,x.lng));
- return `<div class="mapw"><svg direction="ltr" style="direction:ltr" viewBox="0 30 410 260" role="img" aria-label="map"><rect x="0" y="30" width="400" height="260" fill="#F7EFE2"/>
+ return `<div class="mapw"><svg direction="ltr" style="direction:ltr" viewBox="215 150 200 140" role="img" aria-label="map"><rect x="200" y="140" width="230" height="160" fill="#F7EFE2"/>
  <path d="M10,250 C80,220 120,240 180,215 C240,190 300,230 400,205 L400,290 L0,290Z" fill="#EFD9B4" opacity=".7"/><path d="M180,290 C230,250 300,262 400,240 L400,290Z" fill="#E7C08A" opacity=".6"/>
  ${route.length>1?`<path d="${route.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')}" fill="none" stroke="#1FA8A6" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>`:''}
- ${Object.entries(WIL).map(([k,v])=>{const[x,y]=proj(v.lat,v.lng);const on=S.mapW===k;return `<g data-wil="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?9:6}" fill="${on?'#1F2347':'#fff'}" stroke="#1F2347" stroke-width="2"/><text x="${x>340?x+8:x}" y="${y+22}" text-anchor="${x>340?'end':'middle'}" font-size="12.5" font-weight="${on?700:500}" fill="#1F2347">${v.ar}</text></g>`}).join('')}
- ${pins.map(({x,px,py})=>{const j=pins.filter(q=>q.x.w===x.w).indexOf(pins.find(q=>q.x===x)),A=[-125,-55,-165,-15][j%4]*Math.PI/180,ox=Math.cos(A)*30,oy=Math.sin(A)*30;return `<g data-sid="${x.id}" style="cursor:pointer"><line x1="${px}" y1="${py}" x2="${px+ox}" y2="${py+oy}" stroke="${x.tcol||'#1F2347'}" stroke-width="2"/><circle cx="${px+ox}" cy="${py+oy}" r="13" fill="${x.tcol||'#1F2347'}" stroke="#fff" stroke-width="2.5"/><text x="${px+ox}" y="${py+oy+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${esc(x.ini||x.teller?.[0])}</text>${S.unlocked[x.id]?`<circle cx="${px+ox+10}" cy="${py+oy-10}" r="6" fill="#E3A55B"/>`:''}</g>`}).join('')}
+ ${FOCUS.map(k=>[k,WIL[k]]).map(([k,v])=>{const[x,y]=proj(v.lat,v.lng);const on=S.mapW===k;return `<g data-wil="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?5.5:4}" fill="${on?'#1F2347':'#fff'}" stroke="#1F2347" stroke-width="1.5"/><text x="${x>340?x+8:x}" y="${y+22}" text-anchor="${x>340?'end':'middle'}" font-size="9.5" font-weight="${on?700:500}" fill="#1F2347">${v.ar}</text></g>`}).join('')}
+ ${pins.map(({x,px,py})=>{const j=pins.filter(q=>q.x.w===x.w).indexOf(pins.find(q=>q.x===x)),A=[-125,-55,-165,-15][j%4]*Math.PI/180,ox=Math.cos(A)*20,oy=Math.sin(A)*20;return `<g data-sid="${x.id}" style="cursor:pointer"><line x1="${px}" y1="${py}" x2="${px+ox}" y2="${py+oy}" stroke="${x.tcol||'#1F2347'}" stroke-width="2"/><circle cx="${px+ox}" cy="${py+oy}" r="8.5" fill="${x.tcol||'#1F2347'}" stroke="#fff" stroke-width="2.5"/><text x="${px+ox}" y="${py+oy+3.2}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${esc(x.ini||x.teller?.[0])}</text>${S.unlocked[x.id]?`<circle cx="${px+ox+7}" cy="${py+oy-7}" r="4" fill="#E3A55B"/>`:''}</g>`}).join('')}
  </svg></div>`}
 function ago(ts){const m=Math.round((Date.now()-ts)/60000);return m<1?T('الآن','now'):m<60?T(`قبل ${m} د`,`${m} min ago`):T(`قبل ${Math.round(m/60)} س`,`${Math.round(m/60)} h ago`)}
 function sky(pl){
@@ -391,6 +402,7 @@ document.addEventListener('click',e=>{
  if(t.matches('[data-close]'))return closeM();
  if(t.dataset.lang){S.lang=t.dataset.lang;ls.set('lang',S.lang);closeM();return render()}
  if(t.dataset.time){S.time=t.dataset.time;S.cur=0;return render()}
+ if(t.dataset.cat){S.cat=t.dataset.cat;if(t.dataset.tab){S.tab=t.dataset.tab;window.scrollTo(0,0)}return render()}
  if(t.dataset.sid)return openSid(t.dataset.sid);
  if(t.dataset.wil){S.mapW=S.mapW===t.dataset.wil&&S.tab==='map'?null:t.dataset.wil;S.tab='map';return render()}
  if(t.dataset.scan)return openScan(true);

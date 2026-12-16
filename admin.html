@@ -41,7 +41,7 @@ textarea{min-height:90px}
     <div class="w"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="anywhere" style="width:22px;height:22px"> وضع العرض: فتح الحكايات من أي مكان (عطّله في التشغيل الفعلي)</label></div>
     <div class="w"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="demoNumbers" style="width:22px;height:22px"> إظهار أرقام تجريبية في بصيرة</label></div>
     <div><label for="thr">حد الفرصة للمستثمر (زوار)</label><input id="thr" type="number" min="1"></div>
-    <div><label for="fund">حصة الراوي لكل استماع (بيسة)</label><input id="fund" type="number" min="0"></div>
+    <div><label for="fund">حصة الراوي لكل استماع (بيسة)</label><input id="fund" type="number" min="0"></div><div><label for="gov">حصة صندوق الحكايات من كل حجز (%)</label><input id="gov" type="number" min="0" max="50"></div>
    </div><button class="btn" style="margin-top:12px">حفظ الإعدادات</button><span class="small mut" id="setm"></span></form>
    <div class="panel"><h3>رموز QR للطباعة <span class="mut small">ضعها على الخريطة والمواقع</span></h3><button class="btn2" id="mkqr" style="width:100%">إنشاء الرموز</button><div id="qrsheet" style="margin-top:12px"></div></div>
    <div class="panel"><h3>بيانات التجربة</h3><p class="small mut">امسح الأحداث والرادار ورموز المكافأة قبل العرض لتبدأ اللوحة من الصفر.</p><button id="wipe" style="width:100%">مسح بيانات التجربة</button><p class="small" id="wm"></p></div>
@@ -50,7 +50,7 @@ textarea{min-height:90px}
 </main>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <script type="module">
-import {esc,WIL,SEED_STORIES,brand} from './data.js';
+import {esc,WIL,FOCUS,SEED_STORIES,brand} from './data.js';
 import {getStore,audioSrc} from './store.js';
 import {ADMINS,CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
@@ -60,13 +60,13 @@ const isAdmin=()=>store.mode==='local'||(store.user&&ADMINS.map(x=>x.toLowerCase
 function gate(){const ok=isAdmin();$('#gate').hidden=ok;$('#main').hidden=!ok;if(ok){$('#who').textContent=store.mode==='local'?'وضع محلي (بدون Firebase) · لا حاجة لتسجيل الدخول':'مسجّل: '+store.user.email;start()}}
 $('#login').onclick=async()=>{try{await store.signInAdmin();if(!isAdmin())$('#gm').textContent='هذا البريد غير مسجّل كمسؤول. أضفه إلى ADMINS في config.js.';gate()}catch(e){$('#gm').textContent='تعذّر الدخول: '+e.message}};
 $('#logout').onclick=async()=>{await store.signOut();location.reload()};
-let started=false,ST=[],SUB=[],SET={anywhere:true,thr:50,fund:20,demoNumbers:true};
+let started=false,ST=[],SUB=[],SET={anywhere:true,thr:50,fund:20,gov:10,demoNumbers:true};
 function start(){if(started)return;started=true;
  store.watch('stories',a=>{ST=a;drawStories()});
  store.watch('submissions',a=>{SUB=a.filter(x=>x.status==='pending').sort((x,y)=>y.ts-x.ts);drawQueue()});
- store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m};$('#anywhere').checked=!!SET.anywhere;$('#demoNumbers').checked=SET.demoNumbers!==false;$('#thr').value=SET.thr;$('#fund').value=SET.fund});
+ store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m};$('#anywhere').checked=!!SET.anywhere;$('#demoNumbers').checked=SET.demoNumbers!==false;$('#thr').value=SET.thr;$('#fund').value=SET.fund;$('#gov').value=SET.gov??10});
 }
-const wopts=v=>Object.entries(WIL).map(([k,w])=>`<option value="${k}" ${k===v?'selected':''}>${w.ar}</option>`).join('');
+const wopts=v=>Object.entries(WIL).filter(([k])=>FOCUS.includes(k)).map(([k,w])=>`<option value="${k}" ${k===v?'selected':''}>${w.ar}</option>`).join('');
 function drawQueue(){
  $('#qn').textContent=SUB.length+' بانتظار';
  $('#queue').innerHTML=SUB.map(q=>`<form class="q" data-sub="${q.id}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(q.teller)} · ${esc(q.place)}</b><span class="small mut" dir="ltr">${esc(q.phone)}</span></div>
@@ -78,17 +78,18 @@ function drawQueue(){
   <div><label>وقت اليوم</label><select name="ph"><option value="morning">صباح</option><option value="noon">ظهيرة</option><option value="sunset">غروب</option><option value="night">ليل</option></select></div>
   <div><label>خط العرض</label><input name="lat" dir="ltr" inputmode="decimal" placeholder="22.616"></div><div><label>خط الطول</label><input name="lng" dir="ltr" inputmode="decimal" placeholder="59.090"></div>
   <div><label>نطاق الفتح (م)</label><input name="r" type="number" value="300"></div><div><label>الوقت المقترح</label><input name="time" placeholder="8:30"></div>
-  <div><label>التجربة</label><input name="et" value="${esc((q.exp||'').split('·')[0].trim())}"></div><div><label>السعر (ر.ع)</label><input name="ep" type="number" step="0.5" value="3"></div>
+  <div><label>التجربة</label><input name="et" value="${esc((q.exp||'').split('·')[0].trim())}"></div><div><label>السعر (ر.ع)</label><input name="ep" type="number" step="0.5" value="3"></div><div><label>نوع التجربة</label><select name="ec"><option value="her">تراث وطعام</option><option value="adv">مغامرة</option><option value="night">ليالي الرمال</option></select></div>
   </div><div class="acts"><button class="btn2" type="submit">نشر الحكاية</button><button type="button" data-rej="${q.id}">إعادة للراوي</button></div></form>`).join('')||'<p class="mut">لا شيء بانتظار المراجعة. الحكايات تصل من صفحة «الراوي».</p>';
  document.querySelectorAll('audio[data-ref]').forEach(async a=>{a.src=await audioSrc(a.dataset.ref)});
 }
 function drawStories(){
  const pub=ST.filter(s=>!s.draft);$('#sn').textContent=pub.length+' حكاية';
- $('#seedbox').innerHTML=pub.length?'':`<p class="mut">لا توجد حكايات في قاعدة البيانات بعد، والزائر يرى العينات المدمجة.</p><button class="btn" id="seed">تحميل الحكايات الأولية (العينات) لتعديلها</button>`;
+ $('#seedbox').innerHTML=pub.length?`<button class="btn2" id="seedup">تحديث العينات: إضافة المغامرات وحذف ما خارج بدية ووادي بني خالد</button><p class="small mut">لا يمس الصوت أو الواتساب أو الحكايات التي نشرتها من الرواة.</p>`:`<p class="mut">لا توجد حكايات في قاعدة البيانات بعد، والزائر يرى العينات المدمجة.</p><button class="btn" id="seed">تحميل الحكايات الأولية (العينات) لتعديلها</button>`;
  $('#stbl').innerHTML=pub.map(s=>`<tr><td data-l="الحكاية"><b>${esc(s.title?.ar)}</b>${s.hidden?' <span class="tg t-s">مخفية</span>':''}</td><td data-l="الراوي">${esc(s.teller)}</td><td data-l="المكان">${esc(s.site)} · ${WIL[s.w]?.ar||''}</td><td data-l="الصوت">${s.audio?'🎙 حقيقي':'—'}</td>
   <td><div class="acts"><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">رفع صوت<input type="file" accept="audio/*" data-aud="${s.id}" hidden></label><button data-hide="${s.id}">${s.hidden?'إظهار':'إخفاء'}</button><button data-del="${s.id}">حذف</button></div></td></tr>`).join('');
 }
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='seedup'){t.disabled=true;for(const s of SEED_STORIES){const {id,audio,wa,...d}=s;await store.set('stories',id,{...d,order:SEED_STORIES.indexOf(s)},true)}for(const s of ST){if(s.w&&!FOCUS.includes(s.w))await store.del('stories',s.id)}t.textContent='✓ حُدّثت';return}
  if(t.id==='seed'){for(const s of SEED_STORIES){const {id,...d}=s;await store.set('stories',id,{...d,order:SEED_STORIES.indexOf(s)},false)}return}
  if(t.dataset.hide){const s=ST.find(x=>x.id===t.dataset.hide);return store.set('stories',s.id,{hidden:!s.hidden})}
  if(t.dataset.del){if(t.dataset.sure){return store.del('stories',t.dataset.del)}t.dataset.sure=1;t.textContent='تأكيد الحذف؟';t.style.background='#FFDCD0';return}
@@ -101,13 +102,13 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
 document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.aud&&i.files[0]){const f=i.files[0],id=i.dataset.aud;i.closest('label').firstChild.textContent='يرفع…';
  try{const url=await store.upload(`stories/${id}-${Date.now()}.${(f.name.split('.').pop()||'mp3')}`,f);await store.set('stories',id,{audio:url})}catch(err){alert('تعذّر الرفع: '+err.message)}}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
- if(f.id==='setf'){await store.set('settings','main',{anywhere:$('#anywhere').checked,demoNumbers:$('#demoNumbers').checked,thr:+$('#thr').value||50,fund:+$('#fund').value||0});$('#setm').textContent=' ✓ حُفظ';return}
+ if(f.id==='setf'){await store.set('settings','main',{anywhere:$('#anywhere').checked,demoNumbers:$('#demoNumbers').checked,thr:+$('#thr').value||50,fund:+$('#fund').value||0,gov:+$('#gov').value||0});$('#setm').textContent=' ✓ حُفظ';return}
  if(f.dataset.sub){const q=SUB.find(x=>x.id===f.dataset.sub),ar=f.ar.value.split('\n').map(x=>x.trim()).filter(Boolean),en=f.en.value.split('\n').map(x=>x.trim());let more=[];try{more=JSON.parse(f.more.value||'[]')}catch{}
   const w=f.w.value,lines=ar.map((l,i)=>({ar:l,en:en[i]||'',...(more[i]||{}),ar:l}));const cols=['#1FA8A6','#E07A55','#E3A55B','#7A3F78','#1F2347'];
   const words=String(q.teller||'').trim().split(/\s+/);const ini=(words[1]||words[0]||'ر')[0];
   const id='t'+Date.now().toString(36);
   await store.set('stories',id,{site:q.place,w,kind:f.kind.value,ph:f.ph.value,time:f.time.value||'—',teller:q.teller,ini,tcol:cols[ST.length%cols.length],village:WIL[w].ar,min:'',lat:+f.lat.value||WIL[w].lat,lng:+f.lng.value||WIL[w].lng,r:+f.r.value||300,
-   title:{ar:f.title.value.trim()},lines,audio:q.audio,wa:q.phone,exp:f.et.value?{t:f.et.value,d:(q.exp.split('·')[1]||'').trim(),p:+f.ep.value||0}:null,order:ST.length},false);
+   title:{ar:f.title.value.trim()},lines,audio:q.audio,wa:q.phone,exp:f.et.value?{t:f.et.value,d:(q.exp.split('·')[1]||'').trim(),p:+f.ep.value||0,c:f.ec.value}:null,adv:f.ec.value==='adv'?1:0,order:ST.length},false);
   await store.set('submissions',q.id,{status:'published',story:id})}
 });
 async function qrs(){

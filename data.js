@@ -44,8 +44,10 @@ export function scene(kind,ph){
 
 
 export const WIL={ibra:{ar:'إبراء',lat:22.69,lng:58.53},mud:{ar:'المضيبي',lat:22.57,lng:58.12},sin:{ar:'سناو',lat:22.50,lng:58.03},qab:{ar:'القابل',lat:22.57,lng:58.69},bid:{ar:'بدية',lat:22.45,lng:58.80},wbk:{ar:'وادي بني خالد',lat:22.61,lng:59.09},dim:{ar:'دماء والطائيين',lat:22.99,lng:58.72}};
+export const FOCUS=['wbk','bid'];
 export const LANGS={ar:{n:'العربية',dir:'rtl'},en:{n:'English',dir:'ltr'},hi:{n:'हिन्दी',dir:'ltr'},ur:{n:'اردو',dir:'rtl'},ml:{n:'മലയാളം',dir:'ltr'}};
 export const UI={
+ bikesafe:{ar:'الخوذة إلزامية، ولا قيادة بعد الغروب ولا للأطفال دون 16. القيادة مع مدرّب مرخّص فقط. الطوارئ: 9999',en:'Helmet required; no riding after sunset or under 16. Ride only with a licensed guide. Emergency: 9999'},
  hello:{ar:'اسمع الشرقية من أهلها',en:'Hear Sharqiyah from its people',hi:'शरक़िया को उसके लोगों से सुनिए',ur:'شرقیہ کو اس کے لوگوں سے سنیے',ml:'ശർഖിയ അവിടത്തെ ആളുകളിൽ നിന്ന് കേൾക്കൂ'},
  sub:{ar:'حكايات بأصوات أصحابها، مترجمة بلغتك، ثم تجربة معهم',en:'Stories in their own voices, translated for you — then meet the storyteller',hi:'उनकी अपनी आवाज़ में कहानियाँ, आपकी भाषा में — फिर कहानीकार से मिलिए',ur:'انہی کی آواز میں کہانیاں، آپ کی زبان میں — پھر کہانی سنانے والے سے ملیے',ml:'അവരുടെ സ്വന്തം ശബ്ദത്തിൽ കഥകൾ, നിങ്ങളുടെ ഭാഷയിൽ — പിന്നെ കഥ പറയുന്നയാളെ കാണാം'},
  time:{ar:'كم وقتك؟',en:'How much time?',hi:'कितना समय है?',ur:'کتنا وقت ہے؟',ml:'എത്ര സമയം?'},
@@ -67,20 +69,31 @@ export const SEED_STORIES=[
    {ar:'كنا نقسم ماء الفلج بالأثر، كل أسرة لها وقتها بالليل والنهار.',en:'We shared the falaj water by “athar” — every family had its turn, day and night.',hi:'हम फ़लज का पानी "असर" से बाँटते थे — हर परिवार की बारी होती थी, दिन और रात।',ur:'ہم فلج کا پانی "اثر" سے بانٹتے تھے — ہر خاندان کی باری ہوتی تھی، دن اور رات۔',ml:'ഫലജിലെ വെള്ളം "അഥർ" കണക്കിൽ പങ്കിട്ടിരുന്നു — ഓരോ കുടുംബത്തിനും പകലും രാത്രിയും ഊഴം.'},
    {ar:'والنجوم كانت ساعتنا في الليل، نعرف بها متى يجي دورنا.',en:'At night the stars were our clock; they told us when our turn came.',hi:'रात में तारे हमारी घड़ी थे; उन्हीं से पता चलता था कि बारी कब है।',ur:'رات کو ستارے ہماری گھڑی تھے؛ انہی سے پتا چلتا تھا کہ باری کب ہے۔',ml:'രാത്രിയിൽ നക്ഷത്രങ്ങളായിരുന്നു ഞങ്ങളുടെ ഘടികാരം; ഊഴം എപ്പോഴെന്ന് അവ പറഞ്ഞുതന്നു.'},
    {ar:'تعال بيتي بعد السباحة، أسقيك قهوة وأوريك كيف نحسب الأثر.',en:'Come to my house after your swim — I’ll pour you coffee and show you how we count the athar.',hi:'तैरने के बाद मेरे घर आइए, कहवा पिलाऊँगी और दिखाऊँगी कि हम असर कैसे गिनते हैं।',ur:'تیراکی کے بعد میرے گھر آئیں، قہوہ پلاؤں گی اور دکھاؤں گی کہ ہم اثر کیسے گنتے ہیں۔',ml:'നീന്തിക്കഴിഞ്ഞ് വീട്ടിലേക്ക് വരൂ, കാപ്പി തന്ന് അഥർ എങ്ങനെ കണക്കാക്കുന്നുവെന്ന് കാണിച്ചുതരാം.'}],
-  exp:{t:'قهوة وتمر وحساب الأثر',d:'45 دقيقة',p:3},wa:'',listens:0,books:0},
+  exp:{t:'قهوة وتمر وحساب الأثر',d:'45 دقيقة',p:3,c:'her'},wa:'',listens:0,books:0},
  {id:'s2',site:'بيت أم خالد',w:'wbk',kind:'home',ph:'noon',time:'12:30',teller:'أم خالد',ini:'خ',tcol:'#E07A55',village:'وادي بني خالد',min:'1:20',lat:22.56,lng:59.00,r:150,
   title:{ar:'هريس الصبر',en:'Harees of patience',hi:'सब्र का हरीस',ur:'صبر کا ہریس',ml:'ക്ഷമയുടെ ഹരീസ്'},
   lines:[{ar:'الهريس يحتاج صبر، مثل كل شي حلو في الوادي.',en:'Harees needs patience, like every good thing in the wadi.'},{ar:'نطبخه من الفجر على نار هادئة، ونحركه بيد ما تتعب.',en:'We cook it from dawn on a low fire, stirred by a hand that never tires.'},{ar:'الغدا عندنا، والقصص على السفرة.',en:'Lunch is at ours — and the stories come with it.'}],
-  exp:{t:'غداء هريس في بيت أم خالد',d:'ساعة',p:5},listens:0,books:0},
+  exp:{t:'غداء هريس في بيت أم خالد',d:'ساعة',p:5,c:'her'},listens:0,books:0},
  {id:'s3',site:'كثبان رمال الشرقية',w:'bid',kind:'dunes',ph:'sunset',time:'17:00',teller:'أبو حمد',ini:'ح',tcol:'#E3A55B',village:'المنترب، بدية',min:'1:50',lat:22.40,lng:58.82,r:500,
   title:{ar:'الريح تكتب نفس الخط',en:'The wind writes the same line',hi:'हवा वही रेखा लिखती है',ur:'ہوا وہی لکیر لکھتی ہے',ml:'കാറ്റ് ഒരേ വര എഴുതുന്നു'},
   lines:[{ar:'الرمل يتحرك كل يوم، لكن الريح دايمًا تكتب نفس الخط.',en:'The sand moves every day, but the wind always writes the same line.'},{ar:'الحافة الحادة تقول لك من وين تهب الريح، وبها تعرف طريقك.',en:'The sharp crest tells you where the wind comes from — that’s how you find your way.'},{ar:'اطلع معي قبل الغروب، أوريك كيف نقرأ الكثيب.',en:'Come with me before sunset; I’ll show you how we read a dune.'}],
-  exp:{t:'قراءة الكثبان قبل الغروب',d:'ساعة',p:8},listens:0,books:0},
+  exp:{t:'قراءة الكثبان قبل الغروب',d:'ساعة',p:8,c:'her'},listens:0,books:0},
  {id:'s4',site:'مخيم في قلب الرمال',w:'bid',kind:'camp',ph:'night',time:'19:30',teller:'راشد',ini:'ر',tcol:'#7A3F78',village:'بدية',min:'1:40',lat:22.38,lng:58.84,r:300,
   title:{ar:'إذا طلع سهيل',en:'When Suhail rises',hi:'जब सुहैल उगता है',ur:'جب سہیل طلوع ہوتا ہے',ml:'സുഹൈൽ ഉദിക്കുമ്പോൾ'},
   lines:[{ar:'إذا طلع سهيل، برد الليل وطاب السمر.',en:'When Suhail rises, the nights cool and the evening gatherings begin.'},{ar:'أجدادنا عرفوا مواسمهم من النجوم قبل التقاويم.',en:'Our grandfathers knew their seasons from the stars, long before calendars.'},{ar:'الليلة نطفي الأنوار ونعدّ النجوم مع بعض.',en:'Tonight we switch off the lights and count the stars together.'}],
-  exp:{t:'ليلة سهيل: نجوم بلا أضواء',d:'ساعتان',p:10},listens:0,books:0},
- {id:'s5',site:'حارة المنزفة',w:'ibra',kind:'fort',ph:'morning',time:'—',teller:'محمد',ini:'م',tcol:'#1F2347',village:'إبراء',min:'2:00',lat:22.70,lng:58.53,r:250,title:{ar:'بوابات المنزفة',en:'The gates of Al Manzifa'},lines:[{ar:'لكل بوابة في الحارة اسم وقصة.',en:'Every gate in the quarter has a name and a story.'}],exp:{t:'جولة البوابات',d:'45 دقيقة',p:4},listens:0,books:0,extra:1}
+  exp:{t:'ليلة سهيل: نجوم بلا أضواء',d:'ساعتان',p:10,c:'night'},listens:0,books:0},
+ {id:'s6',site:'الدرب إلى كهف مقل',w:'wbk',kind:'wadi',ph:'noon',time:'10:30',teller:'سعيد',ini:'ع',tcol:'#3B9A5B',village:'قرية مقل',min:'1:30',lat:22.625,lng:59.095,r:400,adv:1,safe:1,
+  title:{ar:'الكهف الذي يتنفس',en:'The cave that breathes',hi:'साँस लेती गुफा',ur:'سانس لیتی غار',ml:'ശ്വസിക്കുന്ന ഗുഹ'},
+  lines:[{ar:'من صغري أطلع هذا الدرب مع أبوي، كل حجر فيه يعرفني.',en:'Since I was a boy I climbed this trail with my father; every rock here knows me.',hi:'बचपन से मैं अपने पिता के साथ यह रास्ता चढ़ता हूँ; यहाँ का हर पत्थर मुझे जानता है।',ur:'بچپن سے میں اپنے والد کے ساتھ یہ راستہ چڑھتا ہوں؛ یہاں کا ہر پتھر مجھے جانتا ہے۔',ml:'കുട്ടിക്കാലം മുതൽ അച്ഛനോടൊപ്പം ഈ വഴി കയറുന്നു; ഇവിടത്തെ ഓരോ കല്ലിനും എന്നെ അറിയാം.'},
+   {ar:'كهف مقل بارد حتى في القيظ، كأنه يتنفس من قلب الجبل.',en:'Muqal cave stays cool even in midsummer, as if it breathes from the heart of the mountain.',hi:'मुक़ल गुफा भरी गर्मी में भी ठंडी रहती है, जैसे पहाड़ के दिल से साँस लेती हो।',ur:'مقل غار سخت گرمی میں بھی ٹھنڈی رہتی ہے، جیسے پہاڑ کے دل سے سانس لیتی ہو۔',ml:'കഠിനമായ വേനലിലും മുഖൽ ഗുഹ തണുപ്പാണ്, മലയുടെ ഹൃദയത്തിൽ നിന്ന് ശ്വസിക്കുന്നതുപോലെ.'},
+   {ar:'تعال معي، أعرف وين تحط رجلك ووين ترتاح، والمصباح علي.',en:'Come with me: I know where to step and where to rest — the torch is on me.',hi:'मेरे साथ चलिए: मुझे पता है कहाँ पैर रखना है और कहाँ रुकना है — टॉर्च मेरी ओर से।',ur:'میرے ساتھ چلیے: مجھے معلوم ہے کہاں قدم رکھنا ہے اور کہاں رکنا ہے — ٹارچ میری طرف سے۔',ml:'എന്നോടൊപ്പം വരൂ: എവിടെ കാൽ വെക്കണം, എവിടെ വിശ്രമിക്കണം എന്ന് എനിക്കറിയാം — ടോർച്ച് ഞാൻ തരാം.'}],
+  exp:{t:'مغامرة المشي إلى كهف مقل مع مرشد مكاني',d:'ساعتان',p:6,c:'adv'},listens:0,books:0},
+ {id:'s7',site:'كثبان الشرقية · المنترب',w:'bid',kind:'dunes',ph:'noon',time:'15:30',teller:'حمود',ini:'ح',tcol:'#C8452F',village:'المنترب، بدية',min:'1:20',lat:22.41,lng:58.80,r:600,adv:1,bike:1,
+  title:{ar:'الرمل يعرف عجلاتي',en:'The sand knows my wheels',hi:'रेत मेरे पहियों को जानती है',ur:'ریت میرے پہیوں کو جانتی ہے',ml:'മണലിന് എന്റെ ചക്രങ്ങളെ അറിയാം'},
+  lines:[{ar:'أول دراجة ركبتها كانت لعمي، طحت عشرين مرة قبل ما أفهم الرمل.',en:'My first bike was my uncle’s — I fell twenty times before I understood the sand.',hi:'मेरी पहली बाइक चाचा की थी — रेत को समझने से पहले मैं बीस बार गिरा।',ur:'میری پہلی بائیک چچا کی تھی — ریت کو سمجھنے سے پہلے میں بیس بار گرا۔',ml:'എന്റെ ആദ്യ ബൈക്ക് അമ്മാവന്റേതായിരുന്നു — മണൽ മനസ്സിലാക്കും മുമ്പ് ഇരുപത് തവണ വീണു.'},
+   {ar:'الرمل الناعم يبغى سرعة ثابتة، والحافة الحادة تبغى احترام.',en:'Soft sand wants a steady speed; a sharp crest wants respect.',hi:'नरम रेत को स्थिर गति चाहिए; तीखी चोटी को सम्मान।',ur:'نرم ریت کو مستقل رفتار چاہیے؛ تیز چوٹی کو احترام۔',ml:'മൃദുവായ മണലിന് സ്ഥിരവേഗം വേണം; കൂർത്ത മുകൾഭാഗത്തിന് ബഹുമാനം.'},
+   {ar:'نلبس الخوذة قبل المحرك، ونرجع قبل الغروب. هذي قاعدة المنترب.',en:'Helmet on before the engine, and back before sunset — that’s the Al Mintirib rule.',hi:'इंजन से पहले हेलमेट, और सूर्यास्त से पहले वापसी — यही अल मिंतिरिब का नियम है।',ur:'انجن سے پہلے ہیلمٹ، اور غروب سے پہلے واپسی — یہی المنترب کا اصول ہے۔',ml:'എഞ്ചിന് മുമ്പ് ഹെൽമറ്റ്, സൂര്യാസ്തമയത്തിന് മുമ്പ് മടക്കം — അൽ മിൻതിരിബിന്റെ നിയമം.'}],
+  exp:{t:'مغامرة الدراجات الرملية مع مدرّب من المنترب (خوذة وتدريب)',d:'ساعة ونصف',p:20,c:'adv'},listens:0,books:0},
 ];
 
 export const LC={ar:'ar-SA',en:'en-US',hi:'hi-IN',ur:'ur-PK',ml:'ml-IN'};

@@ -26,6 +26,16 @@
 .feed div{padding:8px 10px;border-radius:10px;background:var(--soft)}
 .ocard{border:2px solid var(--night);border-radius:18px;padding:18px;display:grid;gap:10px}
 .ocard dl{display:grid;grid-template-columns:7em 1fr;gap:6px;margin:0}.ocard dt{color:var(--mut)}.ocard dd{margin:0;font-weight:600}
+.per{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.per button{border-radius:999px;min-height:40px;font-size:14px;background:var(--card);border:1.5px solid var(--line)}
+.per button.on{background:var(--night);color:#fff;border-color:var(--night)}
+.stay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;position:relative;z-index:2}
+.stay div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px}
+.stay b{font:600 24px/1.1 Outfit,Alexandria;margin:2px 0 0}
+.stay span{font-size:12px;color:#C7C4E2}
+.kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k.fund{background:linear-gradient(135deg,#E3F4F1,#FBEBD3);border-color:#D7ECE9}
+.hidep{display:none!important}
 .mbox.wide{max-width:900px;padding:0;max-height:94vh}
 .rep{padding:26px 28px;display:grid;gap:18px;color:var(--ink)}
 .rep .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--night);padding-bottom:14px}
@@ -57,30 +67,32 @@
 <body>
 <header class="top"><div class="in" id="topbar"></div></header>
 <main class="wrap">
- <div class="head"><span class="mut">بصيرة · لوحة المحافظة <span id="mode" class="badge"></span></span><h1 id="h1">الحكايات تحوّل الاستماع إلى دخل للأهالي</h1></div>
- <div class="big"><div class="hero-k"><span class="mut">دخل الأهالي هذا الموسم</span><b id="kinc">—</b><span class="mut" id="kinc2"></span><svg viewBox="10 4 222 112"><defs><linearGradient id="lgx" x1="0" x2="1"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".5" stop-color="#F0B66A"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs><path d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgx)" stroke-width="11" stroke-linecap="round"/></svg></div><div class="kp" id="kp"></div></div>
+ <div class="head"><span class="mut">بصيرة · لوحة المحافظة <span id="mode" class="badge"></span></span><h1 id="h1">من زائر عابر إلى ضيف يبيت، ومن حكاية إلى دخل طوال السنة</h1><p class="mut" style="margin:8px 0 0">المساق الأول: الاقتصاد السياحي الذكي · بدية ووادي بني خالد</p>
+ <div class="per" id="per"><button data-per="all" class="on">الكل</button><button data-per="min">🏛 وزارة التراث والسياحة</button><button data-per="mun">🏗 البلديات</button><button data-per="inv">💼 المستثمرون</button><button data-per="loc">🤝 المجتمع المحلي</button></div></div>
+ <div class="big"><div class="hero-k"><span class="mut">دخل الأهالي هذا الموسم</span><b id="kinc">—</b><span class="mut" id="kinc2"></span><div class="stay" id="stay"></div><svg viewBox="10 4 222 112"><defs><linearGradient id="lgx" x1="0" x2="1"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".5" stop-color="#F0B66A"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs><path d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgx)" stroke-width="11" stroke-linecap="round"/></svg></div><div class="kp" id="kp"></div></div>
  <div class="g2">
   <div class="col">
-   <div class="panel"><h3>خريطة الحكايات <span class="mut small">الولايات السبع · مخطط تقريبي</span></h3><div id="map"></div></div>
-   <div class="panel"><h3>الرواة الأعلى دخلًا <span class="mut small">استماعات · حجوزات · ر.ع</span></h3><div class="rows" id="tellers"></div></div>
-   <div class="panel"><h3>لغات المستمعين</h3><div class="rows" id="langs"></div></div>
+   <div class="panel" data-for="min inv loc"><h3>المواسم: من نشاط موسمي إلى دخل طوال السنة <span class="mut small" id="seasn"></span></h3><div id="season"></div></div>
+   <div class="panel" data-for="inv mun"><h3>خريطة الحكايات <span class="mut small">بدية ووادي بني خالد · مخطط تقريبي</span></h3><div id="map"></div></div>
+   <div class="panel" data-for="loc min"><h3>الرواة الأعلى دخلًا <span class="mut small">استماعات · حجوزات · ر.ع</span></h3><div class="rows" id="tellers"></div></div>
+   <div class="panel" data-for="min inv"><h3>لغات المستمعين</h3><div class="rows" id="langs"></div></div>
   </div>
   <div class="col">
-   <div class="panel"><h3>اسأل بصيرة</h3><form id="bf" style="display:flex;gap:8px"><input id="bq" placeholder="مثال: أي ولاية تحتاج رواة أكثر؟"><button class="btn">اسأل</button></form><p id="bo" style="margin:10px 0 0;white-space:pre-wrap"></p></div>
-   <div class="panel"><h3>رادار الطلب غير الملبّى <span class="mut small">حد الفرصة: <span id="thr"></span> زائرًا</span></h3><div class="rows" id="radar"></div></div>
-   <div class="panel"><h3>آخر الأحداث <span class="mut small" id="crowd"></span></h3><div class="feed" id="feed"></div></div>
+   <div class="panel"><h3>اسأل بصيرة</h3><form id="bf" style="display:flex;gap:8px"><input id="bq" placeholder="مثال: كيف نرفع نسبة المبيت في بدية؟"><button class="btn">اسأل</button></form><p id="bo" style="margin:10px 0 0;white-space:pre-wrap"></p></div>
+   <div class="panel" data-for="all mun inv loc"><h3>رادار الطلب غير الملبّى <span class="mut small">حد الفرصة: <span id="thr"></span> زائرًا</span></h3><div class="rows" id="radar"></div></div>
+   <div class="panel" data-for="mun min"><h3>آخر الأحداث <span class="mut small" id="crowd"></span></h3><div class="feed" id="feed"></div></div>
   </div>
  </div>
 </main>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <script type="module">
-import {esc,proj,WIL,LANGS,SEED_STORIES,KN,KC,brand} from './data.js';
+import {esc,proj,FOCUS,WIL,LANGS,SEED_STORIES,KN,KC,brand} from './data.js';
 import {getStore} from './store.js';
 import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
 $('#topbar').innerHTML=brand('BASIRA')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a class="on" href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`;
 const store=await getStore();
-let R=[],EV=[],RAD=[],ST=SEED_STORIES,SET={thr:50,fund:20,demoNumbers:true},CROWD=null;
+let R=[],EV=[],RAD=[],ST=SEED_STORIES,SET={thr:50,fund:20,gov:10,demoNumbers:true},PER='all',CROWD=null;
 const BASE={listens:3912,books:412,income:2380,plans:540,night:167,tellers:18,langs:{hi:38,ml:24,ur:12,en:15,ar:11}};
 store.watch('events',a=>{EV=a.sort((x,y)=>y.ts-x.ts);draw()});
 store.watch('radar',a=>{RAD=a;draw()});
@@ -96,9 +108,16 @@ function draw(){
  const tellers=new Set(ST.filter(s=>!s.extra).map(s=>s.teller)).size+(demo?b.tellers-4:0);
  $('#kinc').textContent=Math.round(income).toLocaleString('en')+' ر.ع';
  $('#kinc2').textContent=`لـ ${tellers} راويًا من الأهالي، من الحجوزات وحصة الاستماع`;
- $('#kp').innerHTML=[['استماعات',listens.toLocaleString('en')],['حجوزات من الحكايات',books],['تحويل استماع ← حجز',(listens?books/listens*100:0).toFixed(1)+'%'],['خطط تشمل مبيتًا',(plans?Math.round(night/plans*100):0)+'%']].map(([a,v])=>`<div class="k"><span class="small mut">${a}</span><b>${v}</b></div>`).join('');
+ const tm={hours:3,day:9,night:22},pd=P.reduce((a,e)=>a+(tm[e.time]||9),0),pn=P.length;
+ const bd=demo?{n:540,h:540*8.6}:{n:0,h:0},avgH=(bd.h+pd)/((bd.n+pn)||1);
+ const nightPct=plans?Math.round(night/plans*100):0;
+ const bookRev=(demo?b.income:0)+Bk.reduce((s,e)=>s+(+e.price||0),0),fund=Math.round(bookRev*(SET.gov??10)/100);
+ const pre=(demo?1630:0)+L.filter(e=>!e.full).length;
+ $('#stay').innerHTML=`<div><span>ضيوف يبيتون</span><b>${nightPct}%</b><span>من خطط الزوار</span></div><div><span>متوسط البقاء المخطط</span><b>${avgH.toFixed(1)} س</b><span>بدل زيارة عابرة</span></div><div><span>استماع قبل الوصول</span><b>${pre.toLocaleString('en')}</b><span>طلب مسبق على الرحلة</span></div>`;
+ $('#kp').innerHTML=[['استماعات',listens.toLocaleString('en'),''],['حجوزات من الحكايات',books,''],['تحويل استماع ← حجز',(listens?books/listens*100:0).toFixed(1)+'%',''],['مغامرات محجوزة',(demo?96:0)+Bk.filter(e=>ST.find(s=>s.id===e.story)?.adv).length,''],['صندوق الحكايات للمحافظة',fund.toLocaleString('en')+' ر.ع','fund',`${SET.gov??10}% من كل حجز · صيانة المواقع وتدريب الرواة`]].map(([a,v,c,sub])=>`<div class="k ${c}"><span class="small mut">${a}</span><b>${v}</b>${sub?`<span class="small mut">${sub}</span>`:''}</div>`).join('');
+ $('#season').innerHTML=season(demo,bookRev);
  const per=s=>({l:L.filter(e=>e.story===s.id).length,b:Bk.filter(e=>e.story===s.id).length});
- const tl=ST.filter(s=>!s.extra).map(s=>{const p=per(s),f=demo?({s1:[842,71],s2:[511,58],s3:[1290,142],s4:[1269,141]}[s.id]||[0,0]):[0,0];return {s,l:p.l+f[0],b:p.b+f[1],inc:(p.b+f[1])*(s.exp?.p||0)}}).sort((a,c)=>c.inc-a.inc);
+ const tl=ST.filter(s=>!s.extra).map(s=>{const p=per(s),f=demo?({s1:[842,71],s2:[511,58],s3:[1290,142],s4:[1269,141],s6:[430,38],s7:[610,58]}[s.id]||[0,0]):[0,0];return {s,l:p.l+f[0],b:p.b+f[1],inc:(p.b+f[1])*(s.exp?.p||0)}}).sort((a,c)=>c.inc-a.inc);
  const mx=Math.max(1,...tl.map(x=>x.inc));
  $('#tellers').innerHTML=tl.map(x=>`<div class="row" style="grid-template-columns:auto minmax(0,1fr) 5em"><span class="av" style="background:${x.s.tcol||'#6E6A80'}">${esc(x.s.ini||x.s.teller?.[0])}</span><div><b style="font-size:14px">${esc(x.s.teller)}</b> <span class="small mut">· ${esc(x.s.title?.ar)}</span><div class="bar" style="margin-top:4px"><i style="width:${x.inc/mx*100}%"></i></div><span class="small mut">${x.l} استماع · ${x.b} حجز</span></div><b style="font:600 18px Outfit">${x.inc} ر.ع</b></div>`).join('');
  const lg={...b.langs};L.forEach(e=>lg[e.lang]=(lg[e.lang]||0)+1);const tot=Object.values(lg).reduce((a,c)=>a+c,0)||1;
@@ -110,17 +129,33 @@ function draw(){
   {id:'d3',q:'دورات المياه مغلقة يوم الجمعة',w:'wbk',k:'s',n:17,first:D-9*day,last:D-1*36e5,l_ml:6,l_hi:5,l_ar:4,l_en:2,demo:1,samples:['Toilets are closed, where else?','دورات المياه مقفلة اليوم الجمعة']}]:[];
  R=[...RAD,...seedR.filter(d=>!RAD.some(r=>r.q===d.q))].sort((a,c)=>(c.last||0)-(a.last||0)||c.n-a.n);
  $('#thr').textContent=SET.thr||50;
- $('#radar').innerHTML=R.map((r,i)=>{const ok=r.k==='o'&&r.n>=(SET.thr||50);return `<div class="ri"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.q)}</b><span class="tg ${KC[r.k]||'t-o'}">${KN[r.k]||KN.o}</span></div><span class="small mut">${WIL[r.w]?.ar||''} · ${r.n} طلبًا من الزوار</span>${r.k==='o'?`<div class="bar"><i style="width:${Math.min(100,r.n/(SET.thr||50)*100)}%"></i></div>`:''}<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="${ok?'btn2':'btn'}" data-rep="${esc(r.id)}">📄 ${r.k==='o'?(ok?'تقرير الفرصة · جاهزة للمستثمر':'تقرير الفرصة'):r.k==='x'?'تقرير الطلب · للأهالي':'تقرير الفجوة · للبلدية'}</button>${r.k==='x'?'<span class="small mut">↳ تظهر للأهالي في صفحة الراوي</span>':''}</div></div>`}).join('')||'<p class="mut">لا طلبات بعد.</p>';
+ const RK={mun:'s',inv:'o',loc:'x'}[PER],RV=RK?R.filter(r=>r.k===RK):R;
+ $('#radar').innerHTML=RV.map((r,i)=>{const ok=r.k==='o'&&r.n>=(SET.thr||50);return `<div class="ri"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.q)}</b><span class="tg ${KC[r.k]||'t-o'}">${KN[r.k]||KN.o}</span></div><span class="small mut">${WIL[r.w]?.ar||''} · ${r.n} طلبًا من الزوار</span>${r.k==='o'?`<div class="bar"><i style="width:${Math.min(100,r.n/(SET.thr||50)*100)}%"></i></div>`:''}<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="${ok?'btn2':'btn'}" data-rep="${esc(r.id)}">📄 ${r.k==='o'?(ok?'تقرير الفرصة · جاهزة للمستثمر':'تقرير الفرصة'):r.k==='x'?'تقرير الطلب · للأهالي':'تقرير الفجوة · للبلدية'}</button>${r.k==='x'?'<span class="small mut">↳ تظهر للأهالي في صفحة الراوي</span>':''}</div></div>`}).join('')||'<p class="mut">لا طلبات بعد.</p>';
  const txt={plan:e=>`رحلة جديدة (${LANGS[e.lang]?.n||''})`,listen:e=>`استماع: «${nm(e.story)}» (${LANGS[e.lang]?.n||''})`,unlock:e=>`✦ فُتحت «${nm(e.story)}» في مكانها`,unlock_far:e=>`محاولة فتح من بعيد: «${nm(e.story)}»`,book:e=>`حجز تجربة «${nm(e.story)}» (${e.price} ر.ع)`,ask:e=>`سؤال${e.found?'':' بلا جواب'}: «${e.q}»`,code:e=>`رمز مكافأة ${e.code}`,redeem:e=>`استخدام مكافأة ${e.code}`,crowd:e=>`بلاغ زحام: ${['هادئ','متوسط','ممتلئ'][e.level]}`,submit:e=>`حكاية جديدة من ${e.teller} بانتظار المراجعة`};
  $('#feed').innerHTML=EV.slice(0,40).map(e=>`<div><span class="mut small">${new Date(e.ts).toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'})}</span> ${esc((txt[e.type]||(()=>e.type))(e))}</div>`).join('')||'<div class="mut">افتح صفحة الزائر في تبويب آخر وجرّب، وستظهر الأحداث هنا مباشرة.</div>';
  $('#crowd').textContent=CROWD?['🟢 الوادي هادئ','🟡 زحام متوسط','🔴 الموقف ممتلئ'][CROWD.level]:'';
  $('#map').innerHTML=map(tl);
 }
+function season(demo,rev){
+ const M=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+ const before=[100,95,78,48,22,9,7,8,18,52,84,100],after=[108,104,92,70,46,34,31,33,44,72,97,112];
+ const sb=before.reduce((a,c)=>a+c,0),sa=after.reduce((a,c)=>a+c,0),k=(rev||2380)/sa;
+ const W=480,H=190,bw=W/12;
+ const bars=M.map((m,i)=>{const x=(11-i)*bw,hb=before[i]*1.35,ha=after[i]*1.35;return `<rect x="${x+bw*.14}" y="${H-24-hb}" width="${bw*.34}" height="${hb}" rx="3" fill="#D8D2C4"/><rect x="${x+bw*.52}" y="${H-24-ha}" width="${bw*.34}" height="${ha}" rx="3" fill="url(#sg)"/><text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${m}</text>`}).join('');
+ const sumB=[4,5,6,7,8].reduce((a,i)=>a+before[i],0)/sb*100,sumA=[4,5,6,7,8].reduce((a,i)=>a+after[i],0)/sa*100;
+ $('#seasn').textContent=demo?'سيناريو توضيحي':'';
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;direction:ltr" direction="ltr"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E07A55"/><stop offset="1" stop-color="#1FA8A6"/></linearGradient></defs>${bars}</svg>
+ <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:6px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#D8D2C4"></i> قبل: زيارات الشتاء والأعياد</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:linear-gradient(#E07A55,#1FA8A6)"></i> مع راوي: ليالي الرمال، أمسيات الصيف، الاستماع المسبق</span></div>
+ <div class="kp" style="margin-top:12px"><div class="k"><span class="small mut">حصة أشهر الصيف من الدخل (مايو–سبتمبر)</span><b>${sumB.toFixed(0)}% ← ${sumA.toFixed(0)}%</b></div><div class="k"><span class="small mut">أشهر يتجاوز فيها دخل الأهالي ثلث ذروة الشتاء</span><b>${before.filter(v=>v>=34).length} ← ${after.filter(v=>v>=34).length}</b></div></div>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-per]');if(!t)return;PER=t.dataset.per;document.querySelectorAll('[data-per]').forEach(b=>b.classList.toggle('on',b===t));
+ document.querySelectorAll('.panel[data-for]').forEach(p=>p.classList.toggle('hidep',PER!=='all'&&!p.dataset.for.split(' ').includes(PER)));draw()});
 const nm=id=>ST.find(s=>s.id===id)?.title?.ar||id;
-function map(tl){return `<svg viewBox="0 0 440 330" style="width:100%;height:auto;display:block"><defs><radialGradient id="g1"><stop offset="0" stop-color="#E3A55B" stop-opacity=".5"/><stop offset="1" stop-color="#E3A55B" stop-opacity="0"/></radialGradient></defs>
- <path d="M44,150 C60,80 150,40 260,48 C350,55 425,120 418,196 C410,270 330,318 220,312 C120,306 30,250 44,150Z" fill="var(--soft)" stroke="var(--line)"/>
- ${Object.values(WIL).map(v=>{const[x,y]=proj(v.lat,v.lng);return `<circle cx="${x}" cy="${y}" r="4" fill="var(--mut)"/><text x="${x}" y="${y+20}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">${v.ar}</text>`}).join('')}
- ${tl.map(({s,l})=>{const[x,y]=proj(s.lat,s.lng);return `<circle cx="${x}" cy="${y}" r="${10+l/60}" fill="url(#g1)"/><circle cx="${x}" cy="${y}" r="13" fill="${s.tcol||'#6E6A80'}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${esc(s.ini||s.teller?.[0])}</text>`}).join('')}</svg>`}
+function map(tl){return `<svg viewBox="250 160 165 140" style="width:100%;height:auto;display:block;direction:ltr" direction="ltr"><defs><radialGradient id="g1"><stop offset="0" stop-color="#E3A55B" stop-opacity=".5"/><stop offset="1" stop-color="#E3A55B" stop-opacity="0"/></radialGradient></defs>
+ <rect x="250" y="160" width="165" height="140" rx="10" fill="var(--soft)"/>
+ <path d="M250,235 C285,222 320,232 355,220 C380,212 400,222 415,216 L415,300 L250,300Z" fill="#EFD9B4" opacity=".75"/><path d="M250,268 C290,256 340,266 415,250 L415,300 L250,300Z" fill="#E7C08A" opacity=".6"/>
+ ${FOCUS.map(k=>WIL[k]).map(v=>{const[x,y]=proj(v.lat,v.lng);return `<circle cx="${x}" cy="${y}" r="2.5" fill="var(--mut)"/><text x="${x>360?x+6:x}" y="${y-6}" text-anchor="${x>360?'end':'middle'}" font-size="8.5" font-weight="700" fill="currentColor">${v.ar}</text>`}).join('')}
+ ${tl.map(({s,l},i)=>{const j=tl.filter(t=>t.s.w===s.w).findIndex(t=>t.s===s),O=[[-16,-14],[16,-14],[-16,12],[16,12]][j%4],c=proj(s.lat,s.lng),x=(s.w==='bid'?proj(WIL.bid.lat,WIL.bid.lng)[0]:c[0])+O[0],y=(s.w==='bid'?proj(WIL.bid.lat,WIL.bid.lng)[1]+14:c[1])+O[1];return `<circle cx="${x}" cy="${y}" r="${6+l/150}" fill="url(#g1)"/><circle cx="${x}" cy="${y}" r="7" fill="${s.tcol||'#6E6A80'}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+2.6}" text-anchor="middle" font-size="7" fill="#fff" font-weight="700">${esc(s.ini||s.teller?.[0])}</text>`}).join('')}</svg>`}
 
 /* ---------------- تقرير الفرصة ---------------- */
 const OWN={o:{who:'المستثمرون · هيئة تنمية الاستثمار · مكتب المحافظ',steps:['التحقق الميداني من الطلب في موقع الوادي خلال موسمين متتاليين','تحديد أرض مناسبة قريبة من الموقف بالتنسيق مع البلدية','طرح الفرصة في ملتقى الاستثمار مع هذا التقرير','اشتراط توظيف أبناء الولاية وشراكة مع الرواة المحليين','متابعة أثرها في بصيرة بعد التشغيل (تراجع الطلب غير الملبّى)'],spend:15,label:'فرصة استثمارية'},
@@ -187,7 +222,7 @@ $('#modal').onclick=e=>{if(e.target.id==='modal'){$('#modal').classList.remove('
 $('#bf').onsubmit=async e=>{e.preventDefault();const q=$('#bq').value.trim(),o=$('#bo');if(!q)return;
  if(!CLAUDE_ENDPOINT){o.textContent='يعمل بعد ربط Claude (CLAUDE_ENDPOINT في config.js).';return}
  o.textContent='بصيرة تحلل البيانات…';
- const data={kpis:$('#kp').innerText,income:$('#kinc').textContent,radar:RAD.map(r=>({q:r.q,k:r.k,n:r.n,wilayat:WIL[r.w]?.ar})),tellers:$('#tellers').innerText,languages:$('#langs').innerText};
+ const data={scope:'Track 1: Smart tourism economy — Bidiya and Wadi Bani Khalid',stay_and_season:$('#stay').innerText,season:$('#season').innerText,kpis:$('#kp').innerText,income:$('#kinc').textContent,radar:RAD.map(r=>({q:r.q,k:r.k,n:r.n,wilayat:WIL[r.w]?.ar})),tellers:$('#tellers').innerText,languages:$('#langs').innerText};
  try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'basira',q,data})});const j=await r.json();o.textContent=j.answer||'—'}catch{o.textContent='تعذّر الاتصال الآن.'}};
 draw();
 </script>
