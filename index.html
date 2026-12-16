@@ -173,7 +173,8 @@ const S={lang:ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigato
 const stars=()=>Object.keys(S.unlocked).length;
 const L=k=>UI[k][S.lang]||UI[k].en||UI[k].ar;
 const tr=o=>o?.[S.lang]||(S.lang==='ar'?o?.ar:o?.en)||o?.ar||'';
-const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&!s.side&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||tnum(s)<13)).sort((a,b)=>tnum(a)-tnum(b)||(a.order??0)-(b.order??0));
+const soon=s=>s.place&&!s.audio;
+const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&!s.side&&!soon(s)&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||tnum(s)<13)).sort((a,b)=>tnum(a)-tnum(b)||(a.order??0)-(b.order??0));
 const tnum=s=>{const m=String(s.time||'').match(/(\d+):(\d+)/);return m?+m[1]+m[2]/60:99};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 const isAr=()=>S.lang==='ar'||S.lang==='ur';
@@ -195,7 +196,7 @@ store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...
 store.watch('crowd',a=>{const c=a.find(x=>x.id==='wbk');CROWD=c||null;if(S.tab==='chat'||S.tab==='story')render()});
 
 /* ---------------- render ---------------- */
-function openSid(id){if(!plan().some(x=>x.id===id))S.time='night';const i=plan().findIndex(x=>x.id===id);S.cur=Math.max(0,i);S.prog=0;S.line=0;S.tab='story';window.scrollTo(0,0);render()}
+function openSid(id){S.sid=null;if(!plan().some(x=>x.id===id))S.time='night';const i=plan().findIndex(x=>x.id===id);if(i<0)S.sid=id;S.cur=Math.max(0,i);S.prog=0;S.line=0;S.tab='story';window.scrollTo(0,0);render()}
 function top(dark){return `<div class="topbar">${logo(dark)}<div style="display:flex;gap:6px"><button class="pill" data-modal="lang" aria-label="language">${LANGS[S.lang].n}</button><button class="pill st" data-tab="sky">✦ ${stars()}/${plan().length}</button></div></div>`}
 
 function render(){
@@ -204,7 +205,7 @@ function render(){
  const nav=[['home',T('الرئيسية','Home'),ic(I.home)],['jour',L('t2'),ic(I.route)],['chat',T('اسأل راوي','Ask Rawi'),ic(I.chat)],['sky',L('t4'),`<svg viewBox="180 10 40 40" aria-hidden="true"><path d="${STAR}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`]];
  const act=S.tab==='story'?'jour':S.tab==='map'||S.tab==='exp'?'home':S.tab;
  $('#tabs').innerHTML=nav.map(([k,l,svg])=>`<button data-tab="${k}" class="${act===k?'on':''}"><span class="bg">${svg}${l}</span></button>`).join('');
- const pl=plan(),st=pl[S.cur]||pl[0],all=STORIES.filter(x=>!x.extra&&!x.hidden);
+ const pl=plan(),st=(S.sid&&STORIES.find(x=>x.id===S.sid))||pl[S.cur]||pl[0],all=STORIES.filter(x=>!x.extra&&!x.hidden);
  if(S.tab==='home'){
   const nx=all.find(x=>!S.unlocked[x.id])||all[0];
   scr.innerHTML=`${top()}<div class="home">
@@ -223,7 +224,7 @@ function render(){
   </div>
   <button class="advb" data-tab="exp" data-cat="adv"><span><b>${T('مغامرات مع أهل المكان','Adventures with locals')}</b><span class="small">${T('دراجات الرمال في المنترب · المشي إلى كهف مقل','Dune bikes in Al Mintirib · Hike to Muqal cave')}</span></span><span class="go">←</span></button>
   <div class="sec"><h3>${T('حكايات تنتظرك','Stories waiting for you')}</h3><button data-tab="jour">${T('الكل','All')}</button></div>
-  <div class="rail">${all.map(x=>`<button class="rc" data-sid="${x.id}">${scene(x.kind,x.ph)}<span class="ov"></span><span class="lk">${S.unlocked[x.id]?'✦':'🔒'} ${esc(x.time)}</span><span class="ct"><b style="font-size:17px">${esc(tr(x.title))}</b><span style="font-size:12px;opacity:.85">${esc(x.teller)} · ${esc(WIL[x.w]?.ar||x.village)}</span></span></button>`).join('')}</div>
+  <div class="rail">${all.map(x=>`<button class="rc" data-sid="${x.id}">${scene(x.kind,x.ph)}<span class="ov"></span><span class="lk">${soon(x)?'🎙 '+T('حكاية قادمة','Story soon'):(S.unlocked[x.id]?'✦':'🔒')+' '+esc(x.time)}</span><span class="ct"><b style="font-size:17px">${esc(tr(x.title))}</b><span style="font-size:12px;opacity:.85">${esc(x.teller)} · ${esc(WIL[x.w]?.ar||x.village)}</span></span></button>`).join('')}</div>
   <div class="sec"><h3>${T('الوادي الآن','The wadi now')}</h3><span class="small mut">${CROWD?ago(CROWD.ts):''}</span></div>
   <div class="now"><span class="dot" style="background:${CL().c}"></span><div style="flex:1"><b>${CL().t}</b><div class="small mut">${T('برك وادي بني خالد','Wadi Bani Khalid pools')} · ${CL().d}</div></div></div>
   <div class="sec"><h3>${T('وجهتان، حكايات كثيرة','Two destinations, many stories')}</h3></div>
@@ -244,6 +245,13 @@ function render(){
   ${S.mapW?`<div style="margin-top:12px">${all.filter(x=>x.w===S.mapW).map(x=>`<button class="now" style="width:100%;margin-bottom:8px;text-align:start" data-sid="${x.id}"><span class="av" style="background:${x.tcol}">${esc(x.ini||x.teller?.[0])}</span><div style="flex:1"><b>${esc(tr(x.title))}</b><div class="small mut">${esc(x.teller)} · ${esc(x.site)}</div></div><span>←</span></button>`).join('')||`<p class="note">${T('لا توجد حكايات منشورة في هذه الولاية بعد. هل تعرف راويًا منها؟','No stories here yet.')}</p>`}</div>`:''}</div>`;
  }else if(S.tab==='story'){
   if(!st){S.tab='jour';return render()}
+  if(soon(st)){const s=st;scr.innerHTML=`<div class="pl"><button class="back" data-tab="home">→ ${T('الرئيسية','Home')}</button><div class="scene">${scene(s.kind,s.ph)}</div><div class="ctrl">
+   <div><b style="font-size:22px;display:block">${esc(s.site)}</b><span style="opacity:.7">${esc(WIL[s.w]?.ar||'')}</span></div>
+   <p style="margin:0;line-height:1.8;opacity:.9">${esc(s.desc||'')}</p>
+   <div class="warn" style="background:rgba(255,255,255,.08)">🎙 ${T('حكاية هذا المكان بصوت أهله قادمة قريبًا. هل تعرف راويًا من هنا؟ أخبرنا.','The local story for this place is coming soon.')}</div>
+   ${s.exp?.p?`<div class="inv"><b>${esc(s.exp.t)}</b><span class="small" style="opacity:.75">${esc(s.exp.d)} · ${s.exp.p} ر.ع</span><button class="btn2" data-book="${s.id}">💬 ${L('book')}</button></div>`:''}
+   <a class="cta" style="display:grid;place-items:center;text-decoration:none;margin:0" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">🧭 ${T('الطريق إلى المكان','Directions')}</a>
+   <button class="ghost" data-tab="chat" style="border-radius:999px">✦ ${T('اسأل راوي عن هذا المكان','Ask Rawi about this place')}</button></div></div>`;return}
   ensureTr(st);
   const s=st,open=!!S.unlocked[s.id],ln=s.lines||[],cur=ln[Math.min(S.line,ln.length-1)]||{},n=open?ln.length:1;
   const W=rnd(s.id),bars=Array.from({length:42},(_,i)=>`<i class="${i/42<S.prog?'on':''}" style="height:${(25+W()*75).toFixed(0)}%;animation-delay:${(i%7)*.08}s"></i>`).join('');
@@ -257,7 +265,7 @@ function render(){
   <div style="display:flex;align-items:center;gap:12px"><button class="pbtn" id="play" aria-label="play">${S.playing?'❚❚':'▶'}</button><div style="flex:1;font-size:13px;opacity:.75">${s.audio?'🎙 ':''}${open?esc(s.teller):L('unlock')}</div>${open&&'speechSynthesis' in window?`<button id="tts" class="ghost" style="border-radius:999px;font-size:13px;padding:0 12px">${S.speaking?'■':'🔊 '+LANGS[S.lang].n}</button>`:''}</div>
   ${open?'':`<button class="cta" id="scan" style="margin-top:0">⌗ ${L('unlock')}</button>`}
   ${open&&s.exp?.p&&(S.prog>=.99||S.booked[s.id])?`<div class="inv"><b>${esc(s.teller)} ${L('invite')}: ${esc(s.exp.t)}</b><span class="small" style="opacity:.75">${esc(s.exp.d)} · ${s.exp.p} ر.ع</span><button class="btn2" data-book="${s.id}">${S.booked[s.id]?'✓ ':'💬 '}${L('book')}</button></div>`:''}
-  <button class="ghost" data-tab="chat" style="border-radius:999px">✦ ${T('اسأل راوي عن هذا المكان','Ask Rawi about this place')}</button>
+  <div style="display:flex;gap:8px"><button class="ghost" data-tab="chat" style="border-radius:999px;flex:1">✦ ${T('اسأل راوي','Ask Rawi')}</button><a class="ghost" style="border-radius:999px;flex:1;display:grid;place-items:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">🧭 ${T('الطريق','Directions')}</a></div>
   <div style="display:flex;gap:8px"><button class="ghost" style="flex:1" id="prev" ${S.cur===0?'disabled':''}>→</button><button class="ghost" style="flex:1" id="next" ${S.cur>=pl.length-1?'disabled':''}>←</button></div>
   </div></div>`;
  }else if(S.tab==='sky'){scr.innerHTML=sky(pl)}
@@ -347,7 +355,7 @@ function idFromQR(t){try{const u=new URL(t);return u.searchParams.get('s')}catch
 function pos(){return new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{enableHighAccuracy:true,timeout:12000}):no(new Error('no geo')))}
 async function tryUnlock(id){
  const s=STORIES.find(x=>x.id===id);if(!s)return toast('حكاية غير معروفة');
- const i=plan().findIndex(x=>x.id===id);if(i>=0)S.cur=i;S.tab='story';
+ const i=plan().findIndex(x=>x.id===id);S.sid=null;if(i>=0)S.cur=i;else S.sid=id;S.tab='story';
  if(S.unlocked[id]){closeM();return render()}
  let ok=!!SET.anywhere,d=null;
  if(!ok){modal(`<div class="okstar">📍</div><p style="text-align:center">نتحقق من موقعك… · Checking your location…</p>`);
@@ -418,10 +426,10 @@ document.addEventListener('click',e=>{
  if(t.dataset.modal==='safety')return modal(`<div class="okstar">🛟</div><h3 style="text-align:center;font-size:20px">${T('سلامتك أولًا','Safety first')}</h3><p style="line-height:1.8">${L('safety')}</p><a class="cta" href="tel:9999" style="display:grid;place-items:center;text-decoration:none;background:#A32D2D">📞 9999</a><button data-close style="width:100%;margin-top:8px">${T('إغلاق','Close')}</button>`);
  if(t.id==='go'){S.tab='jour';S.cur=0;track('plan',{lang:S.lang,time:S.time,stories:plan().map(s=>s.id)});window.scrollTo(0,0);return render()}
  if(t.dataset.tab){stopAll();if(t.dataset.tab==='map')S.mapW=null;S.tab=t.dataset.tab;window.scrollTo(0,0);return render()}
- if(t.dataset.open!=null){stopAll();S.cur=+t.dataset.open;S.tab='story';S.prog=0;S.line=0;window.scrollTo(0,0);return render()}
+ if(t.dataset.open!=null){stopAll();S.sid=null;S.cur=+t.dataset.open;S.tab='story';S.prog=0;S.line=0;window.scrollTo(0,0);return render()}
  if(t.id==='play')return playToggle();
  if(t.id==='tts')return speak();
- if(t.id==='prev'||t.id==='next'){stopAll();S.cur+=t.id==='next'?1:-1;S.prog=0;S.line=0;return render()}
+ if(t.id==='prev'||t.id==='next'){stopAll();if(S.sid){S.sid=null;S.cur=0}else S.cur+=t.id==='next'?1:-1;S.prog=0;S.line=0;return render()}
  if(t.id==='scan')return openScan();
  if(t.dataset.book){const s=STORIES.find(x=>x.id===t.dataset.book);if(!S.booked[s.id]){S.booked[s.id]=1;ls.set('booked',S.booked);track('book',{story:s.id,price:s.exp.p,lang:S.lang})}
   const msg=encodeURIComponent(`السلام عليكم، سمعت حكاية «${s.title.ar}» في راوي وأرغب في: ${s.exp.t}`);

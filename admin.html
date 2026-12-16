@@ -35,6 +35,27 @@ textarea{min-height:90px}
   <div class="col">
    <div class="panel"><h3>حكايات بانتظار المراجعة <span class="mut small" id="qn"></span></h3><div class="col" id="queue"></div></div>
    <div class="panel"><h3>الحكايات المنشورة <span class="mut small" id="sn"></span></h3><div style="overflow-x:auto"><table class="stack"><thead><tr><th>الحكاية</th><th>الراوي</th><th>المكان</th><th>الصوت</th><th></th></tr></thead><tbody id="stbl"></tbody></table></div><div id="seedbox"></div></div>
+   <form class="panel" id="sitef"><h3 id="sith">إضافة موقع للزوار <span class="mut small">يظهر في الخريطة والرئيسية، وتُضاف حكايته الصوتية لاحقًا</span></h3>
+    <input type="hidden" name="sid"><input type="hidden" name="en"><input type="hidden" name="more">
+    <div class="f2">
+     <div><label>اسم المكان</label><input name="site" required placeholder="عين الصاروج"></div>
+     <div><label>الولاية</label><select name="w" id="sitew"></select></div>
+     <div><label>عنوان الحكاية (اختياري الآن)</label><input name="title" placeholder="يُترك فارغًا حتى تُسجّل"></div>
+     <div><label>اسم الراوي (اختياري)</label><input name="teller"></div>
+     <div><label>نوع المشهد</label><select name="kind"><option value="wadi">وادٍ وماء</option><option value="fort">حصن وتراث</option><option value="home">بيت وقرية</option><option value="dunes">رمال</option><option value="camp">مخيم</option></select></div>
+     <div><label>أفضل وقت</label><select name="ph"><option value="morning">صباحًا</option><option value="noon">ظهرًا/عصرًا</option><option value="sunset">الغروب</option><option value="night">ليلًا</option></select></div>
+     <div><label>الساعة في الرحلة</label><input name="time" placeholder="9:30" dir="ltr"></div>
+     <div><label>نطاق فك القفل (متر)</label><input name="r" type="number" value="300"></div>
+     <div><label>خط العرض</label><input name="lat" dir="ltr" inputmode="decimal" required placeholder="22.616"></div>
+     <div><label>خط الطول</label><input name="lng" dir="ltr" inputmode="decimal" required placeholder="59.090"></div>
+     <div class="w"><label>وصف قصير للزائر</label><input name="desc" required placeholder="عين ماء قديمة يجتمع عندها أهل القرية صباحًا"></div>
+     <div class="w"><label>نص الحكاية بالعربية (اختياري الآن): سطر لكل جملة، ويمكن أن يبدأ بوقته مثل 0:22</label><textarea name="ar"></textarea><button type="button" class="chip" data-tr style="margin-top:6px">ترجم بـ Claude</button></div>
+     <div><label>التجربة (اختياري)</label><input name="et"></div><div><label>المدة</label><input name="ed" placeholder="ساعة"></div>
+     <div><label>السعر (ر.ع)</label><input name="ep" type="number" step="0.5"></div><div><label>نوع التجربة</label><select name="ec"><option value="her">تراث وطعام</option><option value="adv">مغامرة</option><option value="night">ليالي الرمال</option></select></div>
+     <div class="w" style="display:flex;gap:8px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="side" style="width:20px;height:20px"> خارج خطة اليوم (يظهر في الخريطة والرئيسية فقط)</label></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="submit" id="sitesave">حفظ الموقع</button><button type="button" id="sitenew">جديد</button><span class="small mut" id="sitem"></span></div>
+   </form>
   </div>
   <div class="col">
    <form class="panel" id="setf"><h3>الإعدادات</h3><div class="f2">
@@ -67,6 +88,8 @@ function start(){if(started)return;started=true;
  store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m};$('#anywhere').checked=!!SET.anywhere;$('#demoNumbers').checked=SET.demoNumbers!==false;$('#thr').value=SET.thr;$('#fund').value=SET.fund;$('#gov').value=SET.gov??10});
 }
 const wopts=v=>Object.entries(WIL).filter(([k])=>FOCUS.includes(k)).map(([k,w])=>`<option value="${k}" ${k===v?'selected':''}>${w.ar}</option>`).join('');
+setTimeout(()=>{const x=document.getElementById('sitew');if(x)x.innerHTML=wopts('wbk')},0);
+const parseTS=txt=>txt.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(\d{1,2}):(\d{2})\s*[|\-–:]?\s*/);return m?{t:+m[1]*60+ +m[2],x:x.slice(m[0].length)}:{t:null,x}});
 function drawQueue(){
  $('#qn').textContent=SUB.length+' بانتظار';
  $('#queue').innerHTML=SUB.map(q=>`<form class="q" data-sub="${q.id}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(q.teller)} · ${esc(q.place)}</b><span class="small mut" dir="ltr">${esc(q.phone)}</span></div>
@@ -85,10 +108,16 @@ function drawQueue(){
 function drawStories(){
  const pub=ST.filter(s=>!s.draft);$('#sn').textContent=pub.length+' حكاية';
  $('#seedbox').innerHTML=pub.length?`<button class="btn2" id="seedup">تحديث الحكايات النموذجية: المواقع الحقيقية في بدية ووادي بني خالد + الترجمة</button><p class="small mut">يبقى الصوت المرفوع وأرقام الواتساب، ولا يمس الحكايات التي نشرتها من الرواة.</p>`:`<p class="mut">لا توجد حكايات في قاعدة البيانات بعد، والزائر يرى العينات المدمجة.</p><button class="btn" id="seed">تحميل الحكايات الأولية (العينات) لتعديلها</button>`;
- $('#stbl').innerHTML=pub.map(s=>`<tr><td data-l="الحكاية"><b>${esc(s.title?.ar)}</b>${s.hidden?' <span class="tg t-s">مخفية</span>':''}</td><td data-l="الراوي">${esc(s.teller)}</td><td data-l="المكان">${esc(s.site)} · ${WIL[s.w]?.ar||''}</td><td data-l="الصوت">${s.audio?'🎙 حقيقي':'—'}</td>
-  <td><div class="acts"><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">رفع صوت<input type="file" accept="audio/*" data-aud="${s.id}" hidden></label><button data-hide="${s.id}">${s.hidden?'إظهار':'إخفاء'}</button><button data-del="${s.id}">حذف</button></div></td></tr>`).join('');
+ $('#stbl').innerHTML=pub.map(s=>`<tr><td data-l="الحكاية"><b>${esc(s.title?.ar)}</b>${s.hidden?' <span class="tg t-s">مخفية</span>':''}</td><td data-l="الراوي">${esc(s.teller)}</td><td data-l="المكان">${esc(s.site)} · ${WIL[s.w]?.ar||''}</td><td data-l="الصوت">${s.audio?'🎙 حقيقي':s.place?'⏳ موقع بلا حكاية':'—'}</td>
+  <td><div class="acts"><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">رفع صوت<input type="file" accept="audio/*" data-aud="${s.id}" hidden></label><button data-edit="${s.id}">تعديل</button><button data-hide="${s.id}">${s.hidden?'إظهار':'إخفاء'}</button><button data-del="${s.id}">حذف</button></div></td></tr>`).join('');
 }
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='sitenew'){const f=$('#sitef');f.reset();f.sid.value='';$('#sith').firstChild.textContent='إضافة موقع للزوار ';$('#sitem').textContent='';return}
+ if(t.dataset.edit){const s=ST.find(x=>x.id===t.dataset.edit);if(!s)return;const f=$('#sitef');f.reset();
+  f.sid.value=s.id;f.site.value=s.site||'';f.w.value=s.w||'wbk';f.title.value=s.title?.ar||'';f.teller.value=s.teller||'';f.kind.value=s.kind||'wadi';f.ph.value=s.ph||'morning';f.time.value=s.time||'';f.r.value=s.r||300;f.lat.value=s.lat??'';f.lng.value=s.lng??'';f.desc.value=s.desc||'';
+  f.ar.value=(s.lines||[]).map(l=>(l.t!=null?`${Math.floor(l.t/60)}:${String(l.t%60).padStart(2,'0')} `:'')+l.ar).join('\n');f.more.value=JSON.stringify((s.lines||[]).map(({ar,t,...o})=>o));
+  f.et.value=s.exp?.t||'';f.ed.value=s.exp?.d||'';f.ep.value=s.exp?.p||'';f.ec.value=s.exp?.c||'her';f.side.checked=!!s.side;
+  $('#sith').firstChild.textContent='تعديل: '+(s.title?.ar||s.site)+' ';f.scrollIntoView({behavior:'smooth'});return}
  if(t.id==='seedup'){if(!confirm('سيُستبدل نص الحكايات النموذجية بالنسخة الجديدة من المواقع الحقيقية (يبقى الصوت والواتساب). متابعة؟'))return;t.disabled=true;
   for(const s of SEED_STORIES){const old=ST.find(x=>x.id===s.id)||{};const {id,...d}=s;let lines=d.lines;
    if(CLAUDE_ENDPOINT){t.textContent='يترجم «'+s.title.ar+'»…';try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:[s.title.ar,...lines.map(l=>l.ar)]})});const j=await r.json();if(j.lines?.length===lines.length+1){d.title={...j.lines[0],...d.title};lines=lines.map((l,i)=>({...j.lines[i+1],...l}))}}catch{}}
@@ -106,6 +135,16 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
 document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.aud&&i.files[0]){const f=i.files[0],id=i.dataset.aud;i.closest('label').firstChild.textContent='يرفع…';
  try{const url=await store.upload(`stories/${id}-${Date.now()}.${(f.name.split('.').pop()||'mp3')}`,f);await store.set('stories',id,{audio:url})}catch(err){alert('تعذّر الرفع: '+err.message)}}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.getAttribute('id')==='sitef'){const old=ST.find(x=>x.id===f.sid.value)||null,id=old?.id||('p'+Date.now().toString(36));
+  const TS=parseTS(f.ar.value);let more=[];try{more=JSON.parse(f.more.value||'[]')}catch{}
+  const lines=TS.length?TS.map((o,i)=>({...(more[i]||{}),ar:o.x,...(o.t!=null?{t:o.t}:{})})):[{ar:f.desc.value.trim()}];
+  const cols=['#1FA8A6','#E07A55','#E3A55B','#7A3F78','#3B9A5B','#B8752F'],tel=f.teller.value.trim();
+  const d={site:f.site.value.trim(),w:f.w.value,kind:f.kind.value,ph:f.ph.value,time:f.time.value.trim()||'—',r:+f.r.value||300,lat:+f.lat.value,lng:+f.lng.value,desc:f.desc.value.trim(),
+   title:{...(old?.title||{}),ar:f.title.value.trim()||f.site.value.trim()},teller:tel,ini:(tel||f.site.value.trim())[0]||'ر',tcol:old?.tcol||cols[Math.floor(Math.random()*cols.length)],village:WIL[f.w.value]?.ar||'',min:old?.min||'—',
+   lines,exp:f.et.value.trim()?{t:f.et.value.trim(),d:f.ed.value.trim(),p:+f.ep.value||0,c:f.ec.value}:null,adv:f.ec.value==='adv'&&f.et.value.trim()?1:0,side:f.side.checked?1:0,
+   place:old?(old.place||0):1,audio:old?.audio||'',wa:old?.wa||'',listens:old?.listens||0,books:old?.books||0,order:old?.order??ST.length};
+  if(!isFinite(d.lat)||!isFinite(d.lng)||!d.lat){$('#sitem').textContent='أدخل الإحداثيات بشكل صحيح';return}
+  await store.set('stories',id,d,false);$('#sitem').textContent=' ✓ حُفظ «'+d.site+'»';f.sid.value=id;return}
  if(f.id==='setf'){await store.set('settings','main',{anywhere:$('#anywhere').checked,demoNumbers:$('#demoNumbers').checked,thr:+$('#thr').value||50,fund:+$('#fund').value||0,gov:+$('#gov').value||0});$('#setm').textContent=' ✓ حُفظ';return}
  if(f.dataset.sub){const q=SUB.find(x=>x.id===f.dataset.sub),raw=f.ar.value.split('\n').map(x=>x.trim()).filter(Boolean),TS=raw.map(x=>{const m=x.match(/^(\d{1,2}):(\d{2})\s*[|\-–:]?\s*/);return m?{t:+m[1]*60+ +m[2],x:x.slice(m[0].length)}:{t:null,x}}),ar=TS.map(o=>o.x),en=f.en.value.split('\n').map(x=>x.trim());let more=[];try{more=JSON.parse(f.more.value||'[]')}catch{}
   const w=f.w.value,lines=ar.map((l,i)=>({ar:l,en:en[i]||'',...(more[i]||{}),ar:l,...(TS[i].t!=null?{t:TS[i].t}:{})}));const cols=['#1FA8A6','#E07A55','#E3A55B','#7A3F78','#1F2347'];
