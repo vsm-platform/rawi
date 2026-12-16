@@ -7,11 +7,11 @@
 <title>راوي · حكايات الشرقية من أهلها</title>
 <meta name="description" content="اسمع حكايات وادي بني خالد ورمال الشرقية بأصوات أهلها، بلغتك، ثم عِش التجربة معهم.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/rawi.css">
+<link rel="stylesheet" href="rawi.css">
 <style>
 body{background:#0E1024}
 .app{max-width:460px;margin:auto;min-height:100dvh;background:#FBF5EC;position:relative;color:#1F2347;isolation:isolate;overflow:hidden}
@@ -77,9 +77,9 @@ body{background:#0E1024}
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import {esc,rnd,scene,dist,keyOf,WIL,LANGS,UI,SEED_STORIES,LC,STAR,LINE,GRAD_DARK} from './js/data.js';
-import {getStore,track} from './js/store.js';
-import {CLAUDE_ENDPOINT} from './js/config.js';
+import {esc,rnd,scene,dist,keyOf,WIL,LANGS,UI,SEED_STORIES,LC,STAR,LINE,GRAD_DARK} from './data.js';
+import {getStore,track} from './store.js';
+import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store=await getStore();
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('rawi:me:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rawi:me:'+k,JSON.stringify(v))}catch{}}};

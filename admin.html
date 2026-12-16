@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة تحكم راوي</title>
-<link rel="icon" href="assets/icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/rawi.css">
+<link rel="stylesheet" href="rawi.css">
 <style>
 .g2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
 @media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr)}}
@@ -50,15 +50,15 @@ textarea{min-height:90px}
 </main>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <script type="module">
-import {esc,WIL,SEED_STORIES,brand} from './js/data.js';
-import {getStore} from './js/store.js';
-import {ADMINS,CLAUDE_ENDPOINT} from './js/config.js';
+import {esc,WIL,SEED_STORIES,brand} from './data.js';
+import {getStore} from './store.js';
+import {ADMINS,CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
 $('#topbar').innerHTML=brand('ADMIN')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a href="basira.html">بصيرة</a><a class="on" href="admin.html">لوحة التحكم</a></nav>`;
 const store=await getStore();
 const isAdmin=()=>store.mode==='local'||(store.user&&ADMINS.map(x=>x.toLowerCase()).includes((store.user.email||'').toLowerCase()));
 function gate(){const ok=isAdmin();$('#gate').hidden=ok;$('#main').hidden=!ok;if(ok){$('#who').textContent=store.mode==='local'?'وضع محلي (بدون Firebase) · لا حاجة لتسجيل الدخول':'مسجّل: '+store.user.email;start()}}
-$('#login').onclick=async()=>{try{await store.signInAdmin();if(!isAdmin())$('#gm').textContent='هذا البريد غير مسجّل كمسؤول. أضفه إلى ADMINS في js/config.js.';gate()}catch(e){$('#gm').textContent='تعذّر الدخول: '+e.message}};
+$('#login').onclick=async()=>{try{await store.signInAdmin();if(!isAdmin())$('#gm').textContent='هذا البريد غير مسجّل كمسؤول. أضفه إلى ADMINS في config.js.';gate()}catch(e){$('#gm').textContent='تعذّر الدخول: '+e.message}};
 $('#logout').onclick=async()=>{await store.signOut();location.reload()};
 let started=false,ST=[],SUB=[],SET={anywhere:true,thr:50,fund:20,demoNumbers:true};
 function start(){if(started)return;started=true;

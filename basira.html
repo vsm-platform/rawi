@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بصيرة · لوحة راوي للمحافظة</title>
-<link rel="icon" href="assets/icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/rawi.css">
+<link rel="stylesheet" href="rawi.css">
 <style>
 .head h1{font-size:clamp(28px,3.4vw,42px);max-width:24ch}
 .big{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
@@ -49,9 +49,9 @@
 </main>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <script type="module">
-import {esc,proj,WIL,LANGS,SEED_STORIES,KN,KC,brand} from './js/data.js';
-import {getStore} from './js/store.js';
-import {CLAUDE_ENDPOINT} from './js/config.js';
+import {esc,proj,WIL,LANGS,SEED_STORIES,KN,KC,brand} from './data.js';
+import {getStore} from './store.js';
+import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
 $('#topbar').innerHTML=brand('BASIRA')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a class="on" href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`;
 const store=await getStore();
@@ -96,7 +96,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-card]');if
  $('#cp').onclick=()=>navigator.clipboard?.writeText(`فرصة استثمارية: ${r.q}\nالموقع: ${WIL[r.w]?.ar}\nالطلب: ${r.n} زائرًا\nالمصدر: رادار راوي`).then(()=>$('#cp').textContent='✓');$('#cl').onclick=()=>$('#modal').classList.remove('on')}});
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
 $('#bf').onsubmit=async e=>{e.preventDefault();const q=$('#bq').value.trim(),o=$('#bo');if(!q)return;
- if(!CLAUDE_ENDPOINT){o.textContent='يعمل بعد ربط Claude (CLAUDE_ENDPOINT في js/config.js).';return}
+ if(!CLAUDE_ENDPOINT){o.textContent='يعمل بعد ربط Claude (CLAUDE_ENDPOINT في config.js).';return}
  o.textContent='بصيرة تحلل البيانات…';
  const data={kpis:$('#kp').innerText,income:$('#kinc').textContent,radar:RAD.map(r=>({q:r.q,k:r.k,n:r.n,wilayat:WIL[r.w]?.ar})),tellers:$('#tellers').innerText,languages:$('#langs').innerText};
  try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'basira',q,data})});const j=await r.json();o.textContent=j.answer||'—'}catch{o.textContent='تعذّر الاتصال الآن.'}};

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راوي · للأهالي</title>
-<link rel="icon" href="assets/icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/rawi.css">
+<link rel="stylesheet" href="rawi.css">
 <style>
 .wrap{max-width:640px}
 .hero{background:var(--deep);color:#fff;border-radius:26px;padding:22px}
@@ -42,8 +42,8 @@
  <div class="panel"><h3>حكاياتي <span class="mut small" id="me"></span></h3><div class="rows" id="mine"></div></div>
 </main>
 <script type="module">
-import {esc,keyOf,WIL,brand,SEED_STORIES} from './js/data.js';
-import {getStore,track} from './js/store.js';
+import {esc,keyOf,WIL,brand,SEED_STORIES} from './data.js';
+import {getStore,track} from './store.js';
 const $=s=>document.querySelector(s);
 $('#topbar').innerHTML=brand('للأهالي')+`<nav><a href="index.html">الزائر</a><a class="on" href="teller.html">الراوي</a><a href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`;
 const store=await getStore();

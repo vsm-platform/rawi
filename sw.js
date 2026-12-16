@@ -1,6 +1,6 @@
 // يحفظ صفحة الزائر وملفاتها لتعمل دون إنترنت في الوادي والرمال
-const C='rawi-v1';
-const CORE=['./','./index.html','./css/rawi.css','./js/data.js','./js/store.js','./js/config.js','./manifest.webmanifest','./assets/icon-192.png','./assets/symbol.svg'];
+const C='rawi-v2';
+const CORE=['./','./index.html','./rawi.css','./data.js','./store.js','./config.js','./manifest.webmanifest','./icon-192.png','./symbol.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
