@@ -12,7 +12,7 @@ export const FIREBASE_CONFIG = {
 };
 
 // 2) رابط وظيفة Claude بعد نشرها (functions/index.js). اتركه فارغًا لاستخدام الإجابات المحاكاة.
-export const CLAUDE_ENDPOINT = "";
+export const CLAUDE_ENDPOINT = "https://rawi.nshplan11.workers.dev/";
 
 // 3) بريد المسؤولين المسموح لهم بدخول لوحة التحكم (بحساب Google).
-export const ADMINS = ["your.email@gmail.com"];
+export const ADMINS = ["nshplan11@gmail.com"];
