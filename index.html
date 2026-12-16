@@ -314,7 +314,7 @@ async function playToggle(){
  const s=plan()[S.cur],open=!!S.unlocked[s.id],n=open?s.lines.length:1;
  if(s.audio){
   if(!AU||AU.dataset.id!==s.id){if(AU)AU.pause();AU=new Audio(await audioSrc(s.audio));AU.dataset.id=s.id;
-   AU.ontimeupdate=()=>{if(!isFinite(AU.duration))return;S.prog=Math.min(1,AU.currentTime/AU.duration);S.line=Math.min(s.lines.length-1,Math.floor(S.prog*s.lines.length));if(!open&&S.prog>=1/s.lines.length){AU.pause();S.playing=false}render()};
+   AU.ontimeupdate=()=>{if(!isFinite(AU.duration))return;S.prog=Math.min(1,AU.currentTime/AU.duration);const ct=AU.currentTime,timed=s.lines.some(l=>l.t!=null);S.line=timed?Math.max(0,s.lines.reduce((k,l,i)=>l.t!=null&&l.t<=ct?i:k,0)):Math.min(s.lines.length-1,Math.floor(S.prog*s.lines.length));const stop=timed&&s.lines[1]?.t!=null?ct>=s.lines[1].t:S.prog>=1/s.lines.length;if(!open&&stop){AU.pause();S.playing=false}render()};
    AU.onended=()=>{S.playing=false;S.prog=1;render()}}
   if(S.playing){AU.pause();S.playing=false;return render()}
   if(S.prog===0)listened(s);S.playing=true;AU.play().catch(()=>{S.playing=false;toast('تعذّر تشغيل الصوت');render()});return render()}

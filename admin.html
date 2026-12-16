@@ -72,7 +72,7 @@ function drawQueue(){
  $('#queue').innerHTML=SUB.map(q=>`<form class="q" data-sub="${q.id}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(q.teller)} · ${esc(q.place)}</b><span class="small mut" dir="ltr">${esc(q.phone)}</span></div>
   <audio controls data-ref="${esc(q.audio)}" style="width:100%"></audio>${q.exp?`<span class="small">الدعوة المقترحة: ${esc(q.exp)}</span>`:''}
   <div class="f2"><div><label>العنوان</label><input name="title" required></div><div><label>الولاية</label><select name="w">${wopts('wbk')}</select></div>
-  <div class="w"><label>نص الحكاية بالعربية (سطر لكل جملة)</label><textarea name="ar" required></textarea></div>
+  <div class="w"><label>نص الحكاية بالعربية: سطر لكل جملة، ويمكن أن يبدأ السطر بوقته في الصوت مثل 0:22</label><textarea name="ar" required></textarea></div>
   <div class="w"><label>الترجمة الإنجليزية (سطر مقابل كل سطر) ${CLAUDE_ENDPOINT?'· <button type="button" data-tr style="min-height:30px;font-size:12px">ترجم بـ Claude إلى 4 لغات</button>':''}</label><textarea name="en"></textarea><input type="hidden" name="more"></div>
   <div><label>المشهد</label><select name="kind"><option value="wadi">وادٍ وماء</option><option value="dunes">رمال</option><option value="fort">تراث</option><option value="camp">مبيت</option><option value="home">بيت وضيافة</option></select></div>
   <div><label>وقت اليوم</label><select name="ph"><option value="morning">صباح</option><option value="noon">ظهيرة</option><option value="sunset">غروب</option><option value="night">ليل</option></select></div>
@@ -98,7 +98,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.dataset.hide){const s=ST.find(x=>x.id===t.dataset.hide);return store.set('stories',s.id,{hidden:!s.hidden})}
  if(t.dataset.del){if(t.dataset.sure){return store.del('stories',t.dataset.del)}t.dataset.sure=1;t.textContent='تأكيد الحذف؟';t.style.background='#FFDCD0';return}
  if(t.dataset.rej){return store.set('submissions',t.dataset.rej,{status:'returned'})}
- if(t.hasAttribute('data-tr')){const f=t.closest('form');t.textContent='يترجم…';try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:f.ar.value.split('\n').filter(Boolean)})});const j=await r.json();f.en.value=(j.lines||[]).map(l=>l.en).join('\n');f.more.value=JSON.stringify(j.lines||[]);t.textContent='✓ تُرجمت (EN · HI · UR · ML)'}catch{t.textContent='تعذّرت الترجمة'}return}
+ if(t.hasAttribute('data-tr')){const f=t.closest('form');t.textContent='يترجم…';try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:f.ar.value.split('\n').map(x=>x.trim().replace(/^\d{1,2}:\d{2}\s*[|\-–:]?\s*/,'')).filter(Boolean)})});const j=await r.json();f.en.value=(j.lines||[]).map(l=>l.en).join('\n');f.more.value=JSON.stringify(j.lines||[]);t.textContent='✓ تُرجمت (EN · HI · UR · ML)'}catch{t.textContent='تعذّرت الترجمة'}return}
  if(t.id==='mkqr'){return qrs()}
  if(t.id==='wipe'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='تأكيد المسح؟';t.style.background='#FFDCD0';return}
   for(const c of ['events','radar','codes','crowd']){for(const d of await store.list(c))await store.del(c,d.id)}$('#wm').textContent='✓ مُسحت بيانات التجربة.';t.textContent='مسح بيانات التجربة';delete t.dataset.sure;t.style.background=''}
@@ -107,8 +107,8 @@ document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.aud&&
  try{const url=await store.upload(`stories/${id}-${Date.now()}.${(f.name.split('.').pop()||'mp3')}`,f);await store.set('stories',id,{audio:url})}catch(err){alert('تعذّر الرفع: '+err.message)}}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(f.id==='setf'){await store.set('settings','main',{anywhere:$('#anywhere').checked,demoNumbers:$('#demoNumbers').checked,thr:+$('#thr').value||50,fund:+$('#fund').value||0,gov:+$('#gov').value||0});$('#setm').textContent=' ✓ حُفظ';return}
- if(f.dataset.sub){const q=SUB.find(x=>x.id===f.dataset.sub),ar=f.ar.value.split('\n').map(x=>x.trim()).filter(Boolean),en=f.en.value.split('\n').map(x=>x.trim());let more=[];try{more=JSON.parse(f.more.value||'[]')}catch{}
-  const w=f.w.value,lines=ar.map((l,i)=>({ar:l,en:en[i]||'',...(more[i]||{}),ar:l}));const cols=['#1FA8A6','#E07A55','#E3A55B','#7A3F78','#1F2347'];
+ if(f.dataset.sub){const q=SUB.find(x=>x.id===f.dataset.sub),raw=f.ar.value.split('\n').map(x=>x.trim()).filter(Boolean),TS=raw.map(x=>{const m=x.match(/^(\d{1,2}):(\d{2})\s*[|\-–:]?\s*/);return m?{t:+m[1]*60+ +m[2],x:x.slice(m[0].length)}:{t:null,x}}),ar=TS.map(o=>o.x),en=f.en.value.split('\n').map(x=>x.trim());let more=[];try{more=JSON.parse(f.more.value||'[]')}catch{}
+  const w=f.w.value,lines=ar.map((l,i)=>({ar:l,en:en[i]||'',...(more[i]||{}),ar:l,...(TS[i].t!=null?{t:TS[i].t}:{})}));const cols=['#1FA8A6','#E07A55','#E3A55B','#7A3F78','#1F2347'];
   const words=String(q.teller||'').trim().split(/\s+/);const ini=(words[1]||words[0]||'ر')[0];
   const id='t'+Date.now().toString(36);
   await store.set('stories',id,{site:q.place,w,kind:f.kind.value,ph:f.ph.value,time:f.time.value||'—',teller:q.teller,ini,tcol:cols[ST.length%cols.length],village:WIL[w].ar,min:'',lat:+f.lat.value||WIL[w].lat,lng:+f.lng.value||WIL[w].lng,r:+f.r.value||300,
