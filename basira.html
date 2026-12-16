@@ -26,6 +26,31 @@
 .feed div{padding:8px 10px;border-radius:10px;background:var(--soft)}
 .ocard{border:2px solid var(--night);border-radius:18px;padding:18px;display:grid;gap:10px}
 .ocard dl{display:grid;grid-template-columns:7em 1fr;gap:6px;margin:0}.ocard dt{color:var(--mut)}.ocard dd{margin:0;font-weight:600}
+.mbox.wide{max-width:900px;padding:0;max-height:94vh}
+.rep{padding:26px 28px;display:grid;gap:18px;color:var(--ink)}
+.rep .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--night);padding-bottom:14px}
+.rep .rh .brand{color:var(--night)}.rep .rh .brand small{color:var(--teal)}
+.rep h2{font-size:clamp(24px,3vw,32px);line-height:1.25}
+.rep h4{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.rep h4::before{content:'';width:5px;height:18px;border-radius:3px;background:linear-gradient(var(--teal),var(--coral))}
+.rk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}.rep{padding:18px}}
+.rk .k b{font-size:26px}
+.rsec{border:1px solid var(--line);border-radius:18px;padding:16px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.r2{grid-template-columns:minmax(0,1fr)}}
+.qs{display:grid;gap:6px}.qs div{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc label{display:grid;gap:4px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.res div{background:var(--night);color:#fff;border-radius:16px;padding:14px}
+.res b{display:block;font:600 28px Outfit,Alexandria}
+.steps{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:14px}
+.ai{background:linear-gradient(135deg,#F3FBFA,#FBF1F6);border:1px solid #D7ECE9;border-radius:18px;padding:16px;white-space:pre-wrap;line-height:1.85;font-size:14.5px}
+.rfoot{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.ract{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap}
+@media print{body>*:not(#modal){display:none!important}.modal{position:static;display:block!important;background:none;padding:0}.mbox{max-height:none;box-shadow:none;border-radius:0;max-width:none}.ract,.noprint{display:none!important}.rsec,.rk .k{break-inside:avoid}@page{margin:14mm}}
 .badge{display:inline-block;background:#FFF1C9;color:#7A5A00;border-radius:999px;padding:2px 10px;font-size:12px}
 </style>
 </head>
@@ -55,7 +80,7 @@ import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
 $('#topbar').innerHTML=brand('BASIRA')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a class="on" href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`;
 const store=await getStore();
-let EV=[],RAD=[],ST=SEED_STORIES,SET={thr:50,fund:20,demoNumbers:true},CROWD=null;
+let R=[],EV=[],RAD=[],ST=SEED_STORIES,SET={thr:50,fund:20,demoNumbers:true},CROWD=null;
 const BASE={listens:3912,books:412,income:2380,plans:540,night:167,tellers:18,langs:{hi:38,ml:24,ur:12,en:15,ar:11}};
 store.watch('events',a=>{EV=a.sort((x,y)=>y.ts-x.ts);draw()});
 store.watch('radar',a=>{RAD=a;draw()});
@@ -78,10 +103,14 @@ function draw(){
  $('#tellers').innerHTML=tl.map(x=>`<div class="row" style="grid-template-columns:auto minmax(0,1fr) 5em"><span class="av" style="background:${x.s.tcol||'#6E6A80'}">${esc(x.s.ini||x.s.teller?.[0])}</span><div><b style="font-size:14px">${esc(x.s.teller)}</b> <span class="small mut">· ${esc(x.s.title?.ar)}</span><div class="bar" style="margin-top:4px"><i style="width:${x.inc/mx*100}%"></i></div><span class="small mut">${x.l} استماع · ${x.b} حجز</span></div><b style="font:600 18px Outfit">${x.inc} ر.ع</b></div>`).join('');
  const lg={...b.langs};L.forEach(e=>lg[e.lang]=(lg[e.lang]||0)+1);const tot=Object.values(lg).reduce((a,c)=>a+c,0)||1;
  $('#langs').innerHTML=Object.entries(lg).sort((a,c)=>c[1]-a[1]).map(([l,n])=>`<div class="row"><span>${LANGS[l]?.n||esc(l)}</span><div class="bar"><i style="width:${n/tot*100}%"></i></div><span>${Math.round(n/tot*100)}%</span></div>`).join('')||'<p class="mut">لا استماعات بعد.</p>';
- const seedR=demo?[{id:'d1',q:'جولة نجوم بمرشد في بدية',w:'bid',k:'x',n:53},{id:'d2',q:'تخييم عائلي مجهّز قرب الوادي',w:'wbk',k:'o',n:61},{id:'d3',q:'دورات المياه مغلقة يوم الجمعة',w:'wbk',k:'s',n:17}]:[];
- const R=[...RAD,...seedR.filter(d=>!RAD.some(r=>r.q===d.q))].sort((a,c)=>(c.last||0)-(a.last||0)||c.n-a.n);
+ const D=Date.now(),day=864e5;
+ const seedR=demo?[
+  {id:'d2',q:'تخييم عائلي مجهّز قرب الوادي',w:'wbk',k:'o',n:61,first:D-26*day,last:D-2*36e5,l_hi:21,l_ml:14,l_en:13,l_ar:8,l_ur:5,demo:1,samples:['Is there a family camp near the wadi with tents ready?','हमारे परिवार के लिए वादी के पास रात रुकने की जगह है?','هل يوجد مخيم عائلي مجهز قريب من البرك؟','Can we camp near the pools with kids?']},
+  {id:'d1',q:'جولة نجوم بمرشد في بدية',w:'bid',k:'x',n:53,first:D-19*day,last:D-5*36e5,l_en:19,l_hi:15,l_ar:11,l_ml:8,demo:1,samples:['Is there a stargazing tour with a guide tonight?','रात में तारे देखने का टूर है?','أبغى جولة نجوم مع مرشد في الرمال']},
+  {id:'d3',q:'دورات المياه مغلقة يوم الجمعة',w:'wbk',k:'s',n:17,first:D-9*day,last:D-1*36e5,l_ml:6,l_hi:5,l_ar:4,l_en:2,demo:1,samples:['Toilets are closed, where else?','دورات المياه مقفلة اليوم الجمعة']}]:[];
+ R=[...RAD,...seedR.filter(d=>!RAD.some(r=>r.q===d.q))].sort((a,c)=>(c.last||0)-(a.last||0)||c.n-a.n);
  $('#thr').textContent=SET.thr||50;
- $('#radar').innerHTML=R.map((r,i)=>{const ok=r.k==='o'&&r.n>=(SET.thr||50);return `<div class="ri"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.q)}</b><span class="tg ${KC[r.k]||'t-o'}">${KN[r.k]||KN.o}</span></div><span class="small mut">${WIL[r.w]?.ar||''} · ${r.n} زائرًا مختلفًا</span>${r.k==='o'?`<div class="bar"><i style="width:${Math.min(100,r.n/(SET.thr||50)*100)}%"></i></div>`:''}${ok?`<button class="btn2" data-card='${esc(JSON.stringify({q:r.q,w:r.w,n:r.n}))}'>ولّد بطاقة فرصة للمستثمر</button>`:r.k==='x'?'<span class="small">↳ تظهر للأهالي في صفحة الراوي</span>':r.k==='s'?'<span class="small">↳ ملاحظة للبلدية</span>':''}</div>`}).join('')||'<p class="mut">لا طلبات بعد.</p>';
+ $('#radar').innerHTML=R.map((r,i)=>{const ok=r.k==='o'&&r.n>=(SET.thr||50);return `<div class="ri"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.q)}</b><span class="tg ${KC[r.k]||'t-o'}">${KN[r.k]||KN.o}</span></div><span class="small mut">${WIL[r.w]?.ar||''} · ${r.n} طلبًا من الزوار</span>${r.k==='o'?`<div class="bar"><i style="width:${Math.min(100,r.n/(SET.thr||50)*100)}%"></i></div>`:''}<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="${ok?'btn2':'btn'}" data-rep="${esc(r.id)}">📄 ${r.k==='o'?(ok?'تقرير الفرصة · جاهزة للمستثمر':'تقرير الفرصة'):r.k==='x'?'تقرير الطلب · للأهالي':'تقرير الفجوة · للبلدية'}</button>${r.k==='x'?'<span class="small mut">↳ تظهر للأهالي في صفحة الراوي</span>':''}</div></div>`}).join('')||'<p class="mut">لا طلبات بعد.</p>';
  const txt={plan:e=>`رحلة جديدة (${LANGS[e.lang]?.n||''})`,listen:e=>`استماع: «${nm(e.story)}» (${LANGS[e.lang]?.n||''})`,unlock:e=>`✦ فُتحت «${nm(e.story)}» في مكانها`,unlock_far:e=>`محاولة فتح من بعيد: «${nm(e.story)}»`,book:e=>`حجز تجربة «${nm(e.story)}» (${e.price} ر.ع)`,ask:e=>`سؤال${e.found?'':' بلا جواب'}: «${e.q}»`,code:e=>`رمز مكافأة ${e.code}`,redeem:e=>`استخدام مكافأة ${e.code}`,crowd:e=>`بلاغ زحام: ${['هادئ','متوسط','ممتلئ'][e.level]}`,submit:e=>`حكاية جديدة من ${e.teller} بانتظار المراجعة`};
  $('#feed').innerHTML=EV.slice(0,40).map(e=>`<div><span class="mut small">${new Date(e.ts).toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'})}</span> ${esc((txt[e.type]||(()=>e.type))(e))}</div>`).join('')||'<div class="mut">افتح صفحة الزائر في تبويب آخر وجرّب، وستظهر الأحداث هنا مباشرة.</div>';
  $('#crowd').textContent=CROWD?['🟢 الوادي هادئ','🟡 زحام متوسط','🔴 الموقف ممتلئ'][CROWD.level]:'';
@@ -92,9 +121,69 @@ function map(tl){return `<svg viewBox="0 0 440 330" style="width:100%;height:aut
  <path d="M44,150 C60,80 150,40 260,48 C350,55 425,120 418,196 C410,270 330,318 220,312 C120,306 30,250 44,150Z" fill="var(--soft)" stroke="var(--line)"/>
  ${Object.values(WIL).map(v=>{const[x,y]=proj(v.lat,v.lng);return `<circle cx="${x}" cy="${y}" r="4" fill="var(--mut)"/><text x="${x}" y="${y+20}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">${v.ar}</text>`}).join('')}
  ${tl.map(({s,l})=>{const[x,y]=proj(s.lat,s.lng);return `<circle cx="${x}" cy="${y}" r="${10+l/60}" fill="url(#g1)"/><circle cx="${x}" cy="${y}" r="13" fill="${s.tcol||'#6E6A80'}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${esc(s.ini||s.teller?.[0])}</text>`}).join('')}</svg>`}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-card]');if(t){const r=JSON.parse(t.dataset.card);$('#mbox').innerHTML=`<div class="ocard"><span class="mut small">بطاقة فرصة · رادار راوي</span><h3 style="font-size:24px">${esc(r.q)}</h3><dl><dt>الموقع</dt><dd>${WIL[r.w]?.ar||''}</dd><dt>الطلب</dt><dd>${r.n} زائرًا مختلفًا طلبوها ولم يجدوها</dd><dt>المصدر</dt><dd>أسئلة زوار مجمّعة ومجهولة الهوية</dd></dl></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="cp" style="flex:1">نسخ</button><button id="cl">إغلاق</button></div>`;$('#modal').classList.add('on');
- $('#cp').onclick=()=>navigator.clipboard?.writeText(`فرصة استثمارية: ${r.q}\nالموقع: ${WIL[r.w]?.ar}\nالطلب: ${r.n} زائرًا\nالمصدر: رادار راوي`).then(()=>$('#cp').textContent='✓');$('#cl').onclick=()=>$('#modal').classList.remove('on')}});
-$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+
+/* ---------------- تقرير الفرصة ---------------- */
+const OWN={o:{who:'المستثمرون · هيئة تنمية الاستثمار · مكتب المحافظ',steps:['التحقق الميداني من الطلب في موقع الوادي خلال موسمين متتاليين','تحديد أرض مناسبة قريبة من الموقف بالتنسيق مع البلدية','طرح الفرصة في ملتقى الاستثمار مع هذا التقرير','اشتراط توظيف أبناء الولاية وشراكة مع الرواة المحليين','متابعة أثرها في بصيرة بعد التشغيل (تراجع الطلب غير الملبّى)'],spend:15,label:'فرصة استثمارية'},
+ x:{who:'الأهالي والرواة · المرشدون المكانيون المرخّصون',steps:['نشر الطلب للرواة في صفحة الراوي','تدريب راوٍ أو أكثر وترخيصه كمرشد مكاني','تصميم التجربة وسعرها، ثم ربطها بحكاية في راوي','قياس الحجوزات في بصيرة بعد شهر'],spend:8,label:'تجربة للأهالي'},
+ s:{who:'البلدية · الجهة المشغّلة للموقع',steps:['إحالة البلاغ للبلدية مع عدد التكرارات وتوقيتها','تحديد سبب الخلل ومدة الإصلاح','إبلاغ الزوار عبر راوي عند الحل','متابعة انخفاض البلاغات في بصيرة'],spend:0,label:'فجوة خدمية'}};
+const LN={ar:'العربية',en:'English',hi:'हिन्दी',ur:'اردو',ml:'മലയാളം'};
+function langsOf(r){const o={};Object.keys(r).forEach(k=>{if(k.startsWith('l_')&&r[k]>0)o[k.slice(2)]=r[k]});return o}
+function openReport(id){
+ const r=R.find(x=>x.id===id);if(!r)return;
+ const own=OWN[r.k]||OWN.o,thr=SET.thr||50,totalUn=R.reduce((a,c)=>a+(c.n||0),0)||1;
+ const plans=(SET.demoNumbers!==false?BASE.plans:0)+EV.filter(e=>e.type==='plan').length||1;
+ const lg=langsOf(r),lt=Object.values(lg).reduce((a,c)=>a+c,0);
+ const samples=r.samples||(r.sq?[r.sq]:[]);
+ const ref='RW-OPP-'+String(id).replace(/[^a-z0-9]/gi,'').slice(-5).toUpperCase().padStart(5,'0');
+ const fd=r.first?new Date(r.first).toLocaleDateString('ar-OM'):'—',ld=r.last?new Date(r.last).toLocaleDateString('ar-OM'):'—';
+ const share=Math.min(100,r.n/plans*100);
+ $('#mbox').className='mbox wide';
+ $('#mbox').innerHTML=`<div class="rep" id="report">
+ <div class="rh"><div>${brand('BASIRA')}<div class="small mut" style="margin-top:6px">بصيرة · مكتب محافظ شمال الشرقية</div></div><div style="text-align:end" class="small"><b>تقرير ${own.label}</b><br><span class="mut">رقم ${ref} · ${new Date().toLocaleDateString('ar-OM')}</span>${r.demo?'<br><span class="badge">بيانات تجريبية</span>':''}</div></div>
+ <div><span class="tg ${KC[r.k]||'t-o'}">${KN[r.k]||KN.o}</span><h2 style="margin-top:8px">${esc(r.q)}</h2><p class="mut" style="margin:6px 0 0">📍 ${WIL[r.w]?.ar||'—'} · رُصد أول مرة ${fd} · آخر طلب ${ld}</p></div>
+ <div class="rk">
+  <div class="k"><span class="small mut">طلبات الزوار</span><b>${r.n}</b><span class="small mut">سؤالًا لم يجد جوابًا</span></div>
+  <div class="k"><span class="small mut">من الطلب غير الملبّى</span><b>${Math.round(r.n/totalUn*100)}%</b><span class="small mut">ترتيبه ${[...R].sort((a,c)=>c.n-a.n).findIndex(x=>x.id===id)+1} من ${R.length}</span></div>
+  <div class="k"><span class="small mut">نسبة من خطط الزوار</span><b>${share.toFixed(1)}%</b><span class="small mut">من ${plans.toLocaleString('en')} رحلة</span></div>
+  <div class="k"><span class="small mut">${r.k==='o'?'حد الفرصة':'الأولوية'}</span><b>${r.k==='o'?Math.min(100,Math.round(r.n/thr*100))+'%':(r.n>=30?'عالية':r.n>=10?'متوسطة':'منخفضة')}</b><span class="small mut">${r.k==='o'?(r.n>=thr?'تجاوز الحد · جاهزة':'من '+thr+' طلبًا'):'حسب عدد التكرارات'}</span></div>
+ </div>
+ <div class="r2">
+  <div class="rsec"><h4>من يطلبها؟</h4>${lt?Object.entries(lg).sort((a,c)=>c[1]-a[1]).map(([l,n])=>`<div class="row" style="grid-template-columns:6.5em minmax(0,1fr) 3em"><span>${LN[l]||esc(l)}</span><div class="bar"><i style="width:${n/lt*100}%"></i></div><span>${Math.round(n/lt*100)}%</span></div>`).join(''):'<p class="mut small">تُجمع لغات الطلب من الأسئلة القادمة.</p>'}
+  ${lt?`<p class="small" style="margin:10px 0 0">${(()=>{const top=Object.entries(lg).sort((a,c)=>c[1]-a[1])[0];return `أغلب الطلب بلغة ${LN[top[0]]||top[0]} (${Math.round(top[1]/lt*100)}%)، فيلزم أن تكون الخدمة ولوحاتها متعددة اللغات.`})()}</p>`:''}</div>
+  <div class="rsec"><h4>بأصوات الزوار</h4><div class="qs">${samples.slice(0,4).map(q=>`<div dir="auto">«${esc(q)}»</div>`).join('')||'<span class="mut small">—</span>'}</div><p class="small mut" style="margin:8px 0 0">أسئلة حقيقية مجهولة الهوية كتبها الزوار في راوي.</p></div>
+ </div>
+ ${r.k!=='s'?`<div class="rsec"><h4>تقدير الطلب السنوي والدخل</h4>
+  <div class="calc noprint-inputs">
+   <label>زوار الموقع سنويًا<input type="number" id="cv" value="220230"><span class="small mut">وادي بني خالد 2019</span></label>
+   <label>من يحتاجها فعلًا (%)<input type="number" id="cs" value="${Math.max(.5,share).toFixed(1)}" step="0.1"><span class="small mut">من رادار راوي</span></label>
+   <label>متوسط الإنفاق (ر.ع)<input type="number" id="cp" value="${own.spend}"><span class="small mut">افتراض قابل للتعديل</span></label>
+  </div>
+  <div class="calc" style="margin-top:10px"><label>نسبة التحويل إلى شراء (%)<input type="number" id="cc" value="35"></label></div>
+  <div class="res"><div><span class="small" style="opacity:.75">زبائن محتملون سنويًا</span><b id="rv">—</b></div><div><span class="small" style="opacity:.75">دخل سنوي محتمل</span><b id="ri">—</b></div></div>
+  <p class="small mut" style="margin:10px 0 0">تقدير أولي للنقاش وليس دراسة جدوى. يُحدَّث تلقائيًا كلما زادت بيانات الرادار.</p></div>`:''}
+ <div class="r2">
+  <div class="rsec"><h4>الجهة المعنية</h4><p style="margin:0;font-weight:600">${own.who}</p>${r.k==='o'&&r.n>=thr?'<p class="small" style="margin:8px 0 0;color:#0E6B69">✓ تجاوزت حد الفرصة، ومقترح طرحها في ملتقى الاستثمار.</p>':''}</div>
+  <div class="rsec"><h4>الخطوات المقترحة</h4><ol class="steps">${own.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ </div>
+ <div class="rsec"><h4>تحليل بصيرة <span class="small mut" style="font-weight:400">بواسطة Claude</span></h4><div class="ai" id="ai"><button class="btn2 noprint" id="gen">✦ اكتب التحليل والتوصيات</button></div></div>
+ <div class="rfoot">المنهجية: يجمع راوي أسئلة الزوار التي لم يجد لها جوابًا في بيانات المحافظة، ويصنّفها Claude إلى فرصة استثمارية أو تجربة للأهالي أو فجوة خدمية. البيانات مجمّعة ومجهولة الهوية، ولا تُحفظ أي بيانات شخصية. ${r.demo?'هذا التقرير يتضمن أرقامًا تجريبية لأغراض العرض.':''}</div>
+ </div>
+ <div class="ract"><button class="btn" id="pr">🖨 طباعة / PDF</button><button id="cpy">نسخ الملخص</button><button id="cl" style="margin-inline-start:auto">إغلاق</button></div>`;
+ $('#modal').classList.add('on');$('#mbox').scrollTop=0;
+ const calc=()=>{const v=+$('#cv')?.value||0,sh=(+$('#cs')?.value||0)/100,p=+$('#cp')?.value||0,c=(+$('#cc')?.value||0)/100;if(!$('#rv'))return;const cust=Math.round(v*sh*c);$('#rv').textContent=cust.toLocaleString('en');$('#ri').textContent=Math.round(cust*p).toLocaleString('en')+' ر.ع'};
+ ['cv','cs','cp','cc'].forEach(k=>$('#'+k)&&($('#'+k).oninput=calc));calc();
+ $('#pr').onclick=()=>window.print();
+ $('#cl').onclick=()=>{$('#modal').classList.remove('on');$('#mbox').className='mbox'};
+ $('#cpy').onclick=()=>navigator.clipboard?.writeText(`${own.label}: ${r.q}\nالموقع: ${WIL[r.w]?.ar||''}\nطلبات الزوار: ${r.n}\nالجهة المعنية: ${own.who}\n${$('#ri')?'الدخل السنوي المحتمل: '+$('#ri').textContent+'\n':''}المصدر: رادار راوي · بصيرة (${ref})`).then(()=>$('#cpy').textContent='✓ نُسخ');
+ $('#gen').onclick=async()=>{const box=$('#ai');
+  if(!CLAUDE_ENDPOINT){box.textContent='يعمل بعد ربط Claude.';return}
+  box.textContent='بصيرة تكتب التحليل…';
+  const data={opportunity:r.q,type:own.label,wilayat:WIL[r.w]?.ar,requests:r.n,share_of_unmet_demand:Math.round(r.n/totalUn*100)+'%',share_of_trip_plans:share.toFixed(1)+'%',languages:lg,visitor_questions:samples.slice(0,4),first_seen:fd,last_seen:ld,annual_visitors_wadi_2019:220230,estimate:{customers:$('#rv')?.textContent,revenue:$('#ri')?.textContent},owner:own.who,demo:!!r.demo};
+  const q=`اكتب تحليلًا موجزًا لهذه ${own.label} لمكتب المحافظ في 4 فقرات قصيرة بعناوين: 1) ما الذي تقوله البيانات، 2) لماذا تهم اقتصاد الولاية وأهلها، 3) التوصية العملية (من يفعل ماذا ومتى)، 4) المخاطر وكيف نتحقق منها ميدانيًا. استخدم الأرقام كما هي ولا تخترع أرقامًا جديدة.`;
+  try{const res=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'basira',q,data})});const j=await res.json();box.textContent=j.answer||'—'}catch{box.textContent='تعذّر الاتصال الآن.'}};
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rep]');if(t)openReport(t.dataset.rep)});
+$('#modal').onclick=e=>{if(e.target.id==='modal'){$('#modal').classList.remove('on');$('#mbox').className='mbox'}};
 $('#bf').onsubmit=async e=>{e.preventDefault();const q=$('#bq').value.trim(),o=$('#bo');if(!q)return;
  if(!CLAUDE_ENDPOINT){o.textContent='يعمل بعد ربط Claude (CLAUDE_ENDPOINT في config.js).';return}
  o.textContent='بصيرة تحلل البيانات…';
