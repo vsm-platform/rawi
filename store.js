@@ -59,11 +59,15 @@ async function makeFirebase() {
     async get(c, id) { const d = await F.getDoc(F.doc(db, c, id)); return d.exists() ? { id: d.id, ...d.data() } : null; },
     async list(c) { const q = await F.getDocs(F.collection(db, c)); return q.docs.map(d => ({ id: d.id, ...d.data() })); },
     watch(c, cb) { return F.onSnapshot(F.collection(db, c), q => cb(q.docs.map(d => ({ id: d.id, ...d.data() }))), e => console.warn(c, e)); },
-    // الصوت يُحفظ داخل Firestore (دون Storage) بحد أقصى ~700 كيلوبايت للتسجيل
+    // الصوت يُحفظ داخل Firestore (دون Storage). الملف الكبير يُقسَّم على عدة مستندات (كل مستند أقل من 1 ميغابايت)
     async upload(path, blob) {
-      if (blob.size > 700 * 1024) throw new Error('التسجيل أطول من المسموح (حوالي دقيقتين). سجّل حكاية أقصر أو اضغط الملف.');
-      const id = path.replace(/[^a-z0-9]/gi, '-');
-      await F.setDoc(F.doc(db, 'audio', id), { data: await toDataURL(blob), type: blob.type || 'audio/webm', ts: Date.now() });
+      if (blob.size > 8 * 1024 * 1024) throw new Error('الملف كبير جدًا (أكثر من 8 ميغابايت). أرسل تسجيلًا أقصر من 5 دقائق.');
+      const id = path.replace(/[^a-z0-9]/gi, '-'), data = await toDataURL(blob), N = 900000;
+      const type = blob.type || 'audio/webm', ts = Date.now();
+      if (data.length <= N) { await F.setDoc(F.doc(db, 'audio', id), { data, type, ts }); return 'fsa:' + id; }
+      const parts = Math.ceil(data.length / N);
+      for (let k = 0; k < parts; k++) await F.setDoc(F.doc(db, 'audio', `${id}__${k}`), { d: data.slice(k * N, (k + 1) * N), ts });
+      await F.setDoc(F.doc(db, 'audio', id), { parts, type, ts });
       return 'fsa:' + id;
     },
     async signInAdmin() { const p = new A.GoogleAuthProvider(); const r = await A.signInWithPopup(auth, p); this.user = r.user; this.uid = r.user.uid; return r.user; },
@@ -85,8 +89,11 @@ const _aud = {};
 export async function audioSrc(ref) {
   if (!ref || !String(ref).startsWith('fsa:')) return ref;
   if (_aud[ref]) return _aud[ref];
-  const s = await getStore(); const d = await s.get('audio', ref.slice(4));
-  return (_aud[ref] = d ? d.data : '');
+  const s = await getStore(), id = ref.slice(4), d = await s.get('audio', id);
+  if (!d) return '';
+  if (!d.parts) return (_aud[ref] = d.data || '');
+  const ps = await Promise.all(Array.from({ length: d.parts }, (_, i) => s.get('audio', `${id}__${i}`)));
+  return (_aud[ref] = ps.map(p => p?.d || '').join(''));
 }
 
 // سجل حدث (استماع، فتح، حجز، سؤال...) لتقرأه بصيرة

@@ -173,7 +173,7 @@ const S={lang:ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigato
 const stars=()=>Object.keys(S.unlocked).length;
 const L=k=>UI[k][S.lang]||UI[k].en||UI[k].ar;
 const tr=o=>o?.[S.lang]||(S.lang==='ar'?o?.ar:o?.en)||o?.ar||'';
-const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||s.ph==='morning'||s.ph==='noon')).sort((a,b)=>tnum(a)-tnum(b)||(a.order??0)-(b.order??0));
+const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&!s.side&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||tnum(s)<13)).sort((a,b)=>tnum(a)-tnum(b)||(a.order??0)-(b.order??0));
 const tnum=s=>{const m=String(s.time||'').match(/(\d+):(\d+)/);return m?+m[1]+m[2]/60:99};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 const isAr=()=>S.lang==='ar'||S.lang==='ur';
@@ -244,6 +244,7 @@ function render(){
   ${S.mapW?`<div style="margin-top:12px">${all.filter(x=>x.w===S.mapW).map(x=>`<button class="now" style="width:100%;margin-bottom:8px;text-align:start" data-sid="${x.id}"><span class="av" style="background:${x.tcol}">${esc(x.ini||x.teller?.[0])}</span><div style="flex:1"><b>${esc(tr(x.title))}</b><div class="small mut">${esc(x.teller)} · ${esc(x.site)}</div></div><span>←</span></button>`).join('')||`<p class="note">${T('لا توجد حكايات منشورة في هذه الولاية بعد. هل تعرف راويًا منها؟','No stories here yet.')}</p>`}</div>`:''}</div>`;
  }else if(S.tab==='story'){
   if(!st){S.tab='jour';return render()}
+  ensureTr(st);
   const s=st,open=!!S.unlocked[s.id],ln=s.lines||[],cur=ln[Math.min(S.line,ln.length-1)]||{},n=open?ln.length:1;
   const W=rnd(s.id),bars=Array.from({length:42},(_,i)=>`<i class="${i/42<S.prog?'on':''}" style="height:${(25+W()*75).toFixed(0)}%;animation-delay:${(i%7)*.08}s"></i>`).join('');
   const tl=S.lang!=='ar'&&(cur[S.lang]||cur.en);
@@ -268,6 +269,12 @@ function render(){
   <form class="ask" id="askf"><input id="askq" placeholder="${L('ask')}" autocomplete="off" dir="auto" enterkeyhint="send"><button class="btn" type="submit" aria-label="send">↵</button></form></div></div>`;
   requestAnimationFrame(()=>scrollChat(false))}
 }
+// ترجمة فورية بـ Claude لأي حكاية تنقصها لغة الزائر، وتُحفظ في الجهاز
+const TRQ={};
+function ensureTr(s){const lg=S.lang;if(lg==='ar'||!CLAUDE_ENDPOINT||!s.lines?.length||s.lines.every(l=>l[lg])||TRQ[s.id+lg])return;
+ const k='tr:'+s.id+':'+s.lines.length,c=ls.get(k,null);if(c&&c.lines?.every(l=>l[lg])){apply(c);return}
+ TRQ[s.id+lg]=1;fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:[s.title?.ar||'',...s.lines.map(l=>l.ar)]})}).then(r=>r.json()).then(j=>{if(j.lines?.length===s.lines.length+1){ls.set(k,j);apply(j);if(S.tab==='story')render()}}).catch(()=>{});
+ function apply(j){s.title={...j.lines[0],...s.title};s.lines=s.lines.map((l,i)=>({...j.lines[i+1],...l}))}}
 function msgsHTML(){return S.chat.map(m=>`<div class="m ${m.u?'u':'r'} ${m.miss?'miss':''}" dir="auto">${esc(m.t)}</div>`).join('')+(S.typing?'<div class="m r" id="live" dir="auto"><span class="dots"><i></i><i></i><i></i></span></div>':'')}
 // تحديث الرسائل فقط: لا يقفز التمرير ولا تختفي لوحة المفاتيح
 function chatUpdate(){const el=$('#msgs');if(S.tab==='chat'&&el){el.innerHTML=msgsHTML();scrollChat()}else render()}

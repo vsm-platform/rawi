@@ -84,12 +84,16 @@ function drawQueue(){
 }
 function drawStories(){
  const pub=ST.filter(s=>!s.draft);$('#sn').textContent=pub.length+' حكاية';
- $('#seedbox').innerHTML=pub.length?`<button class="btn2" id="seedup">تحديث العينات: إضافة المغامرات وحذف ما خارج بدية ووادي بني خالد</button><p class="small mut">لا يمس الصوت أو الواتساب أو الحكايات التي نشرتها من الرواة.</p>`:`<p class="mut">لا توجد حكايات في قاعدة البيانات بعد، والزائر يرى العينات المدمجة.</p><button class="btn" id="seed">تحميل الحكايات الأولية (العينات) لتعديلها</button>`;
+ $('#seedbox').innerHTML=pub.length?`<button class="btn2" id="seedup">تحديث الحكايات النموذجية: المواقع الحقيقية في بدية ووادي بني خالد + الترجمة</button><p class="small mut">يبقى الصوت المرفوع وأرقام الواتساب، ولا يمس الحكايات التي نشرتها من الرواة.</p>`:`<p class="mut">لا توجد حكايات في قاعدة البيانات بعد، والزائر يرى العينات المدمجة.</p><button class="btn" id="seed">تحميل الحكايات الأولية (العينات) لتعديلها</button>`;
  $('#stbl').innerHTML=pub.map(s=>`<tr><td data-l="الحكاية"><b>${esc(s.title?.ar)}</b>${s.hidden?' <span class="tg t-s">مخفية</span>':''}</td><td data-l="الراوي">${esc(s.teller)}</td><td data-l="المكان">${esc(s.site)} · ${WIL[s.w]?.ar||''}</td><td data-l="الصوت">${s.audio?'🎙 حقيقي':'—'}</td>
   <td><div class="acts"><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">رفع صوت<input type="file" accept="audio/*" data-aud="${s.id}" hidden></label><button data-hide="${s.id}">${s.hidden?'إظهار':'إخفاء'}</button><button data-del="${s.id}">حذف</button></div></td></tr>`).join('');
 }
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
- if(t.id==='seedup'){t.disabled=true;for(const s of SEED_STORIES){const {id,audio,wa,...d}=s;await store.set('stories',id,{...d,order:SEED_STORIES.indexOf(s)},true)}for(const s of ST){if(s.w&&!FOCUS.includes(s.w))await store.del('stories',s.id)}t.textContent='✓ حُدّثت';return}
+ if(t.id==='seedup'){if(!confirm('سيُستبدل نص الحكايات النموذجية بالنسخة الجديدة من المواقع الحقيقية (يبقى الصوت والواتساب). متابعة؟'))return;t.disabled=true;
+  for(const s of SEED_STORIES){const old=ST.find(x=>x.id===s.id)||{};const {id,...d}=s;let lines=d.lines;
+   if(CLAUDE_ENDPOINT){t.textContent='يترجم «'+s.title.ar+'»…';try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:[s.title.ar,...lines.map(l=>l.ar)]})});const j=await r.json();if(j.lines?.length===lines.length+1){d.title={...j.lines[0],...d.title};lines=lines.map((l,i)=>({...j.lines[i+1],...l}))}}catch{}}
+   await store.set('stories',id,{...d,lines,audio:old.audio||'',wa:old.wa||'',listens:old.listens||0,books:old.books||0,order:SEED_STORIES.indexOf(s)},false)}
+  for(const s of ST){if(s.w&&!FOCUS.includes(s.w))await store.del('stories',s.id)}t.textContent='✓ حُدّثت الحكايات ('+SEED_STORIES.length+')';return}
  if(t.id==='seed'){for(const s of SEED_STORIES){const {id,...d}=s;await store.set('stories',id,{...d,order:SEED_STORIES.indexOf(s)},false)}return}
  if(t.dataset.hide){const s=ST.find(x=>x.id===t.dataset.hide);return store.set('stories',s.id,{hidden:!s.hidden})}
  if(t.dataset.del){if(t.dataset.sure){return store.del('stories',t.dataset.del)}t.dataset.sure=1;t.textContent='تأكيد الحذف؟';t.style.background='#FFDCD0';return}
