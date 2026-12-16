@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصيرة · لوحة راوي للمحافظة</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rawi.css">
+<style>
+.head h1{font-size:clamp(28px,3.4vw,42px);max-width:24ch}
+.big{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}}
+.hero-k{background:var(--night);color:#fff;border-radius:24px;padding:22px;position:relative;overflow:hidden}
+.hero-k b{display:block;font:600 64px/1 Outfit,Alexandria;margin:8px 0}
+.hero-k .mut{color:#C7C4E2}
+.hero-k svg{position:absolute;inset-inline-start:-20px;bottom:-30px;width:260px;opacity:.5}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+@media(max-width:1100px){.g2{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:14px;align-content:start}
+.ri{border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.feed{display:grid;gap:6px;max-height:280px;overflow-y:auto;font-size:14px}
+.feed div{padding:8px 10px;border-radius:10px;background:var(--soft)}
+.ocard{border:2px solid var(--night);border-radius:18px;padding:18px;display:grid;gap:10px}
+.ocard dl{display:grid;grid-template-columns:7em 1fr;gap:6px;margin:0}.ocard dt{color:var(--mut)}.ocard dd{margin:0;font-weight:600}
+.badge{display:inline-block;background:#FFF1C9;color:#7A5A00;border-radius:999px;padding:2px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in" id="topbar"></div></header>
+<main class="wrap">
+ <div class="head"><span class="mut">بصيرة · لوحة المحافظة <span id="mode" class="badge"></span></span><h1 id="h1">الحكايات تحوّل الاستماع إلى دخل للأهالي</h1></div>
+ <div class="big"><div class="hero-k"><span class="mut">دخل الأهالي هذا الموسم</span><b id="kinc">—</b><span class="mut" id="kinc2"></span><svg viewBox="10 4 222 112"><defs><linearGradient id="lgx" x1="0" x2="1"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".5" stop-color="#F0B66A"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs><path d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgx)" stroke-width="11" stroke-linecap="round"/></svg></div><div class="kp" id="kp"></div></div>
+ <div class="g2">
+  <div class="col">
+   <div class="panel"><h3>خريطة الحكايات <span class="mut small">الولايات السبع · مخطط تقريبي</span></h3><div id="map"></div></div>
+   <div class="panel"><h3>الرواة الأعلى دخلًا <span class="mut small">استماعات · حجوزات · ر.ع</span></h3><div class="rows" id="tellers"></div></div>
+   <div class="panel"><h3>لغات المستمعين</h3><div class="rows" id="langs"></div></div>
+  </div>
+  <div class="col">
+   <div class="panel"><h3>اسأل بصيرة</h3><form id="bf" style="display:flex;gap:8px"><input id="bq" placeholder="مثال: أي ولاية تحتاج رواة أكثر؟"><button class="btn">اسأل</button></form><p id="bo" style="margin:10px 0 0;white-space:pre-wrap"></p></div>
+   <div class="panel"><h3>رادار الطلب غير الملبّى <span class="mut small">حد الفرصة: <span id="thr"></span> زائرًا</span></h3><div class="rows" id="radar"></div></div>
+   <div class="panel"><h3>آخر الأحداث <span class="mut small" id="crowd"></span></h3><div class="feed" id="feed"></div></div>
+  </div>
+ </div>
+</main>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<script type="module">
+import {esc,proj,WIL,LANGS,SEED_STORIES,KN,KC,brand} from './js/data.js';
+import {getStore} from './js/store.js';
+import {CLAUDE_ENDPOINT} from './js/config.js';
+const $=s=>document.querySelector(s);
+$('#topbar').innerHTML=brand('BASIRA')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a class="on" href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`;
+const store=await getStore();
+let EV=[],RAD=[],ST=SEED_STORIES,SET={thr:50,fund:20,demoNumbers:true},CROWD=null;
+const BASE={listens:3912,books:412,income:2380,plans:540,night:167,tellers:18,langs:{hi:38,ml:24,ur:12,en:15,ar:11}};
+store.watch('events',a=>{EV=a.sort((x,y)=>y.ts-x.ts);draw()});
+store.watch('radar',a=>{RAD=a;draw()});
+store.watch('stories',a=>{ST=a.filter(x=>!x.draft).length?a.filter(x=>!x.draft):SEED_STORIES;draw()});
+store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m};draw()});
+store.watch('crowd',a=>{CROWD=a.find(x=>x.id==='wbk')||null;draw()});
+function draw(){
+ const demo=SET.demoNumbers!==false, b=demo?BASE:{listens:0,books:0,income:0,plans:0,night:0,tellers:0,langs:{}};
+ $('#mode').textContent=(store.mode==='local'?'وضع محلي':'مباشر')+(demo?' · يشمل أرقامًا تجريبية':'');
+ const L=EV.filter(e=>e.type==='listen'),Bk=EV.filter(e=>e.type==='book'),P=EV.filter(e=>e.type==='plan');
+ const listens=b.listens+L.length,books=b.books+Bk.length,plans=b.plans+P.length,night=b.night+P.filter(p=>p.time==='night').length;
+ const income=b.income+Bk.reduce((s,e)=>s+(+e.price||0),0)+L.length*(SET.fund||0)/1000;
+ const tellers=new Set(ST.filter(s=>!s.extra).map(s=>s.teller)).size+(demo?b.tellers-4:0);
+ $('#kinc').textContent=Math.round(income).toLocaleString('en')+' ر.ع';
+ $('#kinc2').textContent=`لـ ${tellers} راويًا من الأهالي، من الحجوزات وحصة الاستماع`;
+ $('#kp').innerHTML=[['استماعات',listens.toLocaleString('en')],['حجوزات من الحكايات',books],['تحويل استماع ← حجز',(listens?books/listens*100:0).toFixed(1)+'%'],['خطط تشمل مبيتًا',(plans?Math.round(night/plans*100):0)+'%']].map(([a,v])=>`<div class="k"><span class="small mut">${a}</span><b>${v}</b></div>`).join('');
+ const per=s=>({l:L.filter(e=>e.story===s.id).length,b:Bk.filter(e=>e.story===s.id).length});
+ const tl=ST.filter(s=>!s.extra).map(s=>{const p=per(s),f=demo?({s1:[842,71],s2:[511,58],s3:[1290,142],s4:[1269,141]}[s.id]||[0,0]):[0,0];return {s,l:p.l+f[0],b:p.b+f[1],inc:(p.b+f[1])*(s.exp?.p||0)}}).sort((a,c)=>c.inc-a.inc);
+ const mx=Math.max(1,...tl.map(x=>x.inc));
+ $('#tellers').innerHTML=tl.map(x=>`<div class="row" style="grid-template-columns:auto minmax(0,1fr) 5em"><span class="av" style="background:${x.s.tcol||'#6E6A80'}">${esc(x.s.ini||x.s.teller?.[0])}</span><div><b style="font-size:14px">${esc(x.s.teller)}</b> <span class="small mut">· ${esc(x.s.title?.ar)}</span><div class="bar" style="margin-top:4px"><i style="width:${x.inc/mx*100}%"></i></div><span class="small mut">${x.l} استماع · ${x.b} حجز</span></div><b style="font:600 18px Outfit">${x.inc} ر.ع</b></div>`).join('');
+ const lg={...b.langs};L.forEach(e=>lg[e.lang]=(lg[e.lang]||0)+1);const tot=Object.values(lg).reduce((a,c)=>a+c,0)||1;
+ $('#langs').innerHTML=Object.entries(lg).sort((a,c)=>c[1]-a[1]).map(([l,n])=>`<div class="row"><span>${LANGS[l]?.n||esc(l)}</span><div class="bar"><i style="width:${n/tot*100}%"></i></div><span>${Math.round(n/tot*100)}%</span></div>`).join('')||'<p class="mut">لا استماعات بعد.</p>';
+ const seedR=demo?[{id:'d1',q:'جولة نجوم بمرشد في بدية',w:'bid',k:'x',n:53},{id:'d2',q:'تخييم عائلي مجهّز قرب الوادي',w:'wbk',k:'o',n:61},{id:'d3',q:'دورات المياه مغلقة يوم الجمعة',w:'wbk',k:'s',n:17}]:[];
+ const R=[...RAD,...seedR.filter(d=>!RAD.some(r=>r.q===d.q))].sort((a,c)=>(c.last||0)-(a.last||0)||c.n-a.n);
+ $('#thr').textContent=SET.thr||50;
+ $('#radar').innerHTML=R.map((r,i)=>{const ok=r.k==='o'&&r.n>=(SET.thr||50);return `<div class="ri"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.q)}</b><span class="tg ${KC[r.k]||'t-o'}">${KN[r.k]||KN.o}</span></div><span class="small mut">${WIL[r.w]?.ar||''} · ${r.n} زائرًا مختلفًا</span>${r.k==='o'?`<div class="bar"><i style="width:${Math.min(100,r.n/(SET.thr||50)*100)}%"></i></div>`:''}${ok?`<button class="btn2" data-card='${esc(JSON.stringify({q:r.q,w:r.w,n:r.n}))}'>ولّد بطاقة فرصة للمستثمر</button>`:r.k==='x'?'<span class="small">↳ تظهر للأهالي في صفحة الراوي</span>':r.k==='s'?'<span class="small">↳ ملاحظة للبلدية</span>':''}</div>`}).join('')||'<p class="mut">لا طلبات بعد.</p>';
+ const txt={plan:e=>`رحلة جديدة (${LANGS[e.lang]?.n||''})`,listen:e=>`استماع: «${nm(e.story)}» (${LANGS[e.lang]?.n||''})`,unlock:e=>`✦ فُتحت «${nm(e.story)}» في مكانها`,unlock_far:e=>`محاولة فتح من بعيد: «${nm(e.story)}»`,book:e=>`حجز تجربة «${nm(e.story)}» (${e.price} ر.ع)`,ask:e=>`سؤال${e.found?'':' بلا جواب'}: «${e.q}»`,code:e=>`رمز مكافأة ${e.code}`,redeem:e=>`استخدام مكافأة ${e.code}`,crowd:e=>`بلاغ زحام: ${['هادئ','متوسط','ممتلئ'][e.level]}`,submit:e=>`حكاية جديدة من ${e.teller} بانتظار المراجعة`};
+ $('#feed').innerHTML=EV.slice(0,40).map(e=>`<div><span class="mut small">${new Date(e.ts).toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'})}</span> ${esc((txt[e.type]||(()=>e.type))(e))}</div>`).join('')||'<div class="mut">افتح صفحة الزائر في تبويب آخر وجرّب، وستظهر الأحداث هنا مباشرة.</div>';
+ $('#crowd').textContent=CROWD?['🟢 الوادي هادئ','🟡 زحام متوسط','🔴 الموقف ممتلئ'][CROWD.level]:'';
+ $('#map').innerHTML=map(tl);
+}
+const nm=id=>ST.find(s=>s.id===id)?.title?.ar||id;
+function map(tl){return `<svg viewBox="0 0 440 330" style="width:100%;height:auto;display:block"><defs><radialGradient id="g1"><stop offset="0" stop-color="#E3A55B" stop-opacity=".5"/><stop offset="1" stop-color="#E3A55B" stop-opacity="0"/></radialGradient></defs>
+ <path d="M44,150 C60,80 150,40 260,48 C350,55 425,120 418,196 C410,270 330,318 220,312 C120,306 30,250 44,150Z" fill="var(--soft)" stroke="var(--line)"/>
+ ${Object.values(WIL).map(v=>{const[x,y]=proj(v.lat,v.lng);return `<circle cx="${x}" cy="${y}" r="4" fill="var(--mut)"/><text x="${x}" y="${y+20}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">${v.ar}</text>`}).join('')}
+ ${tl.map(({s,l})=>{const[x,y]=proj(s.lat,s.lng);return `<circle cx="${x}" cy="${y}" r="${10+l/60}" fill="url(#g1)"/><circle cx="${x}" cy="${y}" r="13" fill="${s.tcol||'#6E6A80'}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${esc(s.ini||s.teller?.[0])}</text>`}).join('')}</svg>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-card]');if(t){const r=JSON.parse(t.dataset.card);$('#mbox').innerHTML=`<div class="ocard"><span class="mut small">بطاقة فرصة · رادار راوي</span><h3 style="font-size:24px">${esc(r.q)}</h3><dl><dt>الموقع</dt><dd>${WIL[r.w]?.ar||''}</dd><dt>الطلب</dt><dd>${r.n} زائرًا مختلفًا طلبوها ولم يجدوها</dd><dt>المصدر</dt><dd>أسئلة زوار مجمّعة ومجهولة الهوية</dd></dl></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="cp" style="flex:1">نسخ</button><button id="cl">إغلاق</button></div>`;$('#modal').classList.add('on');
+ $('#cp').onclick=()=>navigator.clipboard?.writeText(`فرصة استثمارية: ${r.q}\nالموقع: ${WIL[r.w]?.ar}\nالطلب: ${r.n} زائرًا\nالمصدر: رادار راوي`).then(()=>$('#cp').textContent='✓');$('#cl').onclick=()=>$('#modal').classList.remove('on')}});
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+$('#bf').onsubmit=async e=>{e.preventDefault();const q=$('#bq').value.trim(),o=$('#bo');if(!q)return;
+ if(!CLAUDE_ENDPOINT){o.textContent='يعمل بعد ربط Claude (CLAUDE_ENDPOINT في js/config.js).';return}
+ o.textContent='بصيرة تحلل البيانات…';
+ const data={kpis:$('#kp').innerText,income:$('#kinc').textContent,radar:RAD.map(r=>({q:r.q,k:r.k,n:r.n,wilayat:WIL[r.w]?.ar})),tellers:$('#tellers').innerText,languages:$('#langs').innerText};
+ try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'basira',q,data})});const j=await r.json();o.textContent=j.answer||'—'}catch{o.textContent='تعذّر الاتصال الآن.'}};
+draw();
+</script>
+</body>
+</html>

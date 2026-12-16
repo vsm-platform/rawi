@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12142B">
+<title>راوي · حكايات الشرقية من أهلها</title>
+<meta name="description" content="اسمع حكايات وادي بني خالد ورمال الشرقية بأصوات أهلها، بلغتك، ثم عِش التجربة معهم.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rawi.css">
+<style>
+body{background:#0E1024}
+.app{max-width:460px;margin:auto;min-height:100dvh;background:#FBF5EC;position:relative;color:#1F2347;isolation:isolate;overflow:hidden}
+.app.dark{background:#14162F;color:#F1EEF8}
+.scr{min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;bottom:0;inset-inline:0;max-width:460px;margin:auto;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(251,245,236,.95);backdrop-filter:blur(10px);border-top:1px solid #EDE3D4;padding-bottom:env(safe-area-inset-bottom)}
+.app.dark .tabs{background:rgba(20,22,47,.95);border-color:#2C2F57}
+.tabs button{background:none;border-radius:0;font-size:12px;min-height:62px;display:grid;place-items:center;gap:0;padding:6px 0;color:inherit;opacity:.55}
+.tabs button.on{opacity:1;font-weight:600}
+.tabs svg{width:22px;height:22px}
+.fab{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));z-index:7;width:58px;height:58px;border-radius:50%;background:#1F2347;display:grid;place-items:center;padding:0;box-shadow:0 12px 26px -8px rgba(18,20,43,.7);inset-inline-start:max(16px,calc(50vw - 214px))}
+.fab svg{width:28px;height:28px}
+.scene{position:relative;height:300px;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene.tall{height:min(52dvh,460px)}
+.sheet{position:relative;margin-top:-34px;background:#FBF5EC;border-radius:30px 30px 0 0;padding:20px 18px 10px;z-index:2}
+.lbl{font-weight:600;margin:14px 0 8px;font-size:14px;opacity:.85}
+.cta{width:100%;min-height:54px;border-radius:18px;font-weight:600;font-size:17px;margin-top:16px;background:#1F2347;color:#fff}
+.jh{padding:calc(22px + env(safe-area-inset-top)) 18px 10px}
+.jh h2{font-size:28px}
+.card{position:relative;margin:0 16px 14px;border-radius:24px;overflow:hidden;display:block;width:calc(100% - 32px);padding:0;text-align:start;background:#000;color:#fff;height:190px}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card .ov{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,10,30,.8))}
+.card .ct{position:absolute;inset-inline:16px;bottom:14px;display:grid;gap:4px}
+.card .tm{position:absolute;top:12px;inset-inline-start:14px;font:600 12px Outfit;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:999px}
+.card .lk{position:absolute;top:12px;inset-inline-end:14px;font-size:12px;background:rgba(255,255,255,.92);color:#1F2347;padding:3px 10px;border-radius:999px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px}
+.who .av{width:28px;height:28px;font-size:13px}
+.pl{min-height:100dvh;display:flex;flex-direction:column;color:#fff;background:#0E1024}
+.pl .scene{height:46dvh;flex:none}
+.ctrl{flex:1;background:linear-gradient(#14162F,#0E1024);padding:18px 20px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;margin-top:-30px;position:relative;z-index:2;border-radius:28px 28px 0 0}
+.wave{display:flex;align-items:center;gap:3px;height:46px}
+.wave i{flex:1;border-radius:3px;background:rgba(255,255,255,.28)}
+.wave i.on{background:linear-gradient(#F0B66A,#E07A55)}
+.wave.play i{animation:wv .9s ease-in-out infinite alternate}
+@keyframes wv{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.sub{min-height:112px;display:grid;gap:6px;align-content:start}
+.sub .o{font-size:13px;opacity:.6}
+.sub .t{font-size:19px;line-height:1.45;font-weight:500}
+.pbtn{width:64px;height:64px;border-radius:50%;background:#fff;color:#1F2347;font-size:24px;padding:0;flex:none}
+.ghost{background:rgba(255,255,255,.12);color:#fff}
+.inv{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px;display:grid;gap:6px}
+.back{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:4;background:rgba(0,0,0,.35);color:#fff;border-radius:999px;min-height:38px;padding:0 14px}
+.warn{background:#5A2238;border-radius:14px;padding:8px 12px;font-size:13px}
+.msgs{display:grid;gap:8px;padding:0 16px}
+.m{max-width:85%;padding:10px 13px;border-radius:18px;font-size:14px}
+.m.u{justify-self:start;background:#1F2347;color:#fff;border-end-start-radius:5px}
+.m.r{justify-self:end;background:#fff;border:1px solid #EDE3D4;border-end-end-radius:5px;color:#1F2347}
+.m.r.miss{background:#FFF3E0}
+.ask{display:flex;gap:8px;padding:10px 16px}
+.ask input{border-radius:999px}
+.okstar{font-size:66px;text-align:center;color:var(--sand)}
+#reader{border-radius:18px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <div class="scr" id="scr"><div class="jh"><h2>راوي</h2><p class="mut">جارٍ التحميل…</p></div></div>
+ <button class="fab" id="fab" aria-label="اسأل راوي"><svg viewBox="180 10 40 40"><defs><linearGradient id="lgf" x1="0" x2="1"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".5" stop-color="#F0B66A"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs><path d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="url(#lgf)"/></svg></button>
+ <nav class="tabs" id="tabs"></nav>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {esc,rnd,scene,dist,keyOf,WIL,LANGS,UI,SEED_STORIES,LC,STAR,LINE,GRAD_DARK} from './js/data.js';
+import {getStore,track} from './js/store.js';
+import {CLAUDE_ENDPOINT} from './js/config.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store=await getStore();
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('rawi:me:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rawi:me:'+k,JSON.stringify(v))}catch{}}};
+let STORIES=SEED_STORIES, SET={anywhere:true,thr:50,fund:20}, CROWD=null;
+const S={lang:ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),time:'night',tab:'start',cur:0,
+ unlocked:ls.get('unlocked',{}),booked:ls.get('booked',{}),code:ls.get('code',null),chat:[],playing:false,prog:0,line:0,timer:null,speaking:false,typing:false};
+const stars=()=>Object.keys(S.unlocked).length;
+const L=k=>UI[k][S.lang]||UI[k].en||UI[k].ar;
+const tr=o=>o?.[S.lang]||(S.lang==='ar'?o?.ar:o?.en)||o?.ar||'';
+const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||s.ph==='morning'||s.ph==='noon')).sort((a,b)=>tnum(a)-tnum(b)||(a.order??0)-(b.order??0));
+const tnum=s=>{const m=String(s.time||'').match(/(\d+):(\d+)/);return m?+m[1]+m[2]/60:99};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const modal=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on')},closeM=()=>{$('#modal').classList.remove('on');stopScan()};
+let AU=null;
+
+store.watch('stories',a=>{const pub=a.filter(x=>!x.draft);STORIES=pub.length?pub:SEED_STORIES;render()});
+store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m}});
+store.watch('crowd',a=>{const c=a.find(x=>x.id==='wbk');CROWD=c||null;if(S.tab==='chat'||S.tab==='story')render()});
+
+/* ---------------- render ---------------- */
+function render(){
+ const app=$('#app'),scr=$('#scr');app.dir=LANGS[S.lang].dir;document.documentElement.lang=S.lang;
+ app.classList.toggle('dark',['story','sky'].includes(S.tab));
+ const tb=[['start','t1','M4 12l8-8 8 8M6 10v10h12V10'],['jour','t2','M3 18c4-6 7 2 10-4s5-8 8-8'],['story','t3','M9 18V6l10-2v12M9 18a3 3 0 11-6 0 3 3 0 016 0zM19 16a3 3 0 11-6 0 3 3 0 016 0z'],['sky','t4',null]];
+ $('#tabs').innerHTML=tb.map(([k,l,d])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${d?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`:`<svg viewBox="180 10 40 40"><path d="${STAR}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}${L(l)}</button>`).join('');
+ $('#fab').style.display=['start','story','sky','chat'].includes(S.tab)?'none':'';
+ const pl=plan(),st=pl[S.cur]||pl[0];
+ if(S.tab==='start'){
+  scr.innerHTML=`<div class="scene tall">${scene('wadi','morning')}</div><div class="sheet">
+  <div class="chips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip ${S.lang===k?'on':''}" data-lang="${k}">${v.n}</button>`).join('')}</div>
+  <h1 style="font-size:28px;margin:14px 0 4px">${L('hello')}</h1><p style="margin:0;opacity:.7;font-size:15px">${L('sub')}</p>
+  <div class="lbl">${L('time')}</div><div class="chips">${[['hours','ساعات · Hours'],['day','يوم كامل · Full day'],['night','يوم + ليلة في الرمال · + night']].map(([k,l])=>`<button class="chip ${S.time===k?'on':''}" data-time="${k}">${l}</button>`).join('')}</div>
+  <button class="cta" id="go">${L('go')}</button>
+  <p class="note" style="text-align:center;margin-top:14px">لا تسجيل ولا بيانات شخصية · No sign-up, no personal data</p></div>`;
+ }else if(S.tab==='jour'){
+  scr.innerHTML=`<div class="jh"><span style="opacity:.6;font-size:13px">${pl.length} · ${[...new Set(pl.map(s=>WIL[s.w]?.ar))].join(' ← ')}</span><h2>${L('jt')}</h2></div>
+  ${pl.map((s,i)=>`<button class="card" data-open="${i}" style="height:${i===0?230:190}px">${scene(s.kind,s.ph)}<span class="ov"></span><span class="tm">${esc(s.time)}</span><span class="lk">${S.unlocked[s.id]?'✦':'🔒 '+L('lock')}</span><span class="ct"><span class="who"><span class="av" style="background:${s.tcol}">${esc(s.ini||s.teller?.[0]||'ر')}</span>${esc(s.teller)} · ${esc(s.village)}</span><b style="font-size:20px">${esc(tr(s.title))}</b><span style="font-size:13px;opacity:.85">${esc(s.site)} · ${esc(s.min)}${s.exp?.p?` · ${esc(s.exp.t)} ${s.exp.p} ر.ع`:''}</span></span></button>`).join('')}`;
+ }else if(S.tab==='story'){
+  if(!st){S.tab='jour';return render()}
+  const s=st,open=!!S.unlocked[s.id],ln=s.lines||[],cur=ln[Math.min(S.line,ln.length-1)]||{},n=open?ln.length:1;
+  const W=rnd(s.id),bars=Array.from({length:42},(_,i)=>`<i class="${i/42<S.prog?'on':''}" style="height:${(25+W()*75).toFixed(0)}%;animation-delay:${(i%7)*.08}s"></i>`).join('');
+  const tl=S.lang!=='ar'&&(cur[S.lang]||cur.en);
+  scr.innerHTML=`<div class="pl"><button class="back" data-tab="jour">→ ${L('t2')}</button><div class="scene">${scene(s.kind,s.ph)}</div><div class="ctrl">
+  <div class="who" style="font-size:14px"><span class="av" style="background:${s.tcol};width:44px;height:44px;font-size:18px">${esc(s.ini||s.teller?.[0])}</span><div><b style="font-size:20px;display:block">${esc(tr(s.title))}</b><span style="opacity:.7">${esc(s.teller)} · ${esc(s.village)}</span></div></div>
+  ${s.safe?`<div class="warn">⚠️ ${L('safety')}</div>`:''}
+  ${s.w==='wbk'&&CROWD?`<div class="warn" style="background:${['#1F5A4E','#5A4A1F','#5A2238'][CROWD.level]}">${['🟢 هادئ الآن','🟡 زحام متوسط','🔴 الموقف ممتلئ'][CROWD.level]} · ${ago(CROWD.ts)}</div>`:''}
+  <div class="wave ${S.playing||S.speaking?'play':''}">${bars}</div>
+  <div class="sub">${S.prog>0?(tl?`<span class="o" dir="rtl">${esc(cur.ar)}</span><span class="t" dir="${LANGS[S.lang].dir}">${esc(tl)}</span>`:`<span class="t">${esc(cur.ar)}</span>`):`<span class="o">${open?'✦ الحكاية كاملة':L('lock')} · ${esc(s.min)}${S.lang!=='ar'?' · '+LANGS[S.lang].n:''}</span>`}</div>
+  <div style="display:flex;align-items:center;gap:12px"><button class="pbtn" id="play" aria-label="play">${S.playing?'❚❚':'▶'}</button><div style="flex:1;font-size:13px;opacity:.75">${s.audio?'🎙 ':''}${open?esc(s.teller):L('unlock')}</div>${open&&'speechSynthesis' in window?`<button id="tts" class="ghost" style="border-radius:999px;font-size:13px;padding:0 12px">${S.speaking?'■':'🔊 '+LANGS[S.lang].n}</button>`:''}</div>
+  ${open?'':`<button class="cta" id="scan" style="margin-top:0">⌗ ${L('unlock')}</button>`}
+  ${open&&s.exp?.p&&(S.prog>=.99||S.booked[s.id])?`<div class="inv"><b>${esc(s.teller)} ${L('invite')}: ${esc(s.exp.t)}</b><span class="small" style="opacity:.75">${esc(s.exp.d)} · ${s.exp.p} ر.ع</span><button class="btn2" data-book="${s.id}">${S.booked[s.id]?'✓ ':'💬 '}${L('book')}</button></div>`:''}
+  <div style="display:flex;gap:8px"><button class="ghost" style="flex:1" id="prev" ${S.cur===0?'disabled':''}>→</button><button class="ghost" style="flex:1" id="next" ${S.cur>=pl.length-1?'disabled':''}>←</button></div>
+  </div></div>`;
+ }else if(S.tab==='sky'){scr.innerHTML=sky(pl)}
+ else if(S.tab==='chat'){
+  scr.innerHTML=`<div class="jh"><button class="chip" data-tab="jour" style="margin-bottom:8px">→ ${L('t2')}</button><h2>اسأل راوي · Ask Rawi</h2><span style="opacity:.65;font-size:13px">يجيب من بيانات المحافظة المعتمدة فقط</span></div>
+  <div class="msgs">${S.chat.map(m=>`<div class="m ${m.u?'u':'r'} ${m.miss?'miss':''}" dir="auto">${esc(m.t)}</div>`).join('')}${S.typing?'<div class="m r" style="opacity:.6">…</div>':''}</div>
+  <form class="ask" id="askf"><input id="askq" placeholder="${L('ask')}" autocomplete="off" dir="auto"><button class="btn" type="submit">↵</button></form>
+  <div class="chips" style="padding:0 16px">${['أين أتغدى قرب الوادي؟','هل الوادي مزدحم الآن؟','Is there a family café open after 10 pm?'].map(q=>`<button class="chip" data-sug="${esc(q)}">${esc(q)}</button>`).join('')}</div>`;
+  window.scrollTo(0,document.body.scrollHeight)}
+}
+function ago(ts){const m=Math.round((Date.now()-ts)/60000);return m<1?'الآن':m<60?`قبل ${m} د`:`قبل ${Math.round(m/60)} س`}
+function sky(pl){
+ const pts=[[40,330],[90,300],[150,250],[205,215],[250,240],[300,300],[340,350],[200,120]],R=rnd('sky');
+ let st='';for(let i=0;i<90;i++)st+=`<circle cx="${(R()*390).toFixed(0)}" cy="${(R()*560).toFixed(0)}" r="${(R()*1.2+.3).toFixed(1)}" fill="#fff" opacity="${(R()*.6+.2).toFixed(2)}"/>`;
+ const got=pl.map((s,i)=>[s,pts[i%pts.length],!!S.unlocked[s.id]]),on=got.filter(g=>g[2]);let line='';on.forEach((g,i)=>{line+=(i?' L':'M')+g[1][0]+','+g[1][1]});
+ return `<div style="position:relative;min-height:100dvh"><svg viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><defs>${GRAD_DARK}<linearGradient id="skg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0B0D28"/><stop offset=".7" stop-color="#1F2347"/><stop offset="1" stop-color="#3A2E62"/></linearGradient></defs><rect width="390" height="560" fill="url(#skg)"/>${st}
+ <path d="M0,520 C90,490 160,505 220,480 C240,472 250,476 262,494 C290,530 340,515 390,518 L390,560 L0,560Z" fill="#1E1C40"/>${line?`<path d="${line}" stroke="url(#lgd)" stroke-width="2" fill="none" stroke-dasharray="4 5"/>`:''}
+ ${got.map(([s,p,g])=>`<g><circle cx="${p[0]}" cy="${p[1]}" r="${g?16:6}" fill="${g?'#F0B66A':'#fff'}" opacity=".25"/><path transform="translate(${p[0]-200*(g?.45:.25)},${p[1]-30*(g?.45:.25)}) scale(${g?.45:.25})" d="${STAR}" fill="${g?'#FFE3A8':'#8E8BB8'}"/>${g?`<text x="${p[0]}" y="${p[1]+30}" fill="#E8E4F6" font-size="11" text-anchor="middle">${esc(tr(s.title))}</text>`:''}</g>`).join('')}</svg>
+ <div style="position:relative;padding:calc(30px + env(safe-area-inset-top)) 18px 0;color:#fff"><h2 style="font-size:28px">${L('t4')}</h2><p style="opacity:.75;margin:4px 0 0;font-size:14px">✦ ${on.length} / ${pl.length}</p>
+ ${stars()>=3?`<div style="margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:12px;text-align:center"><b>🎁</b><div style="font:600 28px Outfit;letter-spacing:.1em;margin-top:4px" dir="ltr">${esc(rewardCode())}</div><span class="small" style="opacity:.7">اعرضه على أحد الرواة · Show to a storyteller · مرة واحدة</span></div>`:`<p style="opacity:.7;font-size:13px">اجمع 3 نجوم للمكافأة · 3 stars for a reward</p>`}</div></div>`;
+}
+function rewardCode(){if(!S.code){S.code='RW-'+Math.random().toString(36).slice(2,6).toUpperCase();ls.set('code',S.code);store.set('codes',S.code,{uid:store.uid,used:false,ts:Date.now()});track('code',{code:S.code})}return S.code}
+
+/* ---------------- audio ---------------- */
+function stopAll(){clearInterval(S.timer);S.playing=false;if(AU)AU.pause();if(S.speaking){speechSynthesis.cancel();S.speaking=false}}
+function listened(s){track('listen',{story:s.id,lang:S.lang,full:!!S.unlocked[s.id]})}
+function playToggle(){
+ const s=plan()[S.cur],open=!!S.unlocked[s.id],n=open?s.lines.length:1;
+ if(s.audio){
+  if(!AU||AU.dataset.id!==s.id){if(AU)AU.pause();AU=new Audio(s.audio);AU.dataset.id=s.id;
+   AU.ontimeupdate=()=>{if(!isFinite(AU.duration))return;S.prog=Math.min(1,AU.currentTime/AU.duration);S.line=Math.min(s.lines.length-1,Math.floor(S.prog*s.lines.length));if(!open&&S.prog>=1/s.lines.length){AU.pause();S.playing=false}render()};
+   AU.onended=()=>{S.playing=false;S.prog=1;render()}}
+  if(S.playing){AU.pause();S.playing=false;return render()}
+  if(S.prog===0)listened(s);S.playing=true;AU.play().catch(()=>{S.playing=false;toast('تعذّر تشغيل الصوت');render()});return render()}
+ if(S.playing){S.playing=false;clearInterval(S.timer);return render()}
+ if(S.prog>=.99){S.prog=0;S.line=0}
+ if(S.prog===0)listened(s);S.playing=true;S.prog=Math.max(S.prog,.02);render();
+ S.timer=setInterval(()=>{S.prog=Math.min(1,S.prog+.025/n);S.line=Math.min(n-1,Math.floor(S.prog*n));if(S.prog>=1){S.playing=false;clearInterval(S.timer)}if(S.tab==='story')render()},140);
+}
+function speak(){
+ const s=plan()[S.cur];if(S.speaking){stopAll();return render()}stopAll();S.speaking=true;listened(s);render();
+ const lines=s.lines.map(l=>l[S.lang]||(S.lang==='ar'?l.ar:l.en));let i=0;
+ const next=()=>{if(!S.speaking||i>=lines.length){S.speaking=false;S.prog=1;return render()}S.line=i;S.prog=(i+.5)/lines.length;render();
+  const u=new SpeechSynthesisUtterance(lines[i]);u.lang=LC[S.lang];const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(S.lang));if(v)u.voice=v;u.rate=.95;u.onend=()=>{i++;next()};u.onerror=()=>{S.speaking=false;render()};speechSynthesis.speak(u)};next();
+}
+
+/* ---------------- unlock (QR + location) ---------------- */
+let scanner=null;
+function stopScan(){if(scanner){scanner.stop().catch(()=>{});scanner=null}}
+async function openScan(){
+ const s=plan()[S.cur];
+ modal(`<h3 style="font-size:20px">${esc(s.site)}</h3><p class="small mut">${L('unlock')}</p><div id="reader"></div><p class="small mut" id="scmsg">…</p><button data-close style="width:100%">إغلاق · Close</button>`);
+ try{
+  if(!window.Html5Qrcode)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  scanner=new Html5Qrcode('reader');
+  await scanner.start({facingMode:'environment'},{fps:10,qrbox:220},txt=>{stopScan();const id=idFromQR(txt);if(!id)return($('#scmsg').textContent='رمز غير معروف');tryUnlock(id)});
+  $('#scmsg').textContent='وجّه الكاميرا إلى رمز المكان · Point at the site code';
+ }catch(e){$('#scmsg').textContent='لم تُفتح الكاميرا. افتح كاميرا هاتفك وامسح الرمز مباشرة، فيفتح راوي الحكاية.'}
+}
+function idFromQR(t){try{const u=new URL(t);return u.searchParams.get('s')}catch{return STORIES.find(s=>s.id===t)?.id||null}}
+function pos(){return new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{enableHighAccuracy:true,timeout:12000}):no(new Error('no geo')))}
+async function tryUnlock(id){
+ const s=STORIES.find(x=>x.id===id);if(!s)return toast('حكاية غير معروفة');
+ const i=plan().findIndex(x=>x.id===id);if(i>=0)S.cur=i;S.tab='story';
+ if(S.unlocked[id]){closeM();return render()}
+ let ok=!!SET.anywhere,d=null;
+ if(!ok){modal(`<div class="okstar">📍</div><p style="text-align:center">نتحقق من موقعك… · Checking your location…</p>`);
+  try{const c=await pos();d=dist(c.latitude,c.longitude,s.lat,s.lng);ok=d<=s.r}catch{d=null}}
+ if(!ok){modal(`<div class="okstar">📍</div><h3 style="text-align:center">${d?`أنت على بعد ${(d/1000).toFixed(1)} كم`:'لم نتمكن من تحديد موقعك'}</h3><p class="mut" style="text-align:center">اقترب من «${esc(s.site)}» لتُفتح الحكاية كاملة. · Get closer to unlock.</p><button class="btn" data-close style="width:100%">حسنًا · OK</button>`);track('unlock_far',{story:id,d:d?Math.round(d):null});return render()}
+ S.unlocked[id]=Date.now();ls.set('unlocked',S.unlocked);S.prog=0;S.line=0;track('unlock',{story:id,lang:S.lang});
+ modal(`<div class="okstar">✦</div><h3 style="text-align:center">فُتحت الحكاية كاملة · Story unlocked</h3><p class="mut" style="text-align:center">✦ ${stars()}</p><button class="btn" data-close style="width:100%">▶</button>`);render();
+}
+
+/* ---------------- ask Rawi ---------------- */
+function kb(){return {crowd_wadi_pools:CROWD?['quiet','moderate','car park full'][CROWD.level]:'unknown',safety:UI.safety.en,emergency:'9999',
+ stories:STORIES.filter(x=>!x.extra).map(x=>({place:x.site,wilayat:WIL[x.w]?.ar,time:x.time,storyteller:x.teller,title:x.title?.ar,summary:(x.lines||[]).map(l=>l.en||l.ar).join(' '),experience:x.exp?.p?{name:x.exp.t,duration:x.exp.d,price_omr:x.exp.p}:null}))}}
+async function ask(q){
+ S.chat.push({u:1,t:q});S.typing=true;render();let r=null;
+ if(CLAUDE_ENDPOINT){try{const res=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'ask',q,lang:LANGS[S.lang].n,kb:kb()})});if(res.ok)r=await res.json()}catch{}}
+ if(!r)r=offline(q);
+ S.typing=false;S.chat.push({t:r.answer,miss:!r.found});
+ track('ask',{q,lang:S.lang,found:!!r.found});
+ if(!r.found){const topic=r.topic||q,k=['x','o','s'].includes(r.k)?r.k:'o';store.inc('radar',keyOf(topic),'n',1,{q:topic,w:'wbk',k,last:Date.now()})}
+ render();
+}
+function offline(q){
+ if(/غد|أكل|اكل|مطعم|lunch|food|eat/i.test(q))return {found:true,answer:'أم خالد تطبخ الهريس في بيتها بالوادي (12:30، 5 ر.ع). اسمع حكايتها في رحلتك واحجز عبر واتساب.'};
+ if(/زحم|ازدحام|مزدحم|crowd|busy/i.test(q))return {found:true,answer:CROWD?['البرك هادئة الآن.','الزحام متوسط الآن.','الموقف ممتلئ حسب آخر بلاغ. اذهب بعد الرابعة.'][CROWD.level]:'لا يوجد بلاغ زحام حديث. أهدأ الأوقات قبل التاسعة وبعد الرابعة.'};
+ if(/حمام|دورة مياه|toilet|wc/i.test(q))return {found:true,answer:'دورات المياه عند الموقف الرئيسي للبرك.'};
+ const k=/مغلق|لوح|مواقف|نظاف|closed/i.test(q)?'s':/جولة|تجربة|طبخ|نجوم|مرشد|tour|experience/i.test(q)?'x':'o';
+ return {found:false,k,topic:q,answer:'لا تتوفر لدي معلومة مؤكدة عن هذا. سجّلت طلبك، وقد يقدّمه أحد الأهالي قريبًا. · I have no confirmed info yet; your request was recorded.'};
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.matches('[data-close]'))return closeM();
+ if(t.dataset.lang){S.lang=t.dataset.lang;ls.set('lang',S.lang);return render()}
+ if(t.dataset.time){S.time=t.dataset.time;return render()}
+ if(t.id==='go'){S.tab='jour';S.cur=0;track('plan',{lang:S.lang,time:S.time,stories:plan().map(s=>s.id)});window.scrollTo(0,0);return render()}
+ if(t.dataset.tab){stopAll();S.tab=t.dataset.tab;window.scrollTo(0,0);return render()}
+ if(t.dataset.open!=null){stopAll();S.cur=+t.dataset.open;S.tab='story';S.prog=0;S.line=0;window.scrollTo(0,0);return render()}
+ if(t.id==='play')return playToggle();
+ if(t.id==='tts')return speak();
+ if(t.id==='prev'||t.id==='next'){stopAll();S.cur+=t.id==='next'?1:-1;S.prog=0;S.line=0;return render()}
+ if(t.id==='scan')return openScan();
+ if(t.dataset.book){const s=STORIES.find(x=>x.id===t.dataset.book);if(!S.booked[s.id]){S.booked[s.id]=1;ls.set('booked',S.booked);track('book',{story:s.id,price:s.exp.p,lang:S.lang})}
+  const msg=encodeURIComponent(`السلام عليكم، سمعت حكاية «${s.title.ar}» في راوي وأرغب في: ${s.exp.t}`);
+  if(s.wa){location.href=`https://wa.me/${String(s.wa).replace(/\D/g,'')}?text=${msg}`}else toast('✓ أُرسل طلبك للراوي (تجريبي)');return render()}
+ if(t.id==='fab'){S.tab='chat';return render()}
+ if(t.dataset.sug)return ask(t.dataset.sug);
+});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='askf'){const q=$('#askq').value.trim();if(q)ask(q)}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+render();
+// فتح حكاية من رابط رمز QR: index.html?s=s1
+const qs=new URLSearchParams(location.search).get('s');if(qs){S.tab='story';setTimeout(()=>tryUnlock(qs),300)}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

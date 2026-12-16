@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راوي · للأهالي</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rawi.css">
+<style>
+.wrap{max-width:640px}
+.hero{background:var(--deep);color:#fff;border-radius:26px;padding:22px}
+.hero h1{font-size:28px;margin-top:6px}
+.rec{display:flex;align-items:center;gap:12px}
+.recb{width:76px;height:76px;border-radius:50%;background:var(--coral);color:#fff;font-size:28px;padding:0;flex:none}
+.recb.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(224,122,85,.25)}}
+.crowd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crowd button{min-height:60px;font-weight:600}
+.ri{border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in" id="topbar"></div></header>
+<main class="wrap">
+ <div class="hero"><span style="opacity:.75">راوي · للأهالي</span><h1>احكِ حكاية مكانك، ونحن نوصلها للزوار بلغاتهم</h1><p style="opacity:.85;margin:8px 0 0">سجّل حكايتك بصوتك. نكتبها ونترجمها ونراجعها، ثم تُنشر مع دعوة لتجربة تقدّمها أنت وتكسب منها.</p></div>
+
+ <form class="panel" id="sf"><h3>أرسل حكاية</h3><div class="f2">
+  <div><label for="n">اسمك كما يظهر للزوار</label><input id="n" required></div>
+  <div><label for="ph">رقم واتساب للحجوزات</label><input id="ph" dir="ltr" inputmode="tel" placeholder="9689xxxxxxx"></div>
+  <div class="w"><label for="pl">المكان الذي تحكي عنه</label><input id="pl" required placeholder="مثال: برك وادي بني خالد"></div>
+  <div class="w"><label for="ex">التجربة التي تدعو لها الزائر (اختياري)</label><input id="ex" placeholder="مثال: قهوة وتمر في بيتي · 45 دقيقة · 3 ر.ع"></div>
+  <div class="w"><label>حكايتك بصوتك (دقيقة إلى ثلاث)</label>
+   <div class="rec"><button type="button" class="recb" id="recb" aria-label="تسجيل">🎙</button><div><b id="rect">اضغط للتسجيل</b><div class="small mut">أو ارفع رسالة صوتية من واتساب:</div><input type="file" id="file" accept="audio/*" style="margin-top:6px"></div></div>
+   <audio id="prev" controls style="width:100%;margin-top:10px;display:none"></audio></div>
+ </div><button class="btn" style="margin-top:14px;width:100%" id="send" type="submit">إرسال الحكاية للمراجعة</button><p id="sm" class="small" style="margin:8px 0 0"></p></form>
+
+ <div class="panel"><h3>الزوار يطلبون ولا يجدون · تستطيع تقديمها</h3><div class="rows" id="tasks"></div></div>
+ <div class="panel"><h3>كيف الزحام عندك الآن؟ <span class="mut small">وادي بني خالد · يصل للزوار فورًا</span></h3><div class="crowd" id="crowd"><button data-c="0" style="background:#D8F3EC">🟢 هادئ</button><button data-c="1" style="background:#FFF1C9">🟡 متوسط</button><button data-c="2" style="background:#FFDCD0">🔴 الموقف ممتلئ</button></div></div>
+ <div class="panel"><h3>رمز مكافأة من زائر</h3><div style="display:flex;gap:8px"><input id="code" placeholder="RW-4K7P" dir="ltr"><button class="btn2" id="chk">تحقق</button></div><p id="cm" class="small" style="margin:8px 0 0"></p></div>
+ <div class="panel"><h3>حكاياتي <span class="mut small" id="me"></span></h3><div class="rows" id="mine"></div></div>
+</main>
+<script type="module">
+import {esc,keyOf,WIL,brand,SEED_STORIES} from './js/data.js';
+import {getStore,track} from './js/store.js';
+const $=s=>document.querySelector(s);
+$('#topbar').innerHTML=brand('للأهالي')+`<nav><a href="index.html">الزائر</a><a class="on" href="teller.html">الراوي</a><a href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`;
+const store=await getStore();
+const ls={get(k,d){try{return localStorage.getItem('rawi:t:'+k)??d}catch{return d}},set(k,v){try{localStorage.setItem('rawi:t:'+k,v)}catch{}}};
+$('#n').value=ls.get('name','');$('#ph').value=ls.get('phone','');
+let blob=null,rec=null,chunks=[],t0=0,tick=null,EV=[],ST=SEED_STORIES;
+$('#recb').onclick=async()=>{
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ try{const ms=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(ms);chunks=[];
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{ms.getTracks().forEach(t=>t.stop());clearInterval(tick);blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});$('#prev').src=URL.createObjectURL(blob);$('#prev').style.display='block';$('#recb').classList.remove('on');$('#recb').textContent='🎙';$('#rect').textContent='✓ تم التسجيل · يمكنك الاستماع أو إعادة التسجيل'};
+  rec.start();t0=Date.now();$('#recb').classList.add('on');$('#recb').textContent='■';tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('#rect').textContent=`جارٍ التسجيل ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · اضغط للإيقاف`;if(s>=240)rec.stop()},500);
+ }catch{$('#rect').textContent='لم يُسمح بالمايكروفون. ارفع ملفًا صوتيًا بدلًا من ذلك.'}};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;blob=f;$('#prev').src=URL.createObjectURL(f);$('#prev').style.display='block';$('#rect').textContent='✓ '+f.name};
+$('#sf').onsubmit=async e=>{e.preventDefault();const m=$('#sm');
+ if(!blob){m.textContent='سجّل حكايتك أو ارفع ملفًا صوتيًا أولًا.';return}
+ $('#send').disabled=true;m.textContent='جارٍ الإرسال…';
+ try{const name=$('#n').value.trim();ls.set('name',name);ls.set('phone',$('#ph').value.trim());
+  const ext=(blob.type.split('/')[1]||'webm').split(';')[0];
+  const url=await store.upload(`submissions/${Date.now()}-${store.uid}.${ext}`,blob);
+  await store.add('submissions',{teller:name,phone:$('#ph').value.trim(),place:$('#pl').value.trim(),exp:$('#ex').value.trim(),audio:url,status:'pending',ts:Date.now(),uid:store.uid});
+  track('submit',{teller:name});m.textContent='✓ وصلت حكايتك. يراجعها الفريق ويتواصل معك على واتساب قبل النشر.';blob=null;$('#prev').style.display='none';$('#rect').textContent='اضغط للتسجيل';
+ }catch(err){m.textContent='تعذّر الإرسال: '+(err.message||err)}
+ $('#send').disabled=false};
+store.watch('radar',a=>{$('#tasks').innerHTML=a.filter(r=>r.k==='x').sort((x,y)=>y.n-x.n).map(r=>`<div class="ri"><b>${esc(r.q)}</b><span class="small mut">${r.n} زائرًا طلبوها${WIL[r.w]?' في '+WIL[r.w].ar:''}</span><button class="btn" data-offer="${esc(r.q)}">أقدّمها · أرسل حكايتها</button></div>`).join('')||'<p class="mut">لا طلبات حاليًا. تظهر هنا التجارب التي يسأل عنها الزوار ولا يجدونها.</p>'});
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.offer){$('#ex').value=t.dataset.offer;$('#pl').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(t.dataset.c!=null&&t.closest('#crowd')){const level=+t.dataset.c;await store.set('crowd','wbk',{level,ts:Date.now()});track('crowd',{level});document.querySelectorAll('#crowd button').forEach(b=>b.style.outline=b===t?'3px solid var(--night)':'');return}
+ if(t.id==='chk'){const c=$('#code').value.trim().toUpperCase(),m=$('#cm');if(!c)return;const d=await store.get('codes',c);
+  if(!d){m.textContent='❌ رمز غير صحيح.';m.style.color='#B0381A'}else if(d.used){m.textContent='⚠️ هذا الرمز استُخدم من قبل.';m.style.color='#9A6A00'}else{await store.set('codes',c,{used:true,usedBy:$('#n').value||'',usedAt:Date.now()});track('redeem',{code:c});m.textContent='✓ رمز صالح. قدّم المكافأة للزائر.';m.style.color='#0E6B69'}}
+});
+function mine(){const n=$('#n').value.trim();$('#me').textContent=n?'· '+n:'';const my=ST.filter(s=>n&&s.teller===n);
+ $('#mine').innerHTML=my.length?my.map(s=>{const l=EV.filter(e=>e.type==='listen'&&e.story===s.id).length,b=EV.filter(e=>e.type==='book'&&e.story===s.id).length;return `<div class="ri"><b>«${esc(s.title?.ar)}»</b><span class="small mut">${l} استماع · ${b} حجز · ${b*(s.exp?.p||0)} ر.ع</span></div>`}).join(''):'<p class="mut">اكتب اسمك أعلاه لترى حكاياتك المنشورة وأرقامها.</p>'}
+store.watch('stories',a=>{const p=a.filter(x=>!x.draft);ST=p.length?p:SEED_STORIES;mine()});
+store.watch('events',a=>{EV=a;mine()});
+$('#n').oninput=mine;
+</script>
+</body>
+</html>

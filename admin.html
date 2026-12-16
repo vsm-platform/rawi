@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم راوي</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rawi.css">
+<style>
+.g2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:16px;align-content:start}
+.q{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--mut)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts button{min-height:36px;padding:0 10px;font-size:13px}
+textarea{min-height:90px}
+#gate{max-width:460px;margin:60px auto;text-align:center}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.qrc{border:2px solid var(--night);border-radius:18px;padding:14px;text-align:center;display:grid;gap:6px;justify-items:center;break-inside:avoid;background:#fff}
+.qrc .qr{width:160px;height:160px}
+@media print{body *{visibility:hidden}#qrsheet,#qrsheet *{visibility:visible}#qrsheet{position:absolute;inset:0;padding:10mm}.noprint{display:none!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in" id="topbar"></div></header>
+<div id="gate" class="panel" hidden><h2>لوحة التحكم</h2><p class="mut">للمسؤولين فقط. سجّل الدخول بحساب Google المسجّل.</p><button class="btn" id="login" style="width:100%">الدخول بحساب Google</button><p id="gm" class="small"></p></div>
+<main class="wrap" id="main" hidden>
+ <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end"><div><span class="mut" id="who"></span><h1 style="font-size:32px">الحكايات والمواقع والإعدادات</h1></div><button id="logout">خروج</button></div>
+ <div class="g2">
+  <div class="col">
+   <div class="panel"><h3>حكايات بانتظار المراجعة <span class="mut small" id="qn"></span></h3><div class="col" id="queue"></div></div>
+   <div class="panel"><h3>الحكايات المنشورة <span class="mut small" id="sn"></span></h3><div style="overflow-x:auto"><table class="stack"><thead><tr><th>الحكاية</th><th>الراوي</th><th>المكان</th><th>الصوت</th><th></th></tr></thead><tbody id="stbl"></tbody></table></div><div id="seedbox"></div></div>
+  </div>
+  <div class="col">
+   <form class="panel" id="setf"><h3>الإعدادات</h3><div class="f2">
+    <div class="w"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="anywhere" style="width:22px;height:22px"> وضع العرض: فتح الحكايات من أي مكان (عطّله في التشغيل الفعلي)</label></div>
+    <div class="w"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="demoNumbers" style="width:22px;height:22px"> إظهار أرقام تجريبية في بصيرة</label></div>
+    <div><label for="thr">حد الفرصة للمستثمر (زوار)</label><input id="thr" type="number" min="1"></div>
+    <div><label for="fund">حصة الراوي لكل استماع (بيسة)</label><input id="fund" type="number" min="0"></div>
+   </div><button class="btn" style="margin-top:12px">حفظ الإعدادات</button><span class="small mut" id="setm"></span></form>
+   <div class="panel"><h3>رموز QR للطباعة <span class="mut small">ضعها على الخريطة والمواقع</span></h3><button class="btn2" id="mkqr" style="width:100%">إنشاء الرموز</button><div id="qrsheet" style="margin-top:12px"></div></div>
+   <div class="panel"><h3>بيانات التجربة</h3><p class="small mut">امسح الأحداث والرادار ورموز المكافأة قبل العرض لتبدأ اللوحة من الصفر.</p><button id="wipe" style="width:100%">مسح بيانات التجربة</button><p class="small" id="wm"></p></div>
+  </div>
+ </div>
+</main>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<script type="module">
+import {esc,WIL,SEED_STORIES,brand} from './js/data.js';
+import {getStore} from './js/store.js';
+import {ADMINS,CLAUDE_ENDPOINT} from './js/config.js';
+const $=s=>document.querySelector(s);
+$('#topbar').innerHTML=brand('ADMIN')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a href="basira.html">بصيرة</a><a class="on" href="admin.html">لوحة التحكم</a></nav>`;
+const store=await getStore();
+const isAdmin=()=>store.mode==='local'||(store.user&&ADMINS.map(x=>x.toLowerCase()).includes((store.user.email||'').toLowerCase()));
+function gate(){const ok=isAdmin();$('#gate').hidden=ok;$('#main').hidden=!ok;if(ok){$('#who').textContent=store.mode==='local'?'وضع محلي (بدون Firebase) · لا حاجة لتسجيل الدخول':'مسجّل: '+store.user.email;start()}}
+$('#login').onclick=async()=>{try{await store.signInAdmin();if(!isAdmin())$('#gm').textContent='هذا البريد غير مسجّل كمسؤول. أضفه إلى ADMINS في js/config.js.';gate()}catch(e){$('#gm').textContent='تعذّر الدخول: '+e.message}};
+$('#logout').onclick=async()=>{await store.signOut();location.reload()};
+let started=false,ST=[],SUB=[],SET={anywhere:true,thr:50,fund:20,demoNumbers:true};
+function start(){if(started)return;started=true;
+ store.watch('stories',a=>{ST=a;drawStories()});
+ store.watch('submissions',a=>{SUB=a.filter(x=>x.status==='pending').sort((x,y)=>y.ts-x.ts);drawQueue()});
+ store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m};$('#anywhere').checked=!!SET.anywhere;$('#demoNumbers').checked=SET.demoNumbers!==false;$('#thr').value=SET.thr;$('#fund').value=SET.fund});
+}
+const wopts=v=>Object.entries(WIL).map(([k,w])=>`<option value="${k}" ${k===v?'selected':''}>${w.ar}</option>`).join('');
+function drawQueue(){
+ $('#qn').textContent=SUB.length+' بانتظار';
+ $('#queue').innerHTML=SUB.map(q=>`<form class="q" data-sub="${q.id}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(q.teller)} · ${esc(q.place)}</b><span class="small mut" dir="ltr">${esc(q.phone)}</span></div>
+  <audio controls src="${esc(q.audio)}" style="width:100%"></audio>${q.exp?`<span class="small">الدعوة المقترحة: ${esc(q.exp)}</span>`:''}
+  <div class="f2"><div><label>العنوان</label><input name="title" required></div><div><label>الولاية</label><select name="w">${wopts('wbk')}</select></div>
+  <div class="w"><label>نص الحكاية بالعربية (سطر لكل جملة)</label><textarea name="ar" required></textarea></div>
+  <div class="w"><label>الترجمة الإنجليزية (سطر مقابل كل سطر) ${CLAUDE_ENDPOINT?'· <button type="button" data-tr style="min-height:30px;font-size:12px">ترجم بـ Claude إلى 4 لغات</button>':''}</label><textarea name="en"></textarea><input type="hidden" name="more"></div>
+  <div><label>المشهد</label><select name="kind"><option value="wadi">وادٍ وماء</option><option value="dunes">رمال</option><option value="fort">تراث</option><option value="camp">مبيت</option><option value="home">بيت وضيافة</option></select></div>
+  <div><label>وقت اليوم</label><select name="ph"><option value="morning">صباح</option><option value="noon">ظهيرة</option><option value="sunset">غروب</option><option value="night">ليل</option></select></div>
+  <div><label>خط العرض</label><input name="lat" dir="ltr" inputmode="decimal" placeholder="22.616"></div><div><label>خط الطول</label><input name="lng" dir="ltr" inputmode="decimal" placeholder="59.090"></div>
+  <div><label>نطاق الفتح (م)</label><input name="r" type="number" value="300"></div><div><label>الوقت المقترح</label><input name="time" placeholder="8:30"></div>
+  <div><label>التجربة</label><input name="et" value="${esc((q.exp||'').split('·')[0].trim())}"></div><div><label>السعر (ر.ع)</label><input name="ep" type="number" step="0.5" value="3"></div>
+  </div><div class="acts"><button class="btn2" type="submit">نشر الحكاية</button><button type="button" data-rej="${q.id}">إعادة للراوي</button></div></form>`).join('')||'<p class="mut">لا شيء بانتظار المراجعة. الحكايات تصل من صفحة «الراوي».</p>';
+}
+function drawStories(){
+ const pub=ST.filter(s=>!s.draft);$('#sn').textContent=pub.length+' حكاية';
+ $('#seedbox').innerHTML=pub.length?'':`<p class="mut">لا توجد حكايات في قاعدة البيانات بعد، والزائر يرى العينات المدمجة.</p><button class="btn" id="seed">تحميل الحكايات الأولية (العينات) لتعديلها</button>`;
+ $('#stbl').innerHTML=pub.map(s=>`<tr><td data-l="الحكاية"><b>${esc(s.title?.ar)}</b>${s.hidden?' <span class="tg t-s">مخفية</span>':''}</td><td data-l="الراوي">${esc(s.teller)}</td><td data-l="المكان">${esc(s.site)} · ${WIL[s.w]?.ar||''}</td><td data-l="الصوت">${s.audio?'🎙 حقيقي':'—'}</td>
+  <td><div class="acts"><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">رفع صوت<input type="file" accept="audio/*" data-aud="${s.id}" hidden></label><button data-hide="${s.id}">${s.hidden?'إظهار':'إخفاء'}</button><button data-del="${s.id}">حذف</button></div></td></tr>`).join('');
+}
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='seed'){for(const s of SEED_STORIES){const {id,...d}=s;await store.set('stories',id,{...d,order:SEED_STORIES.indexOf(s)},false)}return}
+ if(t.dataset.hide){const s=ST.find(x=>x.id===t.dataset.hide);return store.set('stories',s.id,{hidden:!s.hidden})}
+ if(t.dataset.del){if(t.dataset.sure){return store.del('stories',t.dataset.del)}t.dataset.sure=1;t.textContent='تأكيد الحذف؟';t.style.background='#FFDCD0';return}
+ if(t.dataset.rej){return store.set('submissions',t.dataset.rej,{status:'returned'})}
+ if(t.hasAttribute('data-tr')){const f=t.closest('form');t.textContent='يترجم…';try{const r=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:f.ar.value.split('\n').filter(Boolean)})});const j=await r.json();f.en.value=(j.lines||[]).map(l=>l.en).join('\n');f.more.value=JSON.stringify(j.lines||[]);t.textContent='✓ تُرجمت (EN · HI · UR · ML)'}catch{t.textContent='تعذّرت الترجمة'}return}
+ if(t.id==='mkqr'){return qrs()}
+ if(t.id==='wipe'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='تأكيد المسح؟';t.style.background='#FFDCD0';return}
+  for(const c of ['events','radar','codes','crowd']){for(const d of await store.list(c))await store.del(c,d.id)}$('#wm').textContent='✓ مُسحت بيانات التجربة.';t.textContent='مسح بيانات التجربة';delete t.dataset.sure;t.style.background=''}
+});
+document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.aud&&i.files[0]){const f=i.files[0],id=i.dataset.aud;i.closest('label').firstChild.textContent='يرفع…';
+ try{const url=await store.upload(`stories/${id}-${Date.now()}.${(f.name.split('.').pop()||'mp3')}`,f);await store.set('stories',id,{audio:url})}catch(err){alert('تعذّر الرفع: '+err.message)}}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.id==='setf'){await store.set('settings','main',{anywhere:$('#anywhere').checked,demoNumbers:$('#demoNumbers').checked,thr:+$('#thr').value||50,fund:+$('#fund').value||0});$('#setm').textContent=' ✓ حُفظ';return}
+ if(f.dataset.sub){const q=SUB.find(x=>x.id===f.dataset.sub),ar=f.ar.value.split('\n').map(x=>x.trim()).filter(Boolean),en=f.en.value.split('\n').map(x=>x.trim());let more=[];try{more=JSON.parse(f.more.value||'[]')}catch{}
+  const w=f.w.value,lines=ar.map((l,i)=>({ar:l,en:en[i]||'',...(more[i]||{}),ar:l}));const cols=['#1FA8A6','#E07A55','#E3A55B','#7A3F78','#1F2347'];
+  const words=String(q.teller||'').trim().split(/\s+/);const ini=(words[1]||words[0]||'ر')[0];
+  const id='t'+Date.now().toString(36);
+  await store.set('stories',id,{site:q.place,w,kind:f.kind.value,ph:f.ph.value,time:f.time.value||'—',teller:q.teller,ini,tcol:cols[ST.length%cols.length],village:WIL[w].ar,min:'',lat:+f.lat.value||WIL[w].lat,lng:+f.lng.value||WIL[w].lng,r:+f.r.value||300,
+   title:{ar:f.title.value.trim()},lines,audio:q.audio,wa:q.phone,exp:f.et.value?{t:f.et.value,d:(q.exp.split('·')[1]||'').trim(),p:+f.ep.value||0}:null,order:ST.length},false);
+  await store.set('submissions',q.id,{status:'published',story:id})}
+});
+async function qrs(){
+ try{if(!window.QRCode)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}catch{$('#qrsheet').textContent='تعذّر تحميل مولّد الرموز. تأكد من الاتصال بالإنترنت.';return}
+ const base=location.href.replace(/admin\.html.*$/,'index.html');const pub=(ST.filter(s=>!s.draft).length?ST.filter(s=>!s.draft):SEED_STORIES).filter(s=>!s.hidden);
+ $('#qrsheet').innerHTML=`<button class="btn noprint" onclick="window.print()" style="width:100%;margin-bottom:12px">طباعة</button><div class="qrs">${pub.map(s=>`<div class="qrc"><b>${esc(s.title?.ar)}</b><div class="qr" id="qr-${s.id}"></div><span class="small">${esc(s.site)}</span><span class="small mut">امسح لتسمع الحكاية · Scan to hear the story</span></div>`).join('')}</div>`;
+ pub.forEach(s=>new QRCode(document.getElementById('qr-'+s.id),{text:`${base}?s=${s.id}`,width:160,height:160,colorDark:'#1F2347',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}));
+}
+gate();
+</script>
+</body>
+</html>
