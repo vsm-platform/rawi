@@ -46,3 +46,5 @@ a{color:var(--teal)}
 .note{font-size:13px;color:var(--mut)}
 @media(max-width:600px){.f2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.dots{display:inline-flex;gap:5px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:#1FA8A6;animation:dot 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s;background:#E3A55B}.dots i:nth-child(3){animation-delay:.3s;background:#E07A55}@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
