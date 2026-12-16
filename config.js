@@ -3,12 +3,12 @@
 //    إذا تُركت فارغة يعمل الموقع في "وضع العرض المحلي": البيانات تُحفظ في المتصفح
 //    وتتزامن بين تبويبات المتصفح نفسه (مفيد للعرض على لابتوب واحد).
 export const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCWwDHJvPaZJMFB0HVv6Azw8EzyejlAnF0",
+  authDomain: "rawi-81d19.firebaseapp.com",
+  projectId: "rawi-81d19",
+  storageBucket: "rawi-81d19.firebasestorage.app",
+  messagingSenderId: "13046568796",
+  appId: "1:13046568796:web:8e5d62f40409697cdd1399"
 };
 
 // 2) رابط وظيفة Claude بعد نشرها (functions/index.js). اتركه فارغًا لاستخدام الإجابات المحاكاة.
