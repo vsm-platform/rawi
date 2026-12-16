@@ -51,7 +51,7 @@ textarea{min-height:90px}
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <script type="module">
 import {esc,WIL,SEED_STORIES,brand} from './data.js';
-import {getStore} from './store.js';
+import {getStore,audioSrc} from './store.js';
 import {ADMINS,CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
 $('#topbar').innerHTML=brand('ADMIN')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a href="basira.html">بصيرة</a><a class="on" href="admin.html">لوحة التحكم</a></nav>`;
@@ -70,7 +70,7 @@ const wopts=v=>Object.entries(WIL).map(([k,w])=>`<option value="${k}" ${k===v?'s
 function drawQueue(){
  $('#qn').textContent=SUB.length+' بانتظار';
  $('#queue').innerHTML=SUB.map(q=>`<form class="q" data-sub="${q.id}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(q.teller)} · ${esc(q.place)}</b><span class="small mut" dir="ltr">${esc(q.phone)}</span></div>
-  <audio controls src="${esc(q.audio)}" style="width:100%"></audio>${q.exp?`<span class="small">الدعوة المقترحة: ${esc(q.exp)}</span>`:''}
+  <audio controls data-ref="${esc(q.audio)}" style="width:100%"></audio>${q.exp?`<span class="small">الدعوة المقترحة: ${esc(q.exp)}</span>`:''}
   <div class="f2"><div><label>العنوان</label><input name="title" required></div><div><label>الولاية</label><select name="w">${wopts('wbk')}</select></div>
   <div class="w"><label>نص الحكاية بالعربية (سطر لكل جملة)</label><textarea name="ar" required></textarea></div>
   <div class="w"><label>الترجمة الإنجليزية (سطر مقابل كل سطر) ${CLAUDE_ENDPOINT?'· <button type="button" data-tr style="min-height:30px;font-size:12px">ترجم بـ Claude إلى 4 لغات</button>':''}</label><textarea name="en"></textarea><input type="hidden" name="more"></div>
@@ -80,6 +80,7 @@ function drawQueue(){
   <div><label>نطاق الفتح (م)</label><input name="r" type="number" value="300"></div><div><label>الوقت المقترح</label><input name="time" placeholder="8:30"></div>
   <div><label>التجربة</label><input name="et" value="${esc((q.exp||'').split('·')[0].trim())}"></div><div><label>السعر (ر.ع)</label><input name="ep" type="number" step="0.5" value="3"></div>
   </div><div class="acts"><button class="btn2" type="submit">نشر الحكاية</button><button type="button" data-rej="${q.id}">إعادة للراوي</button></div></form>`).join('')||'<p class="mut">لا شيء بانتظار المراجعة. الحكايات تصل من صفحة «الراوي».</p>';
+ document.querySelectorAll('audio[data-ref]').forEach(async a=>{a.src=await audioSrc(a.dataset.ref)});
 }
 function drawStories(){
  const pub=ST.filter(s=>!s.draft);$('#sn').textContent=pub.length+' حكاية';

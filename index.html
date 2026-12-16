@@ -78,7 +78,7 @@ body{background:#0E1024}
 
 <script type="module">
 import {esc,rnd,scene,dist,keyOf,WIL,LANGS,UI,SEED_STORIES,LC,STAR,LINE,GRAD_DARK} from './data.js';
-import {getStore,track} from './store.js';
+import {getStore,track,audioSrc} from './store.js';
 import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store=await getStore();
@@ -157,10 +157,10 @@ function rewardCode(){if(!S.code){S.code='RW-'+Math.random().toString(36).slice(
 /* ---------------- audio ---------------- */
 function stopAll(){clearInterval(S.timer);S.playing=false;if(AU)AU.pause();if(S.speaking){speechSynthesis.cancel();S.speaking=false}}
 function listened(s){track('listen',{story:s.id,lang:S.lang,full:!!S.unlocked[s.id]})}
-function playToggle(){
+async function playToggle(){
  const s=plan()[S.cur],open=!!S.unlocked[s.id],n=open?s.lines.length:1;
  if(s.audio){
-  if(!AU||AU.dataset.id!==s.id){if(AU)AU.pause();AU=new Audio(s.audio);AU.dataset.id=s.id;
+  if(!AU||AU.dataset.id!==s.id){if(AU)AU.pause();AU=new Audio(await audioSrc(s.audio));AU.dataset.id=s.id;
    AU.ontimeupdate=()=>{if(!isFinite(AU.duration))return;S.prog=Math.min(1,AU.currentTime/AU.duration);S.line=Math.min(s.lines.length-1,Math.floor(S.prog*s.lines.length));if(!open&&S.prog>=1/s.lines.length){AU.pause();S.playing=false}render()};
    AU.onended=()=>{S.playing=false;S.prog=1;render()}}
   if(S.playing){AU.pause();S.playing=false;return render()}

@@ -39,11 +39,11 @@ function makeLocal() {
 
 /* ---------------- firebase mode ---------------- */
 async function makeFirebase() {
-  const [{ initializeApp }, A, F, S] = await Promise.all([
-    import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'),
-    import(FB + 'firebase-firestore.js'), import(FB + 'firebase-storage.js')]);
+  const [{ initializeApp }, A, F] = await Promise.all([
+    import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'), import(FB + 'firebase-firestore.js')]);
   const app = initializeApp(FIREBASE_CONFIG);
-  const auth = A.getAuth(app), db = F.getFirestore(app), st = S.getStorage(app);
+  const auth = A.getAuth(app), db = F.getFirestore(app);
+  const toDataURL = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
   const s = {
     mode: 'firebase', uid: null, user: null,
     async init() {
@@ -59,7 +59,13 @@ async function makeFirebase() {
     async get(c, id) { const d = await F.getDoc(F.doc(db, c, id)); return d.exists() ? { id: d.id, ...d.data() } : null; },
     async list(c) { const q = await F.getDocs(F.collection(db, c)); return q.docs.map(d => ({ id: d.id, ...d.data() })); },
     watch(c, cb) { return F.onSnapshot(F.collection(db, c), q => cb(q.docs.map(d => ({ id: d.id, ...d.data() }))), e => console.warn(c, e)); },
-    async upload(path, blob) { const r = S.ref(st, path); await S.uploadBytes(r, blob); return await S.getDownloadURL(r); },
+    // الصوت يُحفظ داخل Firestore (دون Storage) بحد أقصى ~700 كيلوبايت للتسجيل
+    async upload(path, blob) {
+      if (blob.size > 700 * 1024) throw new Error('التسجيل أطول من المسموح (حوالي دقيقتين). سجّل حكاية أقصر أو اضغط الملف.');
+      const id = path.replace(/[^a-z0-9]/gi, '-');
+      await F.setDoc(F.doc(db, 'audio', id), { data: await toDataURL(blob), type: blob.type || 'audio/webm', ts: Date.now() });
+      return 'fsa:' + id;
+    },
     async signInAdmin() { const p = new A.GoogleAuthProvider(); const r = await A.signInWithPopup(auth, p); this.user = r.user; this.uid = r.user.uid; return r.user; },
     async signOut() { await A.signOut(auth); this.user = null; }
   };
@@ -72,6 +78,15 @@ export async function getStore() {
   try { _store = hasFB ? await makeFirebase() : makeLocal(); await _store.init(); }
   catch (e) { console.warn('Firebase unavailable, using local mode', e); _store = makeLocal(); await _store.init(); }
   return _store;
+}
+
+// يحوّل مرجع الصوت إلى رابط قابل للتشغيل
+const _aud = {};
+export async function audioSrc(ref) {
+  if (!ref || !String(ref).startsWith('fsa:')) return ref;
+  if (_aud[ref]) return _aud[ref];
+  const s = await getStore(); const d = await s.get('audio', ref.slice(4));
+  return (_aud[ref] = d ? d.data : '');
 }
 
 // سجل حدث (استماع، فتح، حجز، سؤال...) لتقرأه بصيرة

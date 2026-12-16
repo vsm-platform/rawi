@@ -31,7 +31,7 @@
   <div><label for="ph">رقم واتساب للحجوزات</label><input id="ph" dir="ltr" inputmode="tel" placeholder="9689xxxxxxx"></div>
   <div class="w"><label for="pl">المكان الذي تحكي عنه</label><input id="pl" required placeholder="مثال: برك وادي بني خالد"></div>
   <div class="w"><label for="ex">التجربة التي تدعو لها الزائر (اختياري)</label><input id="ex" placeholder="مثال: قهوة وتمر في بيتي · 45 دقيقة · 3 ر.ع"></div>
-  <div class="w"><label>حكايتك بصوتك (دقيقة إلى ثلاث)</label>
+  <div class="w"><label>حكايتك بصوتك (دقيقة إلى دقيقتين)</label>
    <div class="rec"><button type="button" class="recb" id="recb" aria-label="تسجيل">🎙</button><div><b id="rect">اضغط للتسجيل</b><div class="small mut">أو ارفع رسالة صوتية من واتساب:</div><input type="file" id="file" accept="audio/*" style="margin-top:6px"></div></div>
    <audio id="prev" controls style="width:100%;margin-top:10px;display:none"></audio></div>
  </div><button class="btn" style="margin-top:14px;width:100%" id="send" type="submit">إرسال الحكاية للمراجعة</button><p id="sm" class="small" style="margin:8px 0 0"></p></form>
@@ -52,10 +52,10 @@ $('#n').value=ls.get('name','');$('#ph').value=ls.get('phone','');
 let blob=null,rec=null,chunks=[],t0=0,tick=null,EV=[],ST=SEED_STORIES;
 $('#recb').onclick=async()=>{
  if(rec&&rec.state==='recording'){rec.stop();return}
- try{const ms=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(ms);chunks=[];
+ try{const ms=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(ms,{audioBitsPerSecond:32000});chunks=[];
   rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{ms.getTracks().forEach(t=>t.stop());clearInterval(tick);blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});$('#prev').src=URL.createObjectURL(blob);$('#prev').style.display='block';$('#recb').classList.remove('on');$('#recb').textContent='🎙';$('#rect').textContent='✓ تم التسجيل · يمكنك الاستماع أو إعادة التسجيل'};
-  rec.start();t0=Date.now();$('#recb').classList.add('on');$('#recb').textContent='■';tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('#rect').textContent=`جارٍ التسجيل ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · اضغط للإيقاف`;if(s>=240)rec.stop()},500);
+  rec.start();t0=Date.now();$('#recb').classList.add('on');$('#recb').textContent='■';tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('#rect').textContent=`جارٍ التسجيل ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · اضغط للإيقاف`;if(s>=150)rec.stop()},500);
  }catch{$('#rect').textContent='لم يُسمح بالمايكروفون. ارفع ملفًا صوتيًا بدلًا من ذلك.'}};
 $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;blob=f;$('#prev').src=URL.createObjectURL(f);$('#prev').style.display='block';$('#rect').textContent='✓ '+f.name};
 $('#sf').onsubmit=async e=>{e.preventDefault();const m=$('#sm');
