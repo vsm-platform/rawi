@@ -209,7 +209,8 @@ function kb(){return {crowd_wadi_pools:CROWD?['quiet','moderate','car park full'
  stories:STORIES.filter(x=>!x.extra).map(x=>({place:x.site,wilayat:WIL[x.w]?.ar,time:x.time,storyteller:x.teller,title:x.title?.ar,summary:(x.lines||[]).map(l=>l.en||l.ar).join(' '),experience:x.exp?.p?{name:x.exp.t,duration:x.exp.d,price_omr:x.exp.p}:null}))}}
 async function ask(q){
  S.chat.push({u:1,t:q});S.typing=true;render();let r=null;
- if(CLAUDE_ENDPOINT){try{const res=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'ask',q,lang:LANGS[S.lang].n,kb:kb()})});if(res.ok)r=await res.json()}catch{}}
+ const hist=S.chat.slice(-7,-1).map(m=>({u:m.u?1:0,t:m.t}));
+ if(CLAUDE_ENDPOINT){for(let i=0;i<2&&!r;i++){try{const res=await fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'ask',q,lang:LANGS[S.lang].n,kb:kb(),hist})});if(res.ok){const j=await res.json();if(j&&j.answer&&j.answer.replace(/[.…\s]/g,''))r=j}}catch{}}}
  if(!r)r=offline(q);
  S.typing=false;S.chat.push({t:r.answer,miss:!r.found});
  track('ask',{q,lang:S.lang,found:!!r.found});
@@ -217,6 +218,7 @@ async function ask(q){
  render();
 }
 function offline(q){
+ if(/^\s*(السلام|سلام|مرحب|اهلا|أهلا|هلا|صباح|مساء|hi|hello|hey|من انت|من أنت|who are you)/i.test(q))return {found:true,answer:'وعليكم السلام وأهلًا بك! أنا راوي، صوت حكايات أهالي شمال الشرقية. ابدأ رحلتك واسمع حكاية أم سالم عن الفلج، أو اسألني عن الغداء والزحام.'};
  if(/غد|أكل|اكل|مطعم|lunch|food|eat/i.test(q))return {found:true,answer:'أم خالد تطبخ الهريس في بيتها بالوادي (12:30، 5 ر.ع). اسمع حكايتها في رحلتك واحجز عبر واتساب.'};
  if(/زحم|ازدحام|مزدحم|crowd|busy/i.test(q))return {found:true,answer:CROWD?['البرك هادئة الآن.','الزحام متوسط الآن.','الموقف ممتلئ حسب آخر بلاغ. اذهب بعد الرابعة.'][CROWD.level]:'لا يوجد بلاغ زحام حديث. أهدأ الأوقات قبل التاسعة وبعد الرابعة.'};
  if(/حمام|دورة مياه|toilet|wc/i.test(q))return {found:true,answer:'دورات المياه عند الموقف الرئيسي للبرك.'};
