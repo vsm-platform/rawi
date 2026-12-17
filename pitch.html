@@ -38,7 +38,6 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 #s1 .l2{font-size:56px;font-weight:600}
 #s1 .l3{font-size:62px;font-weight:700}
 /* slide 2 logo */
-#s2{display:grid;place-items:center;text-align:center;align-content:center;gap:10px}
 #lg{width:760px;height:400px}
 #lg .ln{stroke-dasharray:420;stroke-dashoffset:420}
 #s2.active #lg .ln{animation:draw 2.2s .3s cubic-bezier(.6,.1,.2,1) forwards}
@@ -46,12 +45,7 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 #s2.active #lg .st{animation:star 1s 2.2s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes star{to{transform:none;opacity:1}}
-#s2 .word{font-size:150px;font-weight:800;line-height:1;margin-top:-30px;opacity:0}
-#s2.active .word{animation:fade 1s 2.6s forwards}
-#s2 .en{font:500 30px Outfit;letter-spacing:.6em;color:var(--teal);opacity:0;margin-top:64px}
-#s2.active .en{animation:fade 1s 2.9s forwards}
 @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-#s2 .tag{font-size:44px;font-weight:600;margin-top:34px}
 /* phones */
 .phones{position:absolute;inset-inline-start:110px;top:150px;display:flex;gap:28px}
 .ph{width:270px;height:560px;border-radius:46px;padding:12px;background:#0C0D1E;box-shadow:0 0 0 2px #2C2F55,0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -40px rgba(63,208,201,.35);position:relative}
@@ -164,6 +158,81 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 #s1 .place{font-size:26px;color:var(--sand);letter-spacing:.06em}
 #s1 .leg{font-size:64px;font-weight:700;line-height:1.45;max-width:1300px;text-shadow:0 8px 30px rgba(0,0,0,.6)}
 #s1 .src{inset-inline-start:0;inset-inline-end:0;text-align:center}
+
+/* ===== v3 visuals ===== */
+.dunes{position:absolute;left:0;right:0;bottom:0;width:100%;height:330px;pointer-events:none}
+.moonx{position:absolute;top:30px;inset-inline-end:40px;width:130px;height:130px;pointer-events:none;opacity:.9}
+#s0{display:grid;align-content:center;justify-items:center;text-align:center;gap:40px;padding-bottom:190px}
+#s0 .ev{display:inline-block;font-size:22px;color:#CFCBEA;padding:10px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,9,32,.4)}
+#s0 .tease{font-size:120px;font-weight:800;line-height:1.2;text-shadow:0 12px 50px rgba(0,0,0,.55)}
+#s1{display:grid;align-content:center;justify-items:center;text-align:center;gap:34px;padding-bottom:170px}
+#s1 .who{display:flex;align-items:center;gap:30px}
+#s1 .av{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:72px;font-weight:800;color:#0B0D28;background:linear-gradient(135deg,var(--teal),var(--sand),var(--coral));box-shadow:0 0 0 8px rgba(255,255,255,.06),0 20px 60px -10px rgba(240,138,90,.5)}
+#s1 .nm{font-size:96px;font-weight:800;line-height:1.05;text-align:start}
+#s1 .from{font-size:30px;color:var(--mut);text-align:start;margin-top:22px}
+#s1 .stat{font-size:46px;font-weight:700}
+#s1 .src,#s2 .src{inset-inline-start:0;inset-inline-end:0;text-align:center}
+.tl{position:absolute;left:150px;right:150px;top:300px;height:150px}
+.tl .bar{position:absolute;top:30px;inset-inline-start:0;inset-inline-end:0;height:4px;border-radius:4px;background:linear-gradient(270deg,var(--teal),rgba(255,255,255,.12))}
+.tl .nd{position:absolute;top:0;left:var(--x);transform:translateX(-50%);display:grid;justify-items:center;gap:8px;text-align:center;width:260px}
+.tl .nd i{width:26px;height:26px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 8px rgba(63,208,201,.18);margin-top:19px}
+.tl .nd.end i{background:var(--coral);box-shadow:0 0 0 8px rgba(240,138,90,.2)}
+.tl .nd b{font:700 40px Outfit;margin-top:6px}
+.tl .nd span{font-size:26px;color:#DCD8F0}
+.res{position:absolute;left:150px;right:150px;top:500px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.res>div{padding:26px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);text-align:center;display:grid;gap:6px}
+.res b{font:800 64px/1.15 Outfit,Alexandria}
+.res span{font-size:26px;color:var(--mut)}
+.note2{position:absolute;left:0;right:0;top:720px;text-align:center;font-size:30px;font-weight:600}
+#s3r{display:grid;place-items:center;align-content:center;gap:36px;padding-bottom:170px}
+.lock{display:flex;align-items:center;gap:34px;direction:rtl}
+.lock .sym{width:300px;height:156px}
+.lock .wm{display:grid;justify-items:center;line-height:1}
+.lock .wm b{font-size:190px;font-weight:800;line-height:.95}
+.lock .wm small{font:500 34px Outfit;letter-spacing:.62em;margin-inline-start:.62em;color:var(--teal);margin-top:70px;direction:ltr}
+.lock .ln{stroke-dasharray:420;stroke-dashoffset:420}
+.slide.active .lock .ln{animation:draw 2s .2s cubic-bezier(.6,.1,.2,1) forwards}
+.lock .st{transform-origin:200px 30px;transform:scale(0);opacity:0}
+.slide.active .lock .st{animation:star .9s 2s cubic-bezier(.2,1.6,.4,1) forwards}
+.lock .wm{opacity:0}.slide.active .lock .wm{animation:fade 1s 1.2s forwards}
+#s3r .tag{font-size:46px;font-weight:600}
+.lock.top{position:absolute;top:40px;left:0;right:0;justify-content:center;gap:20px}
+.lock.top .sym{width:150px;height:78px}.lock.top .wm b{font-size:84px}.lock.top .wm small{font-size:17px;margin-top:32px}
+/* journey */
+.cap2{position:absolute;left:180px;right:180px;top:230px;min-height:110px;text-align:center;padding:18px 26px;border-radius:24px;background:rgba(10,9,32,.5);border:1px solid rgba(255,255,255,.12)}
+.cap2 .ar{font-size:34px;font-weight:700}
+.cap2 .hi{font-size:24px;color:#CFCBEA;margin-top:6px;font-family:'Noto Sans Devanagari',Outfit,sans-serif}
+.route{position:absolute;left:100px;right:100px;top:380px;width:1400px;height:260px}
+.wl{position:absolute;top:372px;font-size:22px;color:var(--sand);letter-spacing:.04em}
+.stops{position:absolute;left:100px;right:100px;top:410px;height:260px}
+.stp{position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);width:240px;display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:22px;background:rgba(20,18,50,.75);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.stp.s{transform:translateX(-50%) translateY(26px)}.stp.s.on{transform:translateX(-50%)}
+.stp i{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(63,208,201,.25),rgba(240,138,90,.25))}
+.stp b{font-size:22px}.stp span{font-size:18px;color:var(--mut)}
+.stp em{font:700 26px Outfit,Alexandria;font-style:normal;color:#FFE3A8}
+.sum{position:absolute;left:0;right:0;top:705px;display:flex;justify-content:center;gap:70px}
+.sum>div{display:grid;justify-items:center;gap:2px}
+.sum span{font-size:22px;color:var(--mut)}
+.sum b{font:800 60px/1.1 Outfit,Alexandria}
+.sum b span{font:inherit;color:inherit}
+#s4j .src{inset-inline-start:0;inset-inline-end:0;text-align:center}
+/* more overlay */
+#more{position:absolute;inset:0;z-index:30;background:rgba(8,8,26,.94);backdrop-filter:blur(8px);padding:70px 110px;display:none}
+#more.on{display:block}
+#more .mhd{display:flex;justify-content:space-between;align-items:center}
+#more .mhd b{font-size:44px}
+#more .mhd button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:50px}
+.mgrid button{display:grid;justify-items:start;gap:8px;text-align:start;padding:34px;border-radius:28px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#fff}
+.mgrid button:hover{border-color:var(--teal)}
+.mgrid i{font-style:normal;font-size:40px}.mgrid b{font-size:36px}.mgrid span{font-size:24px;color:var(--mut)}
+.mdet{display:none;margin-top:24px}.mdet.on{display:block}
+.mdet h3{font-size:56px;margin:14px 0 30px}
+.mback{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 22px;font-size:22px}
+.mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mcards .co .n{font-size:46px}
+.msrc{margin-top:26px;font-size:18px;color:#8F8CB3}
+#rc{padding:10px}
 /* remote card */
 #rc{position:fixed;bottom:18px;left:18px;z-index:50;background:#fff;color:#111;border-radius:16px;padding:14px;display:none;gap:10px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:Alexandria}
 #rc.on{display:flex}
@@ -213,101 +282,124 @@ html.preview #tools,html.preview #rc{display:none!important}
 <div class="neb" aria-hidden="true"></div>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="shoot" aria-hidden="true"><i></i><i></i><i></i></div>
-<svg class="dune" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,170 C260,110 470,120 700,150 C930,180 1120,110 1340,96 C1450,90 1540,110 1600,124 L1600,220 L0,220Z" fill="#2E2452" opacity=".7"/><path d="M0,200 C300,160 600,178 900,190 C1150,200 1400,168 1600,176 L1600,220 L0,220Z" fill="#3A2C5E" opacity=".8"/></svg>
+<svg class="moonx" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="mh"><stop offset="0" stop-color="#FFE9BE" stop-opacity=".35"/><stop offset="1" stop-color="#FFE9BE" stop-opacity="0"/></radialGradient><mask id="mm"><rect width="200" height="200" fill="#000"/><circle cx="100" cy="100" r="30" fill="#fff"/><circle cx="114" cy="90" r="27" fill="#000"/></mask></defs><circle cx="100" cy="100" r="90" fill="url(#mh)"/><rect width="200" height="200" fill="#FFF1D2" mask="url(#mm)"/></svg>
+<svg class="dunes" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true"><defs>
+ <linearGradient id="d1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3B2F66"/><stop offset="1" stop-color="#241D47"/></linearGradient>
+ <linearGradient id="d2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2C2453"/><stop offset=".5" stop-color="#4A3567"/><stop offset="1" stop-color="#2C2453"/></linearGradient>
+ <linearGradient id="d3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1C1738"/><stop offset="1" stop-color="#110E26"/></linearGradient>
+ <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#F0B66A" stop-opacity="0"/><stop offset=".5" stop-color="#F0B66A" stop-opacity=".45"/><stop offset="1" stop-color="#F0B66A" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0,210 C180,150 330,140 520,185 C700,228 860,150 1040,128 C1220,106 1380,170 1600,150 L1600,420 L0,420Z" fill="url(#d1)" opacity=".85"/>
+ <path d="M0,290 C220,230 420,250 640,282 C860,314 1010,236 1220,222 C1380,212 1500,250 1600,262 L1600,420 L0,420Z" fill="url(#d2)"/>
+ <path d="M0,290 C220,230 420,250 640,282 C860,314 1010,236 1220,222 C1380,212 1500,250 1600,262" fill="none" stroke="url(#rim)" stroke-width="2"/>
+ <path d="M0,360 C260,322 520,340 800,356 C1080,372 1320,330 1600,340 L1600,420 L0,420Z" fill="url(#d3)"/>
+</svg>
 
-<!-- 1 · hook: the legend -->
-<section class="slide" id="s1" data-steps="3">
- <svg class="cave" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-   <radialGradient id="cvg" cx="50%" cy="70%" r="50%"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".95"/><stop offset=".35" stop-color="#F08A5A" stop-opacity=".55"/><stop offset="1" stop-color="#F08A5A" stop-opacity="0"/></radialGradient>
-   <linearGradient id="mt1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2A2552"/><stop offset="1" stop-color="#120F2E"/></linearGradient>
-   <linearGradient id="mt2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1B1840"/><stop offset="1" stop-color="#0A0920"/></linearGradient>
-   <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6DE"/><stop offset=".6" stop-color="#FFE3A8"/><stop offset="1" stop-color="#FFE3A8" stop-opacity="0"/></radialGradient>
-  </defs>
-  <mask id="cres"><rect width="1600" height="900" fill="#000"/><circle cx="1360" cy="150" r="46" fill="#fff"/><circle cx="1380" cy="138" r="42" fill="#000"/></mask>
-  <circle class="halo" cx="1360" cy="150" r="140" fill="url(#moon)" opacity=".16"/>
-  <rect width="1600" height="900" fill="#FFF1CF" mask="url(#cres)"/>
-  <path d="M0,560 L120,470 L210,520 L330,380 L430,450 L560,330 L690,430 L790,360 L900,450 L1010,340 L1130,440 L1240,370 L1360,460 L1470,390 L1600,470 L1600,900 L0,900Z" fill="url(#mt1)" opacity=".9"/>
-  <path d="M0,690 L150,600 L260,650 L380,540 L520,620 L640,520 L740,580 C770,590 790,600 800,640 C810,600 830,590 860,580 L960,520 L1080,610 L1200,540 L1330,630 L1460,560 L1600,640 L1600,900 L0,900Z" fill="url(#mt2)"/>
-  <ellipse class="glow" cx="800" cy="650" rx="230" ry="150" fill="url(#cvg)"/>
-  <path d="M752,700 C752,655 772,628 800,628 C828,628 848,655 848,700Z" fill="#FFD9A0" class="mouth"/>
-  <path d="M0,800 C300,760 520,790 800,770 C1080,750 1300,790 1600,770 L1600,900 L0,900Z" fill="#0A0920"/>
-  <path d="M640,840 C720,820 880,820 960,840" stroke="#3FD0C9" stroke-width="3" fill="none" opacity=".5"/>
- </svg>
- <div class="intro">
-  <div class="ev">هاكثون شمال الشرقية للاقتصاد المبتكر 2026 · مساق الاقتصاد السياحي الذكي</div>
-  <div class="tease">في كل مكانٍ هنا <span class="grad">حكاية</span>…<br><span class="mut" style="font-size:.7em;font-weight:600">تنتظر من يسمعها</span></div>
+<!-- 0 · waiting screen -->
+<section class="slide" id="s0" data-steps="0">
+ <div class="ev">هاكثون شمال الشرقية للاقتصاد المبتكر 2026 · مساق الاقتصاد السياحي الذكي</div>
+ <div class="tease">زائرٌ واحد…<br><span class="grad">ورحلتان</span></div>
+ <aside class="notes"><p data-k="0">(شاشة الانتظار. اتركها والمحكّمون يجلسون. ابدأ بعد صمت ثانيتين.)</p></aside>
+</section>
+
+<!-- 1 · meet Arjun -->
+<section class="slide" id="s1" data-steps="2">
+ <div class="who">
+  <div class="av">أ</div>
+  <div><div class="nm">أرجون</div><div class="from">من كيرالا، الهند · يصل وادي بني خالد صباح العيد</div></div>
  </div>
- <div class="legw">
-  <div class="place s" data-s="1">✦ من كهف مقل · وادي بني خالد ✦</div>
-  <div class="leg s" data-s="1">«يُروى أن من يطرق صخر الكهف ويقول:<br><span class="grad">سالم بن سليم سلام</span><br>تنفتح له بساتين وأنهار باردة.»</div>
-  <div class="tr s" data-s="2"><span>कहा जाता है कि जो गुफा की चट्टान पर दस्तक देकर कहता है «सालिम बिन सलीम, सलाम», उसके लिए बाग़ और ठंडी नदियाँ खुल जाती हैं।</span><span dir="ltr">It is said that whoever knocks on the cave rock and says “Salim bin Salim, salam” will see gardens and cool streams open before him.</span><span>ഗുഹയുടെ പാറയിൽ മുട്ടി «സാലിം ബിൻ സലീം, സലാം» എന്ന് പറയുന്നവർക്ക് തോട്ടങ്ങളും തണുത്ത അരുവികളും തുറക്കുമെന്ന് പറയപ്പെടുന്നു.</span><span>کہا جاتا ہے کہ جو غار کی چٹان پر دستک دے کر کہے «سالم بن سلیم، سلام»، اس کے لیے باغ اور ٹھنڈی نہریں کھل جاتی ہیں۔</span></div>
-  <div class="hook3 s" data-s="3">حكاية عمرها مئات السنين…<br><span class="mut">لم يسمعها أحد من</span> <span class="grad">32,142</span> <span class="mut">زائرًا مرّوا بجانبه في عيد واحد.</span></div>
- </div>
- <div class="src s" data-s="3">عدد الزوار: وزارة التراث والسياحة، عيد الفطر 2025</div>
+ <div class="stat s" data-s="1">واحد من <span class="grad">32,142</span> زائرًا للوادي في أسبوع عيد واحد</div>
+ <div class="stat s" data-s="2"><span class="grad">89%</span> منهم مثله: زوار آسيويون</div>
+ <div class="src">وزارة التراث والسياحة، عيد الفطر 2025</div>
  <aside class="notes">
-  <p data-k="0">(هذه شاشة الانتظار. اتركها ظاهرة والمحكّمون يجلسون. عندما تبدأ: صمت ثانيتين، ثم انقر.)</p>
-  <p data-k="1">(اقرأ الأسطورة بصوت هادئ:) «يُروى أن من يطرق صخر الكهف ويقول: سالم بن سليم سلام… تنفتح له بساتين وأنهار باردة.»</p>
-  <p data-k="2">«هذه حكاية من كهف مقل في وادي بني خالد. والآن تخيلوها بلغة الزائر: بالهندية، والإنجليزية، والمليالم.»</p>
-  <p data-k="3">«حكاية عمرها مئات السنين… ولم يسمعها أحد من 32 ألف زائر مرّوا بجانب الكهف في عيد واحد فقط.»</p>
+  <p data-k="0">«هذا أرجون. من كيرالا، يعمل في مسقط، ويصل وادي بني خالد صباح العيد.»</p>
+  <p data-k="1">«أرجون واحد من 32 ألف زائر دخلوا الوادي في أسبوع عيد الفطر وحده.»</p>
+  <p data-k="2">«وتسعة من كل عشرة منهم مثله: زوار آسيويون. دعونا نتابع رحلته.»</p>
  </aside>
 </section>
 
-<!-- 2 · problem -->
-<section class="slide" id="s2b" data-steps="3">
- <div class="kick">المشكلة</div>
- <h2 style="margin-top:8px">الزائر يمرّ… <span class="grad">والمكان لا يستفيد</span></h2>
- <div class="facts">
-  <div class="fact s" data-s="1"><b class="grad">89%</b><span>من زوار الوادي في العيد آسيويون</span><small>الحكاية واللافتة والتحذير لا تصلهم بلغتهم</small></div>
-  <div class="fact s" data-s="2"><b class="grad">نصف ليلة</b><span>متوسط إقامة نزيل الفندق في المحافظة</span><small>الأقل بين المحافظات، مقابل 1.7 ليلة في ظفار</small></div>
-  <div class="fact s" data-s="3"><b class="grad">صفر</b><span>يصل لأهل المكان من حكاياته</span><small>الأهالي أصحاب المكان، لكنهم خارج اقتصاده</small></div>
+<!-- 2 · journey today -->
+<section class="slide" id="s2" data-steps="2">
+ <div class="kick">الرحلة الأولى · اليوم</div>
+ <h2 style="margin-top:8px">ساعتان… <span class="grad">ثم يغادر</span></h2>
+ <div class="tl short">
+  <div class="bar"></div>
+  <div class="nd" style="--x:88%"><i></i><b>8:00</b><span>يصل البرك</span></div>
+  <div class="nd" style="--x:56%"><i></i><b>8:30</b><span>يسبح ويلتقط الصور</span></div>
+  <div class="nd end" style="--x:24%"><i></i><b>10:00</b><span>يغادر إلى مسقط</span></div>
  </div>
- <div class="src" style="inset-inline-end:110px;text-align:center;bottom:72px">المصادر: وزارة التراث والسياحة (عيد الفطر 2025) · المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7 (394 ألف نزيل، 197 ألف ليلة)</div>
+ <div class="res">
+  <div class="s" data-s="1"><b class="grad">ساعتان</b><span>كل وقته في المحافظة</span></div>
+  <div class="s" data-s="1"><b class="grad">صفر</b><span>ريال لأهل المكان</span></div>
+  <div class="s" data-s="1"><b class="grad">لا شيء</b><span>تعرفه المحافظة عنه</span></div>
+ </div>
+ <div class="note2 s" data-s="2">وحتى من ينزل في فنادق المحافظة يبقى <span class="grad">نصف ليلة</span> في المتوسط، الأقل بين المحافظات (ظفار 1.7)</div>
+ <div class="src">المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7: 394 ألف نزيل، 197 ألف ليلة</div>
  <aside class="notes">
-  <p data-k="0">«المشكلة ليست في عدد الزوار. المشكلة أنهم يمرّون.»</p>
-  <p data-k="1">«تسعة من كل عشرة زوار في العيد آسيويون، ولا تصلهم الحكاية ولا حتى تحذيرات السلامة بلغتهم.»</p>
-  <p data-k="2">«وحتى من ينزل في فنادق المحافظة يبقى نصف ليلة في المتوسط: 394 ألف نزيل و197 ألف ليلة. الأقل بين المحافظات.»</p>
-  <p data-k="3">«والأهالي، أصحاب المكان وحكاياته، لا يصلهم شيء.»</p>
+  <p data-k="0">«الثامنة صباحًا يصل البرك. يسبح، يلتقط صورًا، وفي العاشرة يغادر إلى مسقط.»</p>
+  <p data-k="1">«ساعتان فقط. لم يصل لأهل المكان ريال واحد. ولا تعرف المحافظة عنه شيئًا: لا ماذا أراد، ولا ماذا لم يجد.»</p>
+  <p data-k="2">«وحتى من ينزل في فنادق المحافظة يبقى نصف ليلة في المتوسط، الأقل بين المحافظات. المشكلة ليست في عدد الزوار، المشكلة أنهم يمرّون.»</p>
  </aside>
 </section>
 
 <!-- 3 · reveal -->
-<section class="slide" id="s2" data-steps="1">
- <svg id="lg" viewBox="10 4 222 112" aria-hidden="true"><defs><linearGradient id="lgd" gradientUnits="userSpaceOnUse" x1="22" x2="198" y1="0" y2="0"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".48" stop-color="#F0B66A"/><stop offset=".68" stop-color="#F08A5A"/><stop offset=".84" stop-color="#B57AC8"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs>
-  <path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="10" stroke-linecap="round"/>
-  <path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg>
- <div class="word">راوي</div>
- <div class="en">RAWI · LOCAL VOICES</div>
+<section class="slide" id="s3r" data-steps="1">
+ <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lgd" gradientUnits="userSpaceOnUse" x1="22" x2="198" y1="0" y2="0"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".48" stop-color="#F0B66A"/><stop offset=".68" stop-color="#F08A5A"/><stop offset=".84" stop-color="#B57AC8"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs></svg>
+ <div class="lock big"><svg class="sym" viewBox="10 4 222 112" aria-hidden="true"><path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="10" stroke-linecap="round"/><path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg><div class="wm"><b>راوي</b><small>RAWI</small></div></div>
  <div class="s tag" data-s="1">الأهالي يروون المكان، <span class="grad">والزائر يبقى أطول</span></div>
  <aside class="notes">
   <p data-k="0">«لهذا صنعنا راوي.» (اترك الشعار يكتمل.)</p>
-  <p data-k="1">«راوي يجعل أهالي بدية ووادي بني خالد شركاء في السياحة: حكاياتهم تصل للزائر بلغته في مكانها، وتدعوه لتجربة يقدّمها صاحب الحكاية نفسه، وتتحول إلى بيانات للمحافظة.»</p>
+  <p data-k="1">«راوي يجعل أهالي بدية ووادي بني خالد شركاء في السياحة: حكاياتهم تصل للزائر بلغته في مكانها، وتدعوه لتجارب يقدّمها أصحاب الحكايات أنفسهم.»</p>
  </aside>
 </section>
 
-<!-- 4 · live demo -->
-<section class="slide" id="s3" data-steps="2">
+<!-- 4 · journey with Rawi -->
+<section class="slide" id="s4j" data-steps="5">
+ <div class="kick">الرحلة الثانية · مع راوي</div>
+ <h2 style="margin-top:8px">نفس أرجون، <span class="grad">من الوادي إلى رمال بدية</span></h2>
+ <div class="cap2"><div class="ar" id="cpa">أرجون يمسح رمزًا عند الفلج… فيسمع الحكاية بلغته</div><div class="hi" id="cph" dir="ltr"></div></div>
+ <svg class="route" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path id="rpath" d="M1360,150 C1240,60 1120,220 1000,150 C880,80 760,210 640,150 C520,90 400,200 280,140 C200,100 120,160 40,120" fill="none" stroke="url(#lgd)" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12" opacity=".7"/></svg>
+ <div class="wl" style="inset-inline-start:130px">وادي بني خالد</div><div class="wl" style="inset-inline-end:150px">بدية</div>
+ <div class="stops">
+  <div class="stp s" data-s="1" style="--x:91%;--y:0px"><i>☕</i><b>9:00 · الفلج</b><span>شيخة · قهوة وحساب الأثر</span><em>3 ر.ع</em></div>
+  <div class="stp s" data-s="2" style="--x:71%;--y:30px"><i>🕯</i><b>10:30 · كهف مقل</b><span>هلال · المشي إلى الكهف</span><em>6 ر.ع</em></div>
+  <div class="stp s" data-s="3" style="--x:51%;--y:0px"><i>🍲</i><b>12:30 · بدعة</b><span>موزة · غداء هريس</span><em>5 ر.ع</em></div>
+  <div class="stp s" data-s="4" style="--x:31%;--y:30px"><i>🏍</i><b>16:00 · المنترب</b><span>يوسف · دراجات الرمال</span><em>20 ر.ع</em></div>
+  <div class="stp s" data-s="5" style="--x:11%;--y:0px"><i>✦</i><b>19:30 · رمال بدية</b><span>سيف · ليلة سهيل والمبيت</span><em>10 ر.ع</em></div>
+ </div>
+ <div class="sum"><div><span>لأهل المكان</span><b class="grad"><span id="tot">0</span> ر.ع</b></div><div class="s" data-s="5"><span>والإقامة</span><b class="grad">+ ليلة مبيت</b></div><div class="s" data-s="5"><span>المدة</span><b class="grad">يوم كامل</b></div></div>
+ <div class="src">مثال توضيحي لرحلة واحدة بأسعار التجارب المعروضة في المنصة</div>
+ <aside class="notes">
+  <p data-k="0">«الآن نفس أرجون، مع راوي. عند الفلج يمسح رمزًا، فيسمع حكاية الوالدة شيخة بلغته.»</p>
+  <p data-k="1">«شيخة تدعوه لقهوة وتمر، وتعلّمه حساب الأثر بظل النخلة. ثلاث ريالات.»</p>
+  <p data-k="2">«في كهف مقل، هلال يقول له: لا تدخله وحدك، تعال معي. ست ريالات، ومعها سلامته.»</p>
+  <p data-k="3">«الغداء هريس في بيت الوالدة موزة في بدعة.»</p>
+  <p data-k="4">«العصر في بدية: يوسف يعلّمه قيادة الدراجة في رمال المنترب، بالخوذة وقبل الغروب.»</p>
+  <p data-k="5">«والليلة في مخيم الرمال مع سيف، تحت نجم سهيل. أرجون الذي كان سيغادر بعد ساعتين، بقي يومًا كاملًا وبات ليلة، و44 ريالًا ذهبت مباشرة لأهل المكان.»</p>
+ </aside>
+</section>
+
+<!-- 5 · live demo -->
+<section class="slide" id="s3" data-steps="1">
  <div class="kick">جرّبه الآن</div>
- <h2 style="margin-top:8px">نفس الحكاية، <span class="grad">في هاتف الزائر</span></h2>
- <div class="phones" style="top:230px"><div class="ph big s" data-s="0"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=story&sid=s3&lang=hi&prog=.3&line=0" title="الحكاية" loading="lazy"></iframe></div></div></div>
+ <h2 style="margin-top:8px">ما رآه أرجون، <span class="grad">في هاتفه</span></h2>
+ <div class="phones" style="top:230px"><div class="ph big s" data-s="0"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=home&lang=hi" title="راوي" loading="lazy"></iframe></div></div></div>
  <div class="side" style="top:250px;width:640px">
-  <div class="pt s" data-s="0"><i>1</i><div><b>يمسح رمز QR عند الكهف</b><span>والموقع يتحقق أنه فعلًا هناك</span></div></div>
-  <div class="pt s" data-s="0"><i>2</i><div><b>تُفتح الحكاية بلغته</b><span>هلال يحكي، والترجمة الهندية تحته</span></div></div>
-  <div class="pt s" data-s="1"><i>3</i><div><b>«تعال معي إلى الكهف»</b><span>تجربة بـ 6 ر.ع تذهب لهلال مباشرة</span></div></div>
-  <div class="pt s" data-s="1"><i>4</i><div><b>يسأل راوي بأي لغة</b><span>«هل يوجد مخيم عائلي؟»</span></div></div>
-  <div class="s live" data-s="2">الآن على هاتفي</div>
+  <div class="pt s" data-s="0"><i>1</i><div><b>بلا تطبيق للتحميل</b><span>رمز QR عند المكان، والموقع يتحقق أنه هناك</span></div></div>
+  <div class="pt s" data-s="0"><i>2</i><div><b>الحكاية بلغته</b><span>5 لغات بالذكاء الاصطناعي، مع تحذيرات السلامة</span></div></div>
+  <div class="pt s" data-s="0"><i>3</i><div><b>يحجز مع الراوي مباشرة</b><span>عبر واتساب، والدخل له</span></div></div>
+  <div class="pt s" data-s="0"><i>4</i><div><b>«اسأل راوي» بأي لغة</b><span>يجيب من بيانات المحافظة فقط</span></div></div>
+  <div class="s live" data-s="1">الآن على هاتفي</div>
  </div>
  <aside class="notes">
-  <p data-k="0">«وهذه نفس الحكاية في هاتف الزائر. لا تطبيق للتحميل: يمسح رمزًا عند الكهف، والموقع يتأكد أنه هناك، فتُفتح الحكاية بلغته.»</p>
-  <p data-k="1">«وفي نهايتها هلال يدعوه بنفسه: تعال معي إلى الكهف، ست ريالات تذهب له مباشرة. والزائر يسأل راوي أي سؤال، بأي لغة.»</p>
-  <p data-k="2">(انتقل لشاشة هاتفك: افتح حكاية الكهف ← غيّر اللغة للهندية ← اضغط «احجز» ← ثم في «اسأل راوي» اكتب: هل يوجد مخيم عائلي قرب الوادي؟ ← ثم ارجع للعرض.)</p>
+  <p data-k="0">«وهذا ما رآه أرجون في هاتفه: لا تطبيق، رمز عند المكان، والحكاية بلغته، والحجز مع الراوي مباشرة.»</p>
+  <p data-k="1">(انتقل لشاشة هاتفك: افتح حكاية ← غيّر اللغة للهندية ← اضغط «احجز» ← ثم في «اسأل راوي» اكتب: هل يوجد مخيم عائلي قرب الوادي؟ ← ثم ارجع للعرض.)</p>
  </aside>
 </section>
 
-<!-- 5 · basira -->
+<!-- 6 · basira -->
 <section class="slide" id="s5" data-steps="3">
  <div class="kick">للمحافظة</div>
- <h2 style="margin-top:8px">بصيرة: <span class="grad">سؤال الزائر يصبح فرصة</span></h2>
+ <h2 style="margin-top:8px">بصيرة: <span class="grad">سؤال أرجون يصبح فرصة</span></h2>
  <div class="lap s" data-s="0" style="top:250px"><div class="scr"><iframe data-src="basira.html?embed=1" title="بصيرة" loading="lazy"></iframe></div><div class="base"></div></div>
  <div class="callouts" style="top:250px">
   <div class="co s" data-s="1"><div class="n grad">سؤال ← فرصة</div><div class="t">«مخيم عائلي قرب الوادي» تكرر 61 مرة، فصار تقرير فرصة جاهزًا للمستثمر</div></div>
@@ -315,80 +407,43 @@ html.preview #tools,html.preview #rc{display:none!important}
   <div class="co s" data-s="3"><div class="n grad">طوال السنة</div><div class="t">ليالي الرمال وأمسيات الصيف تمدّ الدخل خارج موسم الشتاء</div></div>
  </div>
  <aside class="notes">
-  <p data-k="0">«والسؤال الذي كتبته قبل لحظات: هل يوجد مخيم عائلي؟ راوي لم يجد له جوابًا… فوصل إلى هنا، إلى بصيرة، لوحة المحافظة.»</p>
-  <p data-k="1">«كل سؤال بلا جواب يُجمع ويُصنّف. هذا السؤال تكرر 61 مرة، فصار تقرير فرصة استثمارية جاهزًا يُطبع لملتقى الاستثمار.»</p>
-  <p data-k="2">«وبصيرة تقيس الأثر الحقيقي: كم زائرًا تحوّل من عابر إلى ضيف يبيت. لو ارتفع المتوسط من نصف ليلة إلى ليلة واحدة، تتضاعف ليالي الإقامة في المحافظة.»</p>
+  <p data-k="0">«والسؤال الذي كتبه أرجون: هل يوجد مخيم عائلي؟ راوي لم يجد له جوابًا… فوصل إلى هنا، إلى بصيرة، لوحة المحافظة.»</p>
+  <p data-k="1">«كل سؤال بلا جواب يُجمع ويُصنّف. هذا السؤال تكرر 61 مرة، فصار تقرير فرصة استثمارية يُطبع لملتقى الاستثمار.»</p>
+  <p data-k="2">«وبصيرة تقيس الأثر الحقيقي: لو ارتفع متوسط الإقامة من نصف ليلة إلى ليلة واحدة، تتضاعف ليالي الإقامة في المحافظة.»</p>
   <p data-k="3">«وتُظهر الدخل عبر المواسم: الليالي والصيف تمدّ الدخل خارج الشتاء.»</p>
  </aside>
 </section>
 
-<!-- 6 · grand close -->
+<!-- 7 · grand close -->
 <section class="slide" id="s6" data-steps="1">
  <svg id="cons" viewBox="0 0 1600 900" aria-hidden="true"></svg>
- <div class="clogo"><svg viewBox="10 4 222 112" aria-hidden="true"><path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="10" stroke-linecap="round"/><path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg><div><b>راوي</b><small>RAWI · LOCAL VOICES</small></div></div>
+ <div class="lock top"><svg class="sym" viewBox="10 4 222 112" aria-hidden="true"><path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="10" stroke-linecap="round"/><path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg><div class="wm"><b>راوي</b><small>RAWI</small></div></div>
  <div class="qrbox"><div class="qrglow"></div><div class="qr2" id="qr"></div></div>
- <div class="scan">امسحوه الآن… <span class="grad">واقرؤوا حكاية هلال بلغتكم</span></div>
+ <div class="scan">امسحوه الآن… <span class="grad">وابدؤوا رحلة أرجون</span></div>
  <div class="url" dir="ltr">vsm-platform.github.io/rawi</div>
  <div class="cline s" data-s="1">من زائر عابر إلى <span class="grad">ضيف يبيت</span>، ومن حكاية إلى <span class="grad">دخل للأهالي</span></div>
- <div class="ask s" data-s="1">نطلب تجربة ميدانية لثلاثة أشهر في مقل والمنترب</div>
+ <div class="ask s" data-s="1">نطلب تجربة ميدانية لثلاثة أشهر في وادي بني خالد وبدية</div>
  <aside class="notes">
-  <p data-k="0">«امسحوا الرمز الآن، وستُفتح لكم حكاية هلال، بلغتكم.»</p>
-  <p data-k="1">«راوي: من زائر عابر إلى ضيف يبيت، ومن حكاية إلى دخل للأهالي. المنصة جاهزة وتعمل الآن، ونطلب تجربة ميدانية لثلاثة أشهر في مقل والمنترب. شكرًا.» (اترك هذه الشريحة ظاهرة طوال الأسئلة.)</p>
+  <p data-k="0">«امسحوا الرمز الآن، وجرّبوا رحلة أرجون بأنفسكم.»</p>
+  <p data-k="1">«راوي: من زائر عابر إلى ضيف يبيت، ومن حكاية إلى دخل للأهالي. المنصة جاهزة وتعمل الآن، ونطلب تجربة ميدانية لثلاثة أشهر في وادي بني خالد وبدية. شكرًا.» (اترك هذه الشريحة ظاهرة طوال الأسئلة. للأسئلة اضغط «المزيد» أو حرف M.)</p>
  </aside>
 </section>
 
-<!-- ===== backup slides for Q&A ===== -->
-<section class="slide bk" id="b1" data-steps="0">
- <div class="kick">احتياطي · للأسئلة</div>
- <h2 style="margin-top:8px">كيف يكسب <span class="grad">الراوي</span>؟</h2>
- <div class="phones" style="top:240px"><div class="ph s" data-s="0"><div class="notch"></div><div class="scr"><iframe data-src="teller.html?embed=1" title="صفحة الراوي" loading="lazy"></iframe></div></div></div>
- <div class="side" style="inset-inline-end:auto;inset-inline-start:480px;top:250px;width:960px">
-  <div class="pt s" data-s="0"><i>1</i><div><b>يسجّل من هاتفه</b><span>دقيقة أو دقيقتان، أو رسالة واتساب صوتية</span></div></div>
-  <div class="pt s" data-s="0"><i>2</i><div><b>المحافظة تراجع وتترجم وتنشر</b><span>معلومة صحيحة، ومرشد مكاني مرخّص لتجارب المغامرة</span></div></div>
-  <div class="pt s" data-s="0"><i>3</i><div><b>دخل من الاستماع والحجوزات</b><span>الحجز مباشرة معه عبر واتساب · تقدير: 4 حجوزات أسبوعيًا × 8 ر.ع ≈ 150 ر.ع شهريًا</span></div></div>
+<div id="more" aria-hidden="true">
+ <div class="mhd"><b>المزيد · للأسئلة</b><button id="mx" aria-label="إغلاق">✕</button></div>
+ <div class="mgrid" id="mgrid">
+  <button data-m="0"><i>🤝</i><b>كيف يكسب الراوي؟</b><span>التسجيل، والمراجعة، والدخل</span></button>
+  <button data-m="1"><i>⚙</i><b>التشغيل والتكلفة</b><span>بلا تطبيق، وتكلفة شبه صفرية</span></button>
+  <button data-m="2"><i>🛡</i><b>الثقة والسلامة ومنع الغش</b><span>مراجعة، ترخيص، QR + الموقع</span></button>
+  <button data-m="3"><i>📊</i><b>لماذا بدية ووادي بني خالد؟</b><span>أرقام المركز الوطني للإحصاء</span></button>
  </div>
- <aside class="notes"><p data-k="0">للسؤال: لماذا سيشارك الأهالي؟ وكيف يكسبون؟</p></aside>
-</section>
-<section class="slide bk" id="b2" data-steps="0">
- <div class="kick">احتياطي · للأسئلة</div>
- <h2 style="margin-top:8px">التشغيل <span class="grad">والتكلفة</span></h2>
- <div class="grid4">
-  <div class="co"><div class="n grad">بلا تطبيق</div><div class="t">صفحة ويب تعمل على أي هاتف، وتعمل بدون إنترنت بعد أول فتح</div></div>
-  <div class="co"><div class="n grad">≈ 0 ر.ع</div><div class="t">استضافة مجانية (GitHub + Firebase)، والذكاء الاصطناعي بالبيسات لكل سؤال</div></div>
-  <div class="co"><div class="n grad">لوحة تحكم</div><div class="t">إضافة موقع أو حكاية جديدة في دقائق، وتوسّع لأي ولاية بنفس الطريقة</div></div>
-  <div class="co"><div class="n grad">ملك المحافظة</div><div class="t">البيانات والحكايات والمنصة للمحافظة، و10% من كل حجز لصندوق الحكايات</div></div>
- </div>
- <aside class="notes"><p data-k="0">للسؤال: من يشغّله؟ كم يكلف؟ كيف يتوسع؟</p></aside>
-</section>
-<section class="slide bk" id="b3" data-steps="0">
- <div class="kick">احتياطي · للأسئلة</div>
- <h2 style="margin-top:8px">الثقة، <span class="grad">والسلامة، ومنع الغش</span></h2>
- <div class="grid4">
-  <div class="co"><div class="n grad">مراجعة قبل النشر</div><div class="t">لا تُنشر حكاية قبل مراجعتها، والأساطير تُقدَّم بصيغة «يُروى أن…»</div></div>
-  <div class="co"><div class="n grad">مرشد مرخّص</div><div class="t">تجارب المغامرة (الكهف، الدراجات) مع مرشد مكاني مرخّص حسب اللائحة التنفيذية</div></div>
-  <div class="co"><div class="n grad">سلامة بلغته</div><div class="t">تحذيرات البرك والدراجات و9999 تظهر للزائر بلغته في مكانها</div></div>
-  <div class="co"><div class="n grad">QR + الموقع</div><div class="t">الحكاية لا تُفتح كاملة إلا عند الوصول فعلًا، فلا غش في النجوم والمكافآت</div></div>
- </div>
- <aside class="notes"><p data-k="0">للسؤال: ماذا لو كانت المعلومة خاطئة؟ الترخيص؟ السلامة؟ الغش؟</p></aside>
-</section>
-<section class="slide bk" id="b4" data-steps="0">
- <div class="kick">احتياطي · للأسئلة</div>
- <h2 style="margin-top:8px">لماذا <span class="grad">بدية ووادي بني خالد</span>؟</h2>
- <div class="grid4">
-  <div class="co"><div class="n grad">394 ألف</div><div class="t">نزيل في فنادق شمال الشرقية في 2025، مقابل 125 ألفًا في 2021</div></div>
-  <div class="co"><div class="n grad">197 ألف ليلة</div><div class="t">فقط في 2025: نصف ليلة لكل نزيل، وهنا الفرصة</div></div>
-  <div class="co"><div class="n grad">267 ألف</div><div class="t">نزيل أوروبي في المحافظة في 2025، أغلبهم في رمال بدية</div></div>
-  <div class="co"><div class="n grad">103 منشآت</div><div class="t">سياحية وإيوائية في المحافظة اليوم، وكرنفال رمال بدية يختتم اليوم</div></div>
- </div>
- <div class="src">المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة، الجدولان 6 و7 · وزارة التراث والسياحة (2026)</div>
- <aside class="notes"><p data-k="0">للسؤال: هل الطلب موجود فعلًا؟ لماذا هاتان الولايتان؟</p></aside>
-</section>
-
+ <div class="mdet" id="mdet"></div>
+</div>
 <div class="pg"><svg viewBox="10 4 222 112"><path d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="12" stroke-linecap="round"/></svg><span id="pgn"></span></div>
 </div></div>
 
-<div id="tools"><button id="bF" title="F">⛶ ملء الشاشة</button><button id="bP" title="P">🖥 المقدّم</button><button id="bR" title="R">📡 تحكم بالهاتف</button></div>
-<div id="rc"><div id="rcq"></div><div><span style="font-size:13px;color:#555">تحكم بالهاتف · Remote</span><b id="rcc">····</b><span style="font-size:12px;color:#777">امسح أو افتح pitch.html?remote</span></div></div>
+<div id="tools"><button id="bM" title="M">📚 المزيد</button><button id="bF" title="F">⛶ ملء الشاشة</button><button id="bP" title="P">🖥 المقدّم</button><button id="bR" title="R">📡 تحكم بالهاتف</button></div>
+<div id="rc"><div id="rcq"></div><b id="rcc" style="display:none"></b></div>
 
 <!-- presenter / remote UI -->
 <div id="pv">
@@ -396,7 +451,7 @@ html.preview #tools,html.preview #rc{display:none!important}
  <div id="takeback"><span>جهاز آخر يتحكم الآن.</span><button id="tbk" style="border:0;border-radius:10px;padding:8px 14px">استعادة التحكم</button></div>
  <div class="pvl"><div class="prev cur"><span class="lab">الحالية · <span id="pcn"></span></span><iframe id="pc"></iframe></div><div class="prev"><span class="lab">التالية</span><iframe id="pn"></iframe></div></div>
  <div class="nwrap" id="nw"></div>
- <div class="ctl"><button class="bk" id="cb">→ السابق</button><button class="nx" id="cn">التالي ←</button><button class="sm" id="fm">A−</button><button class="sm" id="fp">A+</button></div>
+ <div class="ctl"><button class="sm" id="cm">📚</button><button class="bk" id="cb">→ السابق</button><button class="nx" id="cn">التالي ←</button><button class="sm" id="fm">A−</button><button class="sm" id="fp">A+</button></div>
 </div>
 <div id="join"><div style="text-align:center"><div style="font-size:22px;margin-bottom:14px">أدخل رمز العرض</div><input id="jc" maxlength="4" autocomplete="off"><br><button id="jb">اتصال</button><div id="jm" style="margin-top:10px;color:#F08A5A"></div></div></div>
 
@@ -432,17 +487,37 @@ function show(){
  SL[cur].querySelectorAll('.s').forEach(e=>e.classList.toggle('on',+(e.dataset.s||0)<=step));
  $('#pgn').textContent=SL[cur].classList.contains('bk')?'احتياطي':`${cur+1} / ${MAIN}`;
  loadFrames(cur);
- if(SL[cur].id==='s4x'&&step>=2){clearInterval(ctrT);let v=0;const to=Math.round(4*4.3*8+12);ctrT=setInterval(()=>{v=Math.min(to,v+3);$('#ctr').textContent=v;if(v>=to)clearInterval(ctrT)},25)}
+ jr();if(false){clearInterval(ctrT);let v=0;const to=Math.round(4*4.3*8+12);ctrT=setInterval(()=>{v=Math.min(to,v+3);$('#ctr').textContent=v;if(v>=to)clearInterval(ctrT)},25)}
  if(MODE==='audience'){bcast();pushRemote()}
 }
 function steps(i){return +(SL[i].dataset.steps||0)}
 function next(){if(step<steps(cur))step++;else if(cur<N-1){cur++;step=0}show()}
 function prev(){if(step>0)step--;else if(cur>0){cur--;step=steps(cur)}show()}
 function go(i,s=0){cur=Math.max(0,Math.min(N-1,i));step=s;show()}
-function run(c,a){if(c==='next')next();else if(c==='prev')prev();else if(c==='goto')go(a?.cur||0,a?.step||0)}
+function run(c,a){if(c==='more'){MOREON?moreClose():moreOpen();return}if(c==='next')next();else if(c==='prev')prev();else if(c==='goto')go(a?.cur||0,a?.step||0)}
 
+
+/* ---------- "more" overlay ---------- */
+const MORE=[
+ {t:'كيف يكسب الراوي؟',c:[['يسجّل من هاتفه','دقيقة أو دقيقتان من صفحة الراوي، أو رسالة واتساب صوتية'],['المحافظة تراجع وتترجم وتنشر','معلومة صحيحة، والأساطير بصيغة «يُروى أن…»'],['دخل من الاستماع والحجوزات','الحجز مباشرة معه عبر واتساب'],['تقدير لراوٍ نشِط','4 حجوزات أسبوعيًا × 8 ر.ع ≈ 150 ر.ع شهريًا']]},
+ {t:'التشغيل والتكلفة',c:[['بلا تطبيق','صفحة ويب على أي هاتف، وتعمل بدون إنترنت بعد أول فتح'],['≈ 0 ر.ع شهريًا','استضافة مجانية (GitHub + Firebase)، والذكاء الاصطناعي بالبيسات لكل سؤال'],['لوحة تحكم','إضافة موقع أو حكاية جديدة في دقائق، والتوسع لأي ولاية بنفس الطريقة'],['ملك المحافظة','البيانات والحكايات والمنصة للمحافظة، و10% من كل حجز لصندوق الحكايات']]},
+ {t:'الثقة والسلامة ومنع الغش',c:[['مراجعة قبل النشر','لا تُنشر حكاية قبل مراجعتها في لوحة التحكم'],['مرشد مكاني مرخّص','تجارب المغامرة (الكهف، الدراجات) مع مرشد مرخّص حسب اللائحة'],['سلامة بلغته','تحذيرات البرك والدراجات ورقم 9999 تظهر للزائر بلغته في مكانها'],['QR + الموقع','الحكاية لا تُفتح كاملة إلا عند الوصول فعلًا، فلا غش في النجوم والمكافآت']]},
+ {t:'لماذا بدية ووادي بني خالد؟',c:[['394 ألف نزيل','في فنادق شمال الشرقية في 2025، مقابل 125 ألفًا في 2021'],['197 ألف ليلة فقط','نصف ليلة لكل نزيل، وهنا الفرصة'],['267 ألف أوروبي','نزلوا في فنادق المحافظة في 2025، ثلثا النزلاء'],,['103 منشآت','سياحية وإيوائية في المحافظة اليوم']],src:'المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7 · وزارة التراث والسياحة'}];
+let MOREON=false;
+function moreOpen(){MOREON=true;$('#more').classList.add('on');$('#mdet').classList.remove('on');$('#mgrid').style.display=''}
+function moreClose(){MOREON=false;$('#more').classList.remove('on')}
+function moreShow(i){const m=MORE[i];$('#mgrid').style.display='none';const d=$('#mdet');d.classList.add('on');
+ d.innerHTML=`<button class="mback" id="mb">→ المواضيع</button><h3>${m.t}</h3><div class="mcards">${m.c.map(([a,b])=>`<div class="co"><div class="n grad">${a}</div><div class="t">${b}</div></div>`).join('')}</div>${m.src?`<div class="msrc">${m.src}</div>`:''}`;
+ $('#mb').onclick=()=>{d.classList.remove('on');$('#mgrid').style.display=''}}
+$$('#mgrid [data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();moreShow(+b.dataset.m)});
+$('#mx').onclick=e=>{e.stopPropagation();moreClose()};
+$('#more').addEventListener('click',e=>e.stopPropagation());
+const JP=[0,3,9,14,34,44],JA=['أرجون يمسح رمزًا عند الفلج… فيسمع الحكاية بلغته','«تعال اشرب القهوة عندي، وأعلّمك كيف تحسب أثرك من ظل النخلة»','«لا تدخله وحدك. تعال معي، أعرف وين تحط رجلك»','«تعال تغدَّ عندنا في البيت، وخذ معك موز من البستان»','«نلبس الخوذة قبل المحرك، ونرجع قبل الغروب»','«ابقَ الليلة معنا، وأوريك سهيل قبل الفجر»'],JH=['','आइए मेरे यहाँ कॉफ़ी पीजिए, मैं आपको खजूर के पेड़ की छाया से अपनी बारी गिनना सिखाऊँगी।','इसमें अकेले मत जाइए। मेरे साथ चलिए, मुझे पता है कहाँ पैर रखना है।','आइए हमारे घर दोपहर का खाना खाइए, और बाग़ से केले साथ ले जाइए।','इंजन से पहले हेलमेट, और सूर्यास्त से पहले वापसी — यही अल मिंतिरिब का नियम है।','आज रात हमारे साथ रुकिए, मैं आपको भोर से पहले सुहैल तारा दिखाऊँगा।'];
+let jrT=null,jrV=0;
+function jr(){if(SL[cur].id!=='s4j')return;const to=JP[Math.min(step,5)];$('#cpa').textContent=JA[step]||'';$('#cph').textContent=JH[step]||'';
+ clearInterval(jrT);jrT=setInterval(()=>{jrV+=jrV<to?1:jrV>to?-1:0;$('#tot').textContent=jrV;if(jrV===to)clearInterval(jrT)},40)}
 /* ---------- QR on close ---------- */
-try{new QRCode($('#qr'),{text:BASE.replace(/pitch\.html$/,'')+'?s=s3',width:300,height:300,colorDark:'#0B0D28',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch{}
+try{new QRCode($('#qr'),{text:BASE.replace(/pitch\.html$/,''),width:300,height:300,colorDark:'#0B0D28',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch{}
 
 /* ================= AUDIENCE ================= */
 var pres=null;
@@ -452,12 +527,14 @@ if(MODE==='audience'||MODE==='preview'){
  else{
   show();
   addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key;
+   if(k==='m'||k==='M'||k==='ة'){MOREON?moreClose():moreOpen();return}
+   if(MOREON){if(k==='Escape')moreClose();return}
    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
    else if(k==='f'||k==='F'||k==='ب')full();else if(k==='p'||k==='P'||k==='ح')openP();else if(k==='r'||k==='R'||k==='ق')toggleR();
    else if(k==='Home')go(0);else if(k==='End')go(N-1)});
-  $('#stage').addEventListener('click',e=>{if(e.target.closest('a,button,iframe'))return;next()});
-  $('#bF').onclick=full;$('#bP').onclick=openP;$('#bR').onclick=toggleR;
+  $('#stage').addEventListener('click',e=>{if(MOREON||e.target.closest('a,button,iframe,#more'))return;next()});
+  $('#bF').onclick=full;$('#bM').onclick=()=>MOREON?moreClose():moreOpen();$('#bP').onclick=openP;$('#bR').onclick=toggleR;
   addEventListener('message',e=>{const d=e.data||{};if(d.ams==='nav')run(d.cmd,d);if(d.ams==='hello'){pres=e.source;bcast()}});
  }
 }
@@ -492,7 +569,7 @@ let T=null,S0={cur:0,step:0},t0=null,nf=+(localStorage.getItem('rawi_nf')||26);
 function pvInit(){
  $('#wrap').style.display='none';$('#tools').style.display='none';$('#pv').classList.add('on');document.body.style.overflow='auto';
  $('#pc').src=BASE+'?preview&cur=0&step=0';$('#pn').src=BASE+'?preview&cur=1&step=0';
- $('#cn').onclick=()=>{T.send('next');tStart()};$('#cb').onclick=()=>T.send('prev');
+ $('#cn').onclick=()=>{T.send('next');tStart()};$('#cm').onclick=()=>T.send('more');$('#cb').onclick=()=>T.send('prev');
  $('#fm').onclick=()=>{nf=Math.max(14,nf-2);apNf()};$('#fp').onclick=()=>{nf=Math.min(48,nf+2);apNf()};apNf();
  $('#tmr').onclick=()=>{t0=null;$('#tm').textContent='0:00'};
  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();T.send('next');tStart()}else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();T.send('prev')}});
