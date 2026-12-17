@@ -106,8 +106,11 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .fact span{font-size:32px;font-weight:600;line-height:1.4}
 .fact small{font-size:23px;color:var(--mut);line-height:1.5;max-width:400px}
 /* live demo big phone */
-.ph.big{width:330px;height:620px}
-.ph.big iframe{transform:scale(.7);height:830px}
+.ph.big{width:350px;height:640px}
+.ph.live-ph iframe{pointer-events:auto}
+.ph.live-ph{box-shadow:0 0 0 2px #3FD0C9,0 40px 80px -20px rgba(0,0,0,.8),0 0 140px -30px rgba(63,208,201,.6)}
+.hint{font-size:20px;color:var(--mut);margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.ph.big iframe{transform:scale(.837);height:736px}
 /* grand close */
 #s6 .clogo{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
 #s6 .clogo svg{width:190px;height:100px}
@@ -177,13 +180,14 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .tl .nd{position:absolute;top:0;left:var(--x);transform:translateX(-50%);display:grid;justify-items:center;gap:8px;text-align:center;width:260px}
 .tl .nd i{width:26px;height:26px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 8px rgba(63,208,201,.18);margin-top:19px}
 .tl .nd.end i{background:var(--coral);box-shadow:0 0 0 8px rgba(240,138,90,.2)}
-.tl .nd b{font:700 40px Outfit;margin-top:6px}
-.tl .nd span{font-size:26px;color:#DCD8F0}
-.res{position:absolute;left:150px;right:150px;top:500px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.res>div{padding:26px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);text-align:center;display:grid;gap:6px}
+.tl .nd b{font:700 38px Outfit;margin-top:6px;white-space:nowrap}
+.tl .nd span{font-size:25px;color:#DCD8F0;line-height:1.45}
+.tl .nd small{font-size:20px;color:var(--mut)}
+.res{position:absolute;left:150px;right:150px;top:540px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.res>div{padding:20px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);text-align:center;display:grid;gap:6px}
 .res b{font:800 64px/1.15 Outfit,Alexandria}
 .res span{font-size:26px;color:var(--mut)}
-.note2{position:absolute;left:0;right:0;top:720px;text-align:center;font-size:30px;font-weight:600}
+.note2{position:absolute;left:0;right:0;top:735px;text-align:center;font-size:28px;font-weight:600}
 #s3r{display:grid;place-items:center;align-content:center;gap:36px;padding-bottom:170px}
 .lock{display:flex;align-items:center;gap:34px;direction:rtl}
 .lock .sym{width:300px;height:156px}
@@ -199,21 +203,21 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .lock.top{position:absolute;top:40px;left:0;right:0;justify-content:center;gap:20px}
 .lock.top .sym{width:150px;height:78px}.lock.top .wm b{font-size:84px}.lock.top .wm small{font-size:17px;margin-top:32px}
 /* journey */
-.cap2{position:absolute;left:180px;right:180px;top:230px;min-height:110px;text-align:center;padding:18px 26px;border-radius:24px;background:rgba(10,9,32,.5);border:1px solid rgba(255,255,255,.12)}
-.cap2 .ar{font-size:34px;font-weight:700}
+.cap2{position:absolute;left:220px;right:220px;top:220px;min-height:100px;text-align:center;padding:18px 26px;border-radius:24px;background:rgba(10,9,32,.5);border:1px solid rgba(255,255,255,.12)}
+.cap2 .ar{font-size:32px;font-weight:700}
 .cap2 .hi{font-size:24px;color:#CFCBEA;margin-top:6px;font-family:'Noto Sans Devanagari',Outfit,sans-serif}
-.route{position:absolute;left:100px;right:100px;top:380px;width:1400px;height:260px}
-.wl{position:absolute;top:372px;font-size:22px;color:var(--sand);letter-spacing:.04em}
-.stops{position:absolute;left:100px;right:100px;top:410px;height:260px}
-.stp{position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);width:240px;display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:22px;background:rgba(20,18,50,.75);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.route{position:absolute;left:100px;right:100px;top:350px;width:1400px;height:240px}
+.wl{position:absolute;top:346px;font-size:22px;color:var(--sand);letter-spacing:.04em}
+.stops{position:absolute;left:100px;right:100px;top:385px;height:240px}
+.stp{position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);width:236px;display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:22px;background:rgba(20,18,50,.75);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
 .stp.s{transform:translateX(-50%) translateY(26px)}.stp.s.on{transform:translateX(-50%)}
 .stp i{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(63,208,201,.25),rgba(240,138,90,.25))}
 .stp b{font-size:22px}.stp span{font-size:18px;color:var(--mut)}
 .stp em{font:700 26px Outfit,Alexandria;font-style:normal;color:#FFE3A8}
-.sum{position:absolute;left:0;right:0;top:705px;display:flex;justify-content:center;gap:70px}
-.sum>div{display:grid;justify-items:center;gap:2px}
+.sum{position:absolute;left:300px;right:300px;top:640px;display:flex;justify-content:center;gap:28px}
+.sum>div{display:grid;justify-items:center;gap:2px;flex:1;padding:14px 10px;border-radius:24px;background:rgba(10,9,32,.55);border:1px solid rgba(255,255,255,.12)}
 .sum span{font-size:22px;color:var(--mut)}
-.sum b{font:800 60px/1.1 Outfit,Alexandria}
+.sum b{font:800 50px/1.15 Outfit,Alexandria;white-space:nowrap}
 .sum b span{font:inherit;color:inherit}
 #s4j .src{inset-inline-start:0;inset-inline-end:0;text-align:center}
 /* more overlay */
@@ -320,24 +324,25 @@ html.preview #tools,html.preview #rc{display:none!important}
 <!-- 2 · journey today -->
 <section class="slide" id="s2" data-steps="2">
  <div class="kick">الرحلة الأولى · اليوم</div>
- <h2 style="margin-top:8px">ساعتان… <span class="grad">ثم يغادر</span></h2>
+ <h2 style="margin-top:8px">يومٌ في الوادي… <span class="grad">ثم يغادر</span></h2>
  <div class="tl short">
   <div class="bar"></div>
-  <div class="nd" style="--x:88%"><i></i><b>8:00</b><span>يصل البرك</span></div>
-  <div class="nd" style="--x:56%"><i></i><b>8:30</b><span>يسبح ويلتقط الصور</span></div>
-  <div class="nd end" style="--x:24%"><i></i><b>10:00</b><span>يغادر إلى مسقط</span></div>
+  <div class="nd" style="--x:90%"><i></i><b>10:00</b><span>يصل البرك<br><small>ومعه أكله من مسقط</small></span></div>
+  <div class="nd" style="--x:63%"><i></i><b dir="ltr">10:00 – 12:00</b><span>يسبح ويتجول<br>ويلتقط الصور</span></div>
+  <div class="nd" style="--x:37%"><i></i><b>12:00</b><span>يتغدى من الأكل<br>الذي أحضره معه</span></div>
+  <div class="nd end" style="--x:10%"><i></i><b>3:00</b><span>يغادر إلى مسقط</span></div>
  </div>
  <div class="res">
-  <div class="s" data-s="1"><b class="grad">ساعتان</b><span>كل وقته في المحافظة</span></div>
+  <div class="s" data-s="1"><b class="grad">5 ساعات</b><span>كل وقته في المحافظة</span></div>
   <div class="s" data-s="1"><b class="grad">صفر</b><span>ريال لأهل المكان</span></div>
   <div class="s" data-s="1"><b class="grad">لا شيء</b><span>تعرفه المحافظة عنه</span></div>
  </div>
- <div class="note2 s" data-s="2">وحتى من ينزل في فنادق المحافظة يبقى <span class="grad">نصف ليلة</span> في المتوسط، الأقل بين المحافظات (ظفار 1.7)</div>
- <div class="src">المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7: 394 ألف نزيل، 197 ألف ليلة</div>
+ <div class="note2 s" data-s="2">وحتى نزيل الفندق في المحافظة يبقى <span class="grad">نصف ليلة</span> في المتوسط، مقابل 0.8 ليلة في محافظة الداخلية</div>
+ <div class="src">المركز الوطني للإحصاء، نشرة إحصاءات السياحة 2025 (ج6، ج7): شمال الشرقية 394 ألف نزيل/197 ألف ليلة · الداخلية 340/266 ألفًا</div>
  <aside class="notes">
-  <p data-k="0">«الثامنة صباحًا يصل البرك. يسبح، يلتقط صورًا، وفي العاشرة يغادر إلى مسقط.»</p>
-  <p data-k="1">«ساعتان فقط. لم يصل لأهل المكان ريال واحد. ولا تعرف المحافظة عنه شيئًا: لا ماذا أراد، ولا ماذا لم يجد.»</p>
-  <p data-k="2">«وحتى من ينزل في فنادق المحافظة يبقى نصف ليلة في المتوسط، الأقل بين المحافظات. المشكلة ليست في عدد الزوار، المشكلة أنهم يمرّون.»</p>
+  <p data-k="0">«العاشرة صباحًا يصل أرجون البرك، ومعه أكله من مسقط. يسبح ويتجول ويلتقط الصور حتى الظهر، يتغدى من الأكل الذي أحضره، وفي الثالثة يغادر إلى مسقط.»</p>
+  <p data-k="1">«خمس ساعات في المحافظة. لم يصل لأهل المكان ريال واحد. ولا تعرف المحافظة عنه شيئًا: لا ماذا أراد، ولا ماذا لم يجد.»</p>
+  <p data-k="2">«وحتى من ينزل في فنادق المحافظة يبقى نصف ليلة في المتوسط، مقابل 0.8 ليلة في الداخلية. المشكلة ليست في عدد الزوار، المشكلة أنهم يمرّون.»</p>
  </aside>
 </section>
 
@@ -361,9 +366,9 @@ html.preview #tools,html.preview #rc{display:none!important}
  <div class="wl" style="inset-inline-start:130px">وادي بني خالد</div><div class="wl" style="inset-inline-end:150px">بدية</div>
  <div class="stops">
   <div class="stp s" data-s="1" style="--x:91%;--y:0px"><i>☕</i><b>9:00 · الفلج</b><span>شيخة · قهوة وحساب الأثر</span><em>3 ر.ع</em></div>
-  <div class="stp s" data-s="2" style="--x:71%;--y:30px"><i>🕯</i><b>10:30 · كهف مقل</b><span>هلال · المشي إلى الكهف</span><em>6 ر.ع</em></div>
+  <div class="stp s" data-s="2" style="--x:71%;--y:26px"><i>🕯</i><b>10:30 · كهف مقل</b><span>هلال · المشي إلى الكهف</span><em>6 ر.ع</em></div>
   <div class="stp s" data-s="3" style="--x:51%;--y:0px"><i>🍲</i><b>12:30 · بدعة</b><span>موزة · غداء هريس</span><em>5 ر.ع</em></div>
-  <div class="stp s" data-s="4" style="--x:31%;--y:30px"><i>🏍</i><b>16:00 · المنترب</b><span>يوسف · دراجات الرمال</span><em>20 ر.ع</em></div>
+  <div class="stp s" data-s="4" style="--x:31%;--y:26px"><i>🏍</i><b>16:00 · المنترب</b><span>يوسف · دراجات الرمال</span><em>20 ر.ع</em></div>
   <div class="stp s" data-s="5" style="--x:11%;--y:0px"><i>✦</i><b>19:30 · رمال بدية</b><span>سيف · ليلة سهيل والمبيت</span><em>10 ر.ع</em></div>
  </div>
  <div class="sum"><div><span>لأهل المكان</span><b class="grad"><span id="tot">0</span> ر.ع</b></div><div class="s" data-s="5"><span>والإقامة</span><b class="grad">+ ليلة مبيت</b></div><div class="s" data-s="5"><span>المدة</span><b class="grad">يوم كامل</b></div></div>
@@ -379,20 +384,19 @@ html.preview #tools,html.preview #rc{display:none!important}
 </section>
 
 <!-- 5 · live demo -->
-<section class="slide" id="s3" data-steps="1">
- <div class="kick">جرّبه الآن</div>
+<section class="slide" id="s3" data-steps="0">
+ <div class="kick">جرّبه الآن · المنصة تعمل فعلًا</div>
  <h2 style="margin-top:8px">ما رآه أرجون، <span class="grad">في هاتفه</span></h2>
- <div class="phones" style="top:230px"><div class="ph big s" data-s="0"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=home&lang=hi" title="راوي" loading="lazy"></iframe></div></div></div>
- <div class="side" style="top:250px;width:640px">
-  <div class="pt s" data-s="0"><i>1</i><div><b>بلا تطبيق للتحميل</b><span>رمز QR عند المكان، والموقع يتحقق أنه هناك</span></div></div>
-  <div class="pt s" data-s="0"><i>2</i><div><b>الحكاية بلغته</b><span>5 لغات بالذكاء الاصطناعي، مع تحذيرات السلامة</span></div></div>
-  <div class="pt s" data-s="0"><i>3</i><div><b>يحجز مع الراوي مباشرة</b><span>عبر واتساب، والدخل له</span></div></div>
-  <div class="pt s" data-s="0"><i>4</i><div><b>«اسأل راوي» بأي لغة</b><span>يجيب من بيانات المحافظة فقط</span></div></div>
-  <div class="s live" data-s="1">الآن على هاتفي</div>
+ <div class="phones" style="top:215px"><div class="ph big live-ph"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=home&lang=ar" title="راوي" loading="lazy"></iframe></div></div></div>
+ <div class="side" style="top:240px;width:660px">
+  <div class="pt"><i>✓</i><div><b>بلا تطبيق، رمز QR عند المكان</b><span>والموقع يتحقق أن الزائر هناك فعلًا</span></div></div>
+  <div class="pt"><i>✓</i><div><b>11 حكاية من مواقع حقيقية</b><span>في الولايتين، بـ 5 لغات وتحذيرات سلامة</span></div></div>
+  <div class="pt"><i>✓</i><div><b>تجارب ومغامرات قابلة للحجز</b><span>عبر واتساب مع صاحب التجربة مباشرة</span></div></div>
+  <div class="pt"><i>✓</i><div><b>«اسأل راوي» بالذكاء الاصطناعي</b><span>يجيب بأي لغة، من بيانات المحافظة فقط</span></div></div>
+  <div class="hint">الأصوات والأسماء نماذج، تُستبدل بأصوات الأهالي في التجربة الميدانية</div>
  </div>
  <aside class="notes">
-  <p data-k="0">«وهذا ما رآه أرجون في هاتفه: لا تطبيق، رمز عند المكان، والحكاية بلغته، والحجز مع الراوي مباشرة.»</p>
-  <p data-k="1">(انتقل لشاشة هاتفك: افتح حكاية ← غيّر اللغة للهندية ← اضغط «احجز» ← ثم في «اسأل راوي» اكتب: هل يوجد مخيم عائلي قرب الوادي؟ ← ثم ارجع للعرض.)</p>
+  <p data-k="0">(الهاتف في الشريحة حقيقي ويعمل بالفأرة: اضغط داخله. التسلسل: افتح «حكايات الأهالي» ← اختر حكاية الكهف ← اضغط زر اللغة واختر الهندية، ثم تشغيل وأرِهم الترجمة ← زر «احجز» ← ثم تبويب «اسأل راوي» واكتب: هل يوجد مخيم عائلي قرب الوادي؟ ← بعد الجواب اضغط خارج الهاتف أو زر التالي.) «هذه ليست صورًا، هذه المنصة نفسها تعمل الآن.»</p>
  </aside>
 </section>
 
@@ -502,7 +506,7 @@ const MORE=[
  {t:'كيف يكسب الراوي؟',c:[['يسجّل من هاتفه','دقيقة أو دقيقتان من صفحة الراوي، أو رسالة واتساب صوتية'],['المحافظة تراجع وتترجم وتنشر','معلومة صحيحة، والأساطير بصيغة «يُروى أن…»'],['دخل من الاستماع والحجوزات','الحجز مباشرة معه عبر واتساب'],['تقدير لراوٍ نشِط','4 حجوزات أسبوعيًا × 8 ر.ع ≈ 150 ر.ع شهريًا']]},
  {t:'التشغيل والتكلفة',c:[['بلا تطبيق','صفحة ويب على أي هاتف، وتعمل بدون إنترنت بعد أول فتح'],['≈ 0 ر.ع شهريًا','استضافة مجانية (GitHub + Firebase)، والذكاء الاصطناعي بالبيسات لكل سؤال'],['لوحة تحكم','إضافة موقع أو حكاية جديدة في دقائق، والتوسع لأي ولاية بنفس الطريقة'],['ملك المحافظة','البيانات والحكايات والمنصة للمحافظة، و10% من كل حجز لصندوق الحكايات']]},
  {t:'الثقة والسلامة ومنع الغش',c:[['مراجعة قبل النشر','لا تُنشر حكاية قبل مراجعتها في لوحة التحكم'],['مرشد مكاني مرخّص','تجارب المغامرة (الكهف، الدراجات) مع مرشد مرخّص حسب اللائحة'],['سلامة بلغته','تحذيرات البرك والدراجات ورقم 9999 تظهر للزائر بلغته في مكانها'],['QR + الموقع','الحكاية لا تُفتح كاملة إلا عند الوصول فعلًا، فلا غش في النجوم والمكافآت']]},
- {t:'لماذا بدية ووادي بني خالد؟',c:[['394 ألف نزيل','في فنادق شمال الشرقية في 2025، مقابل 125 ألفًا في 2021'],['197 ألف ليلة فقط','نصف ليلة لكل نزيل، وهنا الفرصة'],['267 ألف أوروبي','نزلوا في فنادق المحافظة في 2025، ثلثا النزلاء'],,['103 منشآت','سياحية وإيوائية في المحافظة اليوم']],src:'المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7 · وزارة التراث والسياحة'}];
+ {t:'لماذا بدية ووادي بني خالد؟',c:[['394 ألف نزيل','في فنادق شمال الشرقية في 2025، مقابل 125 ألفًا في 2021'],['197 ألف ليلة فقط','نصف ليلة لكل نزيل، مقابل 0.8 في الداخلية، وهنا الفرصة'],['267 ألف أوروبي','نزلوا في فنادق المحافظة في 2025، ثلثا النزلاء'],,['103 منشآت','سياحية وإيوائية في المحافظة اليوم']],src:'المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7 · وزارة التراث والسياحة'}];
 let MOREON=false;
 function moreOpen(){MOREON=true;$('#more').classList.add('on');$('#mdet').classList.remove('on');$('#mgrid').style.display=''}
 function moreClose(){MOREON=false;$('#more').classList.remove('on')}
