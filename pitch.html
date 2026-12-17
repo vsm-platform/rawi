@@ -98,8 +98,6 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .qr+div{position:absolute;inset-inline-end:110px;bottom:40px;font:500 15px Outfit;color:var(--mut);width:160px;text-align:center}
 
 /* hook */
-#s1{display:grid;align-content:center;justify-items:center;text-align:center;gap:26px}
-#s1 .leg{font-size:66px;font-weight:700;line-height:1.45;max-width:1300px}
 #s1 .tr{position:relative;height:120px;width:1250px;font-size:30px;line-height:1.5;color:#CFCBEA}
 #s1 .tr span{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font-family:Outfit,'Noto Sans Devanagari','Noto Sans Malayalam',Alexandria,sans-serif}
 #s1 .tr.on span{animation:cyc 12s infinite}
@@ -108,11 +106,11 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 #s1 .hook3{font-size:46px;font-weight:700;line-height:1.5;max-width:1380px}
 #s1 .src{inset-inline-start:0;inset-inline-end:0;text-align:center}
 /* problem */
-.facts{position:absolute;left:110px;right:110px;top:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.fact{padding:36px 32px;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:grid;gap:10px;align-content:start;min-height:380px}
-.fact b{font:700 110px/1 Outfit,Alexandria}
-.fact span{font-size:34px;font-weight:600;line-height:1.35}
-.fact small{font-size:24px;color:var(--mut);line-height:1.5}
+.facts{position:absolute;left:110px;right:110px;top:290px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.fact{padding:44px 28px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);display:grid;gap:16px;align-content:center;justify-items:center;text-align:center;height:420px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.fact b{font:800 72px/1.15 Outfit,Alexandria;white-space:nowrap}
+.fact span{font-size:32px;font-weight:600;line-height:1.4}
+.fact small{font-size:23px;color:var(--mut);line-height:1.5;max-width:400px}
 /* live demo big phone */
 .ph.big{width:330px;height:620px}
 .ph.big iframe{transform:scale(.7);height:830px}
@@ -140,6 +138,32 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .grid4 .co{padding:30px 32px}
 .grid4 .co .n{font-size:52px}
 .slide.bk .kick{color:var(--sand)}
+
+/* animated background */
+.neb{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 25% 30%,rgba(63,208,201,.16),transparent 70%),radial-gradient(35% 30% at 75% 20%,rgba(181,122,200,.18),transparent 70%),radial-gradient(45% 40% at 60% 80%,rgba(240,138,90,.12),transparent 70%);animation:drift 26s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(4%,-3%) scale(1.08)}}
+.shoot{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.shoot i{position:absolute;width:220px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);border-radius:2px;opacity:0;transform:rotate(-24deg);filter:drop-shadow(0 0 6px #FFE3A8)}
+.shoot i:nth-child(1){top:12%;left:58%;animation:shoot 9s 2s infinite}
+.shoot i:nth-child(2){top:26%;left:20%;animation:shoot 13s 6s infinite}
+.shoot i:nth-child(3){top:6%;left:32%;animation:shoot 11s 10s infinite}
+@keyframes shoot{0%{opacity:0;transform:rotate(-24deg) translateX(0)}2%{opacity:1}9%{opacity:0;transform:rotate(-24deg) translateX(-520px)}100%{opacity:0;transform:rotate(-24deg) translateX(-520px)}}
+/* opening scene */
+#s1{padding:0}
+#s1 .cave{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.2s ease,filter 1.2s ease}
+#s1:not([data-step="0"]) .cave{opacity:.28;filter:blur(1px)}
+#s1 .glow{animation:breathe 4s ease-in-out infinite;transform-origin:800px 650px}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+#s1 .mouth{filter:drop-shadow(0 0 18px #F0B66A)}
+#s1 .halo{animation:breathe 6s ease-in-out infinite;transform-origin:1360px 150px}
+#s1 .intro{position:absolute;left:0;right:0;top:170px;text-align:center;transition:opacity .9s ease,transform .9s ease}
+#s1:not([data-step="0"]) .intro{opacity:0;transform:translateY(-30px);pointer-events:none}
+#s1 .ev{display:inline-block;font-size:22px;color:#CFCBEA;padding:10px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,9,32,.45);backdrop-filter:blur(6px)}
+#s1 .tease{margin-top:40px;font-size:84px;font-weight:800;line-height:1.3;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#s1 .legw{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:24px;padding:0 120px}
+#s1 .place{font-size:26px;color:var(--sand);letter-spacing:.06em}
+#s1 .leg{font-size:64px;font-weight:700;line-height:1.45;max-width:1300px;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+#s1 .src{inset-inline-start:0;inset-inline-end:0;text-align:center}
 /* remote card */
 #rc{position:fixed;bottom:18px;left:18px;z-index:50;background:#fff;color:#111;border-radius:16px;padding:14px;display:none;gap:10px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:Alexandria}
 #rc.on{display:flex}
@@ -186,18 +210,43 @@ html.preview #tools,html.preview #rc{display:none!important}
 </head>
 <body>
 <div id="wrap"><div id="stage">
+<div class="neb" aria-hidden="true"></div>
 <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="shoot" aria-hidden="true"><i></i><i></i><i></i></div>
 <svg class="dune" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,170 C260,110 470,120 700,150 C930,180 1120,110 1340,96 C1450,90 1540,110 1600,124 L1600,220 L0,220Z" fill="#2E2452" opacity=".7"/><path d="M0,200 C300,160 600,178 900,190 C1150,200 1400,168 1600,176 L1600,220 L0,220Z" fill="#3A2C5E" opacity=".8"/></svg>
 
 <!-- 1 · hook: the legend -->
 <section class="slide" id="s1" data-steps="3">
- <div class="kick s" data-s="0" style="text-align:center">كهف مقل · وادي بني خالد</div>
- <div class="leg s" data-s="1">«يُروى أن من يطرق صخر الكهف ويقول:<br><span class="grad">سالم بن سليم سلام</span><br>تنفتح له بساتين وأنهار باردة.»</div>
- <div class="tr s" data-s="2"><span>कहा जाता है कि जो गुफा की चट्टान पर दस्तक देकर कहता है «सालिम बिन सलीम, सलाम», उसके लिए बाग़ और ठंडी नदियाँ खुल जाती हैं।</span><span dir="ltr">It is said that whoever knocks on the cave rock and says “Salim bin Salim, salam” will see gardens and cool streams open before him.</span><span>ഗുഹയുടെ പാറയിൽ മുട്ടി «സാലിം ബിൻ സലീം, സലാം» എന്ന് പറയുന്നവർക്ക് തോട്ടങ്ങളും തണുത്ത അരുവികളും തുറക്കുമെന്ന് പറയപ്പെടുന്നു.</span><span>کہا جاتا ہے کہ جو غار کی چٹان پر دستک دے کر کہے «سالم بن سلیم، سلام»، اس کے لیے باغ اور ٹھنڈی نہریں کھل جاتی ہیں۔</span></div>
- <div class="hook3 s" data-s="3">حكاية عمرها مئات السنين…<br><span class="mut">لم يسمعها أحد من</span> <span class="grad">32,142</span> <span class="mut">زائرًا مرّوا بجانبه في عيد واحد.</span></div>
+ <svg class="cave" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <radialGradient id="cvg" cx="50%" cy="70%" r="50%"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".95"/><stop offset=".35" stop-color="#F08A5A" stop-opacity=".55"/><stop offset="1" stop-color="#F08A5A" stop-opacity="0"/></radialGradient>
+   <linearGradient id="mt1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2A2552"/><stop offset="1" stop-color="#120F2E"/></linearGradient>
+   <linearGradient id="mt2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1B1840"/><stop offset="1" stop-color="#0A0920"/></linearGradient>
+   <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6DE"/><stop offset=".6" stop-color="#FFE3A8"/><stop offset="1" stop-color="#FFE3A8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <mask id="cres"><rect width="1600" height="900" fill="#000"/><circle cx="1360" cy="150" r="46" fill="#fff"/><circle cx="1380" cy="138" r="42" fill="#000"/></mask>
+  <circle class="halo" cx="1360" cy="150" r="140" fill="url(#moon)" opacity=".16"/>
+  <rect width="1600" height="900" fill="#FFF1CF" mask="url(#cres)"/>
+  <path d="M0,560 L120,470 L210,520 L330,380 L430,450 L560,330 L690,430 L790,360 L900,450 L1010,340 L1130,440 L1240,370 L1360,460 L1470,390 L1600,470 L1600,900 L0,900Z" fill="url(#mt1)" opacity=".9"/>
+  <path d="M0,690 L150,600 L260,650 L380,540 L520,620 L640,520 L740,580 C770,590 790,600 800,640 C810,600 830,590 860,580 L960,520 L1080,610 L1200,540 L1330,630 L1460,560 L1600,640 L1600,900 L0,900Z" fill="url(#mt2)"/>
+  <ellipse class="glow" cx="800" cy="650" rx="230" ry="150" fill="url(#cvg)"/>
+  <path d="M752,700 C752,655 772,628 800,628 C828,628 848,655 848,700Z" fill="#FFD9A0" class="mouth"/>
+  <path d="M0,800 C300,760 520,790 800,770 C1080,750 1300,790 1600,770 L1600,900 L0,900Z" fill="#0A0920"/>
+  <path d="M640,840 C720,820 880,820 960,840" stroke="#3FD0C9" stroke-width="3" fill="none" opacity=".5"/>
+ </svg>
+ <div class="intro">
+  <div class="ev">هاكثون شمال الشرقية للاقتصاد المبتكر 2026 · مساق الاقتصاد السياحي الذكي</div>
+  <div class="tease">في كل مكانٍ هنا <span class="grad">حكاية</span>…<br><span class="mut" style="font-size:.7em;font-weight:600">تنتظر من يسمعها</span></div>
+ </div>
+ <div class="legw">
+  <div class="place s" data-s="1">✦ من كهف مقل · وادي بني خالد ✦</div>
+  <div class="leg s" data-s="1">«يُروى أن من يطرق صخر الكهف ويقول:<br><span class="grad">سالم بن سليم سلام</span><br>تنفتح له بساتين وأنهار باردة.»</div>
+  <div class="tr s" data-s="2"><span>कहा जाता है कि जो गुफा की चट्टान पर दस्तक देकर कहता है «सालिम बिन सलीम, सलाम», उसके लिए बाग़ और ठंडी नदियाँ खुल जाती हैं।</span><span dir="ltr">It is said that whoever knocks on the cave rock and says “Salim bin Salim, salam” will see gardens and cool streams open before him.</span><span>ഗുഹയുടെ പാറയിൽ മുട്ടി «സാലിം ബിൻ സലീം, സലാം» എന്ന് പറയുന്നവർക്ക് തോട്ടങ്ങളും തണുത്ത അരുവികളും തുറക്കുമെന്ന് പറയപ്പെടുന്നു.</span><span>کہا جاتا ہے کہ جو غار کی چٹان پر دستک دے کر کہے «سالم بن سلیم، سلام»، اس کے لیے باغ اور ٹھنڈی نہریں کھل جاتی ہیں۔</span></div>
+  <div class="hook3 s" data-s="3">حكاية عمرها مئات السنين…<br><span class="mut">لم يسمعها أحد من</span> <span class="grad">32,142</span> <span class="mut">زائرًا مرّوا بجانبه في عيد واحد.</span></div>
+ </div>
  <div class="src s" data-s="3">عدد الزوار: وزارة التراث والسياحة، عيد الفطر 2025</div>
  <aside class="notes">
-  <p data-k="0">(صمت تام. لا تقل شيئًا. انتظر ثانيتين.)</p>
+  <p data-k="0">(هذه شاشة الانتظار. اتركها ظاهرة والمحكّمون يجلسون. عندما تبدأ: صمت ثانيتين، ثم انقر.)</p>
   <p data-k="1">(اقرأ الأسطورة بصوت هادئ:) «يُروى أن من يطرق صخر الكهف ويقول: سالم بن سليم سلام… تنفتح له بساتين وأنهار باردة.»</p>
   <p data-k="2">«هذه حكاية من كهف مقل في وادي بني خالد. والآن تخيلوها بلغة الزائر: بالهندية، والإنجليزية، والمليالم.»</p>
   <p data-k="3">«حكاية عمرها مئات السنين… ولم يسمعها أحد من 32 ألف زائر مرّوا بجانب الكهف في عيد واحد فقط.»</p>
@@ -209,11 +258,11 @@ html.preview #tools,html.preview #rc{display:none!important}
  <div class="kick">المشكلة</div>
  <h2 style="margin-top:8px">الزائر يمرّ… <span class="grad">والمكان لا يستفيد</span></h2>
  <div class="facts">
-  <div class="fact s" data-s="1"><b class="grad">89%</b><span>من زوار الوادي في العيد آسيويون</span><small>والحكاية واللافتة والتحذير لا تصلهم بلغتهم</small></div>
-  <div class="fact s" data-s="2"><b class="grad">½ ليلة</b><span>متوسط إقامة نزيل الفندق في المحافظة</span><small>الأقل بين المحافظات · ظفار 1.7 ليلة</small></div>
-  <div class="fact s" data-s="3"><b class="grad">0 ر.ع</b><span>تصل لأهل المكان من الحكاية</span><small>الأهالي أصحاب المكان، لكنهم خارج اقتصاده</small></div>
+  <div class="fact s" data-s="1"><b class="grad">89%</b><span>من زوار الوادي في العيد آسيويون</span><small>الحكاية واللافتة والتحذير لا تصلهم بلغتهم</small></div>
+  <div class="fact s" data-s="2"><b class="grad">نصف ليلة</b><span>متوسط إقامة نزيل الفندق في المحافظة</span><small>الأقل بين المحافظات، مقابل 1.7 ليلة في ظفار</small></div>
+  <div class="fact s" data-s="3"><b class="grad">صفر</b><span>يصل لأهل المكان من حكاياته</span><small>الأهالي أصحاب المكان، لكنهم خارج اقتصاده</small></div>
  </div>
- <div class="src">وزارة التراث والسياحة (عيد الفطر 2025) · المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة، الجدولان 6 و7 (2025): 394 ألف نزيل، 197 ألف ليلة</div>
+ <div class="src" style="inset-inline-end:110px;text-align:center;bottom:72px">المصادر: وزارة التراث والسياحة (عيد الفطر 2025) · المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7 (394 ألف نزيل، 197 ألف ليلة)</div>
  <aside class="notes">
   <p data-k="0">«المشكلة ليست في عدد الزوار. المشكلة أنهم يمرّون.»</p>
   <p data-k="1">«تسعة من كل عشرة زوار في العيد آسيويون، ولا تصلهم الحكاية ولا حتى تحذيرات السلامة بلغتهم.»</p>
@@ -379,7 +428,7 @@ function loadFrames(i){if(MODE==='preview')return;[i,i+1].forEach(k=>SL[k]?.quer
 /* ---------- render ---------- */
 var ctrT=null;
 function show(){
- SL.forEach((s,i)=>s.classList.toggle('active',i===cur));
+ SL.forEach((s,i)=>s.classList.toggle('active',i===cur));SL[cur].dataset.step=step;
  SL[cur].querySelectorAll('.s').forEach(e=>e.classList.toggle('on',+(e.dataset.s||0)<=step));
  $('#pgn').textContent=SL[cur].classList.contains('bk')?'احتياطي':`${cur+1} / ${MAIN}`;
  loadFrames(cur);
