@@ -162,14 +162,20 @@ body{background:#0E1024}
 
 <script type="module">
 import {esc,rnd,scene,dist,keyOf,proj,FOCUS,WIL,LANGS,UI,SEED_STORIES,LC,STAR,LINE,GRAD_DARK} from './data.js';
-import {getStore,track,audioSrc} from './store.js';
+import {getStore,track as track0,audioSrc} from './store.js';
+const QP=new URLSearchParams(location.search),EMBED=QP.has('embed');
+const track=(...a)=>EMBED?null:track0(...a);
 import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store=await getStore();
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('rawi:me:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rawi:me:'+k,JSON.stringify(v))}catch{}}};
 let STORIES=SEED_STORIES, SET={anywhere:true,thr:50,fund:20}, CROWD=null;
-const S={lang:ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),time:'night',tab:'home',mapW:null,cat:'all',cur:0,
+const S={lang:QP.get('lang')||ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),time:'night',tab:QP.get('tab')||'home',mapW:null,sid:QP.get('sid'),cat:'all',cur:0,
  unlocked:ls.get('unlocked',{}),booked:ls.get('booked',{}),code:ls.get('code',null),chat:[],playing:false,prog:0,line:0,timer:null,speaking:false,typing:false};
+if(EMBED){if(S.sid){S.unlocked={...S.unlocked,[S.sid]:1};S.prog=+(QP.get('prog')||0);S.line=+(QP.get('line')||0)}
+ if(QP.get('chat')==='demo')S.chat=[{u:1,t:'क्या अभी वादी में भीड़ है?'},{t:'अभी भीड़ मध्यम है, पार्किंग के पास थोड़ा इंतज़ार हो सकता है। सुबह 9 बजे से पहले या शाम 4 बजे के बाद आना बेहतर है।'},{u:1,t:'Is there a family camp near the pools?'},{t:'There is no confirmed family camp near the pools yet — your request has been recorded for the governorate and local hosts.',miss:1}];
+ document.documentElement.classList.add('embed')}
+
 const stars=()=>Object.keys(S.unlocked).length;
 const L=k=>UI[k][S.lang]||UI[k].en||UI[k].ar;
 const tr=o=>o?.[S.lang]||(S.lang==='ar'?o?.ar:o?.en)||o?.ar||'';

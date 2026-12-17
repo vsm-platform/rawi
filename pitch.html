@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>راوي · حكايات الأهالي — العرض</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0B0D28;--night2:#1F2347;--teal:#3FD0C9;--sand:#F0B66A;--coral:#F08A5A;--plum:#B57AC8;--lav:#C9C3FF;--ink:#F4F1FA;--mut:#A9A6C8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#05061A;color:var(--ink);font-family:Alexandria,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+/* ===== stage ===== */
+#wrap{position:fixed;inset:0;display:grid;place-items:center;background:#05061A}
+#stage{position:relative;width:1600px;height:900px;transform-origin:center;overflow:hidden;background:radial-gradient(1200px 700px at 70% 0%,#232858 0%,transparent 60%),linear-gradient(#0B0D28,#141638 55%,#2A2150)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#sky circle{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o)*.25)}}
+.dune{position:absolute;left:0;right:0;bottom:0;height:220px;pointer-events:none}
+.slide{position:absolute;inset:0;padding:80px 110px;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.slide.active{opacity:1;visibility:visible}
+.s{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.s.on{opacity:1;transform:none}
+.kick{font:500 22px Outfit,Alexandria;letter-spacing:.28em;color:var(--teal);text-transform:uppercase}
+h1{font-size:84px;font-weight:800;line-height:1.15}
+h2{font-size:58px;font-weight:700;line-height:1.2}
+.big{font:700 150px/1 Outfit,Alexandria;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,var(--teal),var(--sand) 45%,var(--coral) 70%,var(--plum));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)}
+.src{position:absolute;bottom:34px;inset-inline-start:110px;font-size:17px;color:#8F8CB3}
+.pg{position:absolute;bottom:34px;inset-inline-end:110px;display:flex;align-items:center;gap:10px;font:500 16px Outfit;color:#77749B}
+.pg svg{width:44px;height:24px}
+/* slide 1 */
+#s1{display:grid;align-content:center;gap:34px;text-align:center}
+#s1 .big{font-size:190px}
+#s1 .l2{font-size:56px;font-weight:600}
+#s1 .l3{font-size:62px;font-weight:700}
+/* slide 2 logo */
+#s2{display:grid;place-items:center;text-align:center;align-content:center;gap:10px}
+#lg{width:760px;height:400px}
+#lg .ln{stroke-dasharray:420;stroke-dashoffset:420}
+#s2.active #lg .ln{animation:draw 2.2s .3s cubic-bezier(.6,.1,.2,1) forwards}
+#lg .st{transform-origin:200px 30px;transform:scale(0) rotate(-90deg);opacity:0}
+#s2.active #lg .st{animation:star 1s 2.2s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes star{to{transform:none;opacity:1}}
+#s2 .word{font-size:150px;font-weight:800;line-height:1;margin-top:-30px;opacity:0}
+#s2.active .word{animation:fade 1s 2.6s forwards}
+#s2 .en{font:500 30px Outfit;letter-spacing:.6em;color:var(--teal);opacity:0;margin-top:64px}
+#s2.active .en{animation:fade 1s 2.9s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#s2 .tag{font-size:44px;font-weight:600;margin-top:34px}
+/* phones */
+.phones{position:absolute;inset-inline-start:110px;top:150px;display:flex;gap:28px}
+.ph{width:270px;height:560px;border-radius:46px;padding:12px;background:#0C0D1E;box-shadow:0 0 0 2px #2C2F55,0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -40px rgba(63,208,201,.35);position:relative}
+.ph .scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#FBF5EC;position:relative}
+.ph iframe{border:0;width:390px;height:851px;transform:scale(.63);transform-origin:top right;position:absolute;top:0;right:0;pointer-events:none}
+[dir=ltr] .ph iframe{transform-origin:top left;left:0;right:auto}
+.ph .notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#0C0D1E;z-index:3}
+.ph .cap{position:absolute;bottom:-56px;left:0;right:0;text-align:center;font-size:22px;color:var(--mut)}
+.ph.ph2{transform:translateY(-30px)}
+.ph .ph-ph{position:absolute;inset:0;display:grid;place-items:center;color:#9a95b8;font-size:20px;background:#1a1c3a}
+.side{position:absolute;inset-inline-end:110px;top:150px;width:520px;display:grid;gap:26px}
+.pt{display:flex;gap:16px;align-items:flex-start;font-size:28px;line-height:1.45}
+.pt i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.pt b{display:block;font-size:31px}
+.pt span{color:var(--mut);font-size:25px}
+.live{display:inline-flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:rgba(240,138,90,.15);border:1px solid rgba(240,138,90,.5);font-size:26px;width:max-content}
+.live::before{content:'';width:14px;height:14px;border-radius:50%;background:#F05A5A;box-shadow:0 0 0 0 rgba(240,90,90,.6);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(240,90,90,0)}100%{box-shadow:0 0 0 0 rgba(240,90,90,0)}}
+/* teller */
+.earn{font:700 120px/1 Outfit,Alexandria}
+.earn small{font-size:40px;color:var(--mut)}
+/* basira laptop */
+.lap{position:absolute;inset-inline-start:90px;top:150px;width:900px}
+.lap .scr{height:540px;border-radius:18px 18px 0 0;border:12px solid #15172F;border-bottom-width:16px;overflow:hidden;background:#FBF5EC;position:relative;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 140px -50px rgba(181,122,200,.5)}
+.lap iframe{border:0;width:1440px;height:880px;transform:scale(.608);transform-origin:top right;position:absolute;top:0;right:0;pointer-events:none}
+.lap .base{height:22px;margin:0 -40px;border-radius:0 0 20px 20px;background:linear-gradient(#2C2F55,#15172F)}
+.callouts{position:absolute;inset-inline-end:110px;top:150px;width:470px;display:grid;gap:22px}
+.co{padding:22px 26px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.co .n{font:700 58px/1.05 Outfit,Alexandria}
+.co .t{font-size:26px;color:var(--mut);margin-top:6px}
+/* close */
+#s6{text-align:center}
+#cons{position:absolute;inset:0;width:100%;height:100%}
+#cons .cl{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.2s ease}
+#s6.active #cons .cl{stroke-dashoffset:0}
+#cons .cs{opacity:.2;transition:opacity .6s,transform .6s;transform-box:fill-box;transform-origin:center}
+#s6.active #cons .cs{opacity:1}
+.nums{position:absolute;left:0;right:0;top:500px;display:flex;justify-content:center;gap:90px}
+.nums div{display:grid;gap:6px}
+.nums b{font:700 86px/1 Outfit,Alexandria}
+.nums span{font-size:26px;color:var(--mut)}
+.closing{position:absolute;left:0;right:0;top:690px;font-size:50px;font-weight:700}
+.qr{position:absolute;inset-inline-end:110px;bottom:80px;background:#fff;padding:10px;border-radius:14px}
+.qr+div{position:absolute;inset-inline-end:110px;bottom:40px;font:500 15px Outfit;color:var(--mut);width:160px;text-align:center}
+/* remote card */
+#rc{position:fixed;bottom:18px;left:18px;z-index:50;background:#fff;color:#111;border-radius:16px;padding:14px;display:none;gap:10px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:Alexandria}
+#rc.on{display:flex}
+#rc b{font:700 34px Outfit;letter-spacing:.18em;display:block}
+#tools{position:fixed;top:14px;left:14px;z-index:40;display:flex;gap:8px;opacity:.15;transition:opacity .3s}
+#tools:hover{opacity:1}
+#tools button{background:#1F2347;color:#fff;border:1px solid #3A3D6B;border-radius:12px;padding:8px 12px;font-size:14px}
+aside.notes{display:none}
+/* ===== presenter / remote UI ===== */
+#pv{position:fixed;inset:0;background:#0E0F1F;color:#EDEBF7;display:none;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr auto;gap:16px;padding:16px;font-family:Alexandria;overflow:auto}
+#pv.on{display:grid}
+#pv .bar{grid-column:1/-1;display:flex;align-items:center;gap:16px;font:500 18px Outfit,Alexandria}
+#pv .bar .tm{font:700 34px Outfit}
+#pv .bar .lk{margin-inline-start:auto;font-size:15px;padding:6px 12px;border-radius:999px;background:#2A2C4A}
+#pv .bar .lk.ok{background:#164E46;color:#9FF0E4}
+.pvl{display:grid;gap:12px;align-content:start}
+.prev{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:2px solid #2A2C4A}
+.prev.cur{border-color:#3FD0C9}
+.prev iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.prev .lab{position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:8px;font-size:13px}
+.nwrap{background:#17182E;border-radius:14px;padding:18px 20px;overflow:auto;font-size:var(--nf,26px);line-height:1.7}
+.nwrap p{opacity:.45;margin:0 0 .6em;transition:opacity .3s}
+.nwrap p.hl{opacity:1;color:#FFE3A8}
+.nwrap .tt{font-size:.6em;color:#8E8BB0;margin-bottom:8px;display:flex;justify-content:space-between}
+.ctl{grid-column:1/-1;display:flex;gap:12px}
+.ctl button{flex:1;min-height:76px;border-radius:18px;border:0;font-size:26px;font-weight:700}
+.ctl .nx{background:#3FD0C9;color:#06241F;flex:2}
+.ctl .bk{background:#2A2C4A;color:#fff}
+.ctl .sm{flex:0 0 auto;padding:0 18px;background:#2A2C4A;color:#fff;font-size:18px}
+#join{position:fixed;inset:0;background:#0E0F1F;display:none;place-items:center;font-family:Alexandria;color:#fff;padding:20px}
+#join.on{display:grid}
+#join input{font:700 44px Outfit;letter-spacing:.3em;text-align:center;width:260px;padding:12px;border-radius:16px;border:2px solid #3A3D6B;background:#17182E;color:#fff;text-transform:uppercase}
+#join button{margin-top:16px;width:260px;min-height:64px;border-radius:16px;border:0;background:#3FD0C9;font-size:22px;font-weight:700}
+#takeback{display:none;grid-column:1/-1;background:#5A2238;padding:10px 14px;border-radius:12px;align-items:center;gap:12px}
+#takeback.on{display:flex}
+@media (max-width:820px){
+ #pv{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;padding:12px 12px 110px}
+ #pv .pvl{grid-template-columns:1fr 1fr}
+ .ctl{position:fixed;bottom:0;left:0;right:0;padding:12px;background:#0E0F1F;border-top:1px solid #2A2C4A}
+ .nwrap{--nf:20px}
+}
+html.preview #tools,html.preview #rc{display:none!important}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+<svg class="dune" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,170 C260,110 470,120 700,150 C930,180 1120,110 1340,96 C1450,90 1540,110 1600,124 L1600,220 L0,220Z" fill="#2E2452" opacity=".7"/><path d="M0,200 C300,160 600,178 900,190 C1150,200 1400,168 1600,176 L1600,220 L0,220Z" fill="#3A2C5E" opacity=".8"/></svg>
+
+<!-- 1 · cold open -->
+<section class="slide" id="s1" data-steps="3">
+ <div class="s big grad" data-s="1">32,142</div>
+ <div class="s l2" data-s="1">زائرًا لوادي بني خالد في أسبوع عيد واحد</div>
+ <div class="s l3" data-s="2"><span class="grad">89%</span> منهم زوار آسيويون</div>
+ <div class="s l3" data-s="3">يأتون لساعات… <span class="mut">ثم يغادرون.</span></div>
+ <div class="src">المصدر: وزارة التراث والسياحة، عيد الفطر 2025</div>
+ <aside class="notes">
+  <p data-k="0">(صمت. انتظر ثانيتين قبل أول نقرة.)</p>
+  <p data-k="1">«اثنان وثلاثون ألف زائر، في أسبوع عيد واحد فقط، في وادي بني خالد.»</p>
+  <p data-k="2">«تسعة من كل عشرة منهم آسيويون، وأغلب اللافتات والتحذيرات لا تصلهم بلغتهم.»</p>
+  <p data-k="3">«يأتون ساعتين، يسبحون، ويغادرون. لا مبيت، ولا إنفاق، ولا شيء يبقى لأهل المكان.»</p>
+ </aside>
+</section>
+
+<!-- 2 · reveal -->
+<section class="slide" id="s2" data-steps="1">
+ <svg id="lg" viewBox="10 4 222 112" aria-hidden="true"><defs><linearGradient id="lgd" gradientUnits="userSpaceOnUse" x1="22" x2="198" y1="0" y2="0"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".48" stop-color="#F0B66A"/><stop offset=".68" stop-color="#F08A5A"/><stop offset=".84" stop-color="#B57AC8"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs>
+  <path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="10" stroke-linecap="round"/>
+  <path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg>
+ <div class="word">راوي</div>
+ <div class="en">RAWI · LOCAL VOICES</div>
+ <div class="s tag" data-s="1">الأهالي يروون المكان، <span class="grad">والزائر يبقى أطول</span></div>
+ <aside class="notes">
+  <p data-k="0">«لهذا صنعنا راوي.» (اترك الشعار يكتمل.)</p>
+  <p data-k="1">«راوي يجعل أهالي بدية ووادي بني خالد شركاء في السياحة: حكاياتهم بأصواتهم تجذب الزائر ليبقى أطول، وتتحول إلى دخل لهم، وبيانات للمحافظة.»</p>
+ </aside>
+</section>
+
+<!-- 3 · visitor -->
+<section class="slide" id="s3" data-steps="3">
+ <div class="kick">للزائر</div>
+ <h2 style="margin-top:8px">رحلة بلغته، <span class="grad">بصوت أهل المكان</span></h2>
+ <div class="phones" style="top:250px">
+  <div class="ph s" data-s="0"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=home&lang=ar" title="الرئيسية" loading="lazy"></iframe></div><div class="cap">الرئيسية</div></div>
+  <div class="ph ph2 s" data-s="1"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=story&sid=s3&lang=hi&prog=.3&line=0" title="الحكاية" loading="lazy"></iframe></div><div class="cap">الحكاية بالهندية</div></div>
+  <div class="ph s" data-s="2"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=chat&chat=demo&lang=hi" title="اسأل راوي" loading="lazy"></iframe></div><div class="cap">اسأل راوي</div></div>
+ </div>
+ <div class="side" style="top:260px;width:430px">
+  <div class="pt s" data-s="0"><i>⌗</i><div><b>تُفتح في مكانها</b><span>رمز QR + التحقق من الموقع</span></div></div>
+  <div class="pt s" data-s="1"><i>🎙</i><div><b>صوت الراوي، بلغة الزائر</b><span>مترجمة بالذكاء الاصطناعي إلى 5 لغات</span></div></div>
+  <div class="pt s" data-s="2"><i>✦</i><div><b>ثم دعوة لتجربة محلية</b><span>قهوة، غداء، كهف، دراجات، ليلة نجوم</span></div></div>
+  <div class="s live" data-s="3">عرض حي على الهاتف</div>
+ </div>
+ <aside class="notes">
+  <p data-k="0">«الزائر لا يحمّل تطبيقًا. يمسح رمزًا عند البرك، والموقع يتأكد أنه فعلًا هناك.»</p>
+  <p data-k="1">«فيسمع هلال من قرية مقل يحكي أسطورة الكهف بصوته، والترجمة بالهندية تحته.»</p>
+  <p data-k="2">«وفي نهاية الحكاية، هلال يدعوه بنفسه: تعال معي إلى الكهف. ست ريالات، تذهب له مباشرة.»</p>
+  <p data-k="3">(أمسك الهاتف وافتح الحكاية الحية 40 ثانية: الصوت والترجمة، ثم زر الحجز، ثم سؤال لراوي.)</p>
+ </aside>
+</section>
+
+<!-- 4 · teller -->
+<section class="slide" id="s4" data-steps="2">
+ <div class="kick">للأهالي</div>
+ <h2 style="margin-top:8px">الحكاية <span class="grad">مصدر دخل</span></h2>
+ <div class="phones" style="top:250px"><div class="ph s" data-s="0"><div class="notch"></div><div class="scr"><iframe data-src="teller.html?embed=1" title="صفحة الراوي" loading="lazy"></iframe></div><div class="cap">صفحة الراوي</div></div></div>
+ <div class="side" style="inset-inline-end:auto;inset-inline-start:520px;top:260px;width:900px">
+  <div class="pt s" data-s="0"><i>1</i><div><b>يسجّل من هاتفه</b><span>دقيقة أو دقيقتان، أو رسالة واتساب صوتية</span></div></div>
+  <div class="pt s" data-s="0"><i>2</i><div><b>نراجع ونترجم وننشر</b><span>معلومة صحيحة، ومرشد مرخّص للتجارب</span></div></div>
+  <div class="pt s" data-s="1"><i>3</i><div><b>يكسب من الاستماع والحجوزات</b><span>والحجز مباشرة معه عبر واتساب</span></div></div>
+  <div class="s" data-s="2" style="margin-top:20px"><div class="earn"><span id="ctr">0</span> <small>ر.ع شهريًا لراوٍ نشِط</small></div><div class="mut" style="font-size:22px;margin-top:10px">تقدير: 4 حجوزات أسبوعيًا × 8 ر.ع، إضافة لحصة الاستماع</div></div>
+ </div>
+ <aside class="notes">
+  <p data-k="0">«الراوي هو صاحب المكان: الوالدة شيخة عند الفلج، يوسف في رمال المنترب. يسجّل حكايته من هاتفه.»</p>
+  <p data-k="1">«نحن نراجع ونترجم وننشر. والتجارب يقدمها مرشد مكاني مرخّص، حسب اللائحة.»</p>
+  <p data-k="2">«النتيجة: الحكاية التي كانت تُحكى في المجلس فقط، صارت دخلًا شهريًا لصاحبها.»</p>
+ </aside>
+</section>
+
+<!-- 5 · basira -->
+<section class="slide" id="s5" data-steps="3">
+ <div class="kick">للمحافظة</div>
+ <h2 style="margin-top:8px">بصيرة: <span class="grad">ما لا يُرى، يصبح فرصة</span></h2>
+ <div class="lap s" data-s="0" style="top:250px"><div class="scr"><iframe data-src="basira.html?embed=1" title="بصيرة" loading="lazy"></iframe></div><div class="base"></div></div>
+ <div class="callouts" style="top:250px">
+  <div class="co s" data-s="1"><div class="n grad">ضيف يبيت</div><div class="t">نقيس تحوّل الزائر العابر إلى ضيف يبيت، ومتوسط ساعات البقاء</div></div>
+  <div class="co s" data-s="2"><div class="n grad">طوال السنة</div><div class="t">ليالي الرمال وأمسيات الصيف تمدّ الدخل خارج موسم الشتاء</div></div>
+  <div class="co s" data-s="3"><div class="n grad">سؤال ← فرصة</div><div class="t">«هل يوجد مخيم عائلي؟» تكرر 61 مرة، فصار تقرير فرصة للمستثمر</div></div>
+ </div>
+ <aside class="notes">
+  <p data-k="0">«وكل هذا يصل للمحافظة في لوحة واحدة: بصيرة.»</p>
+  <p data-k="1">«أول ما تقيسه: كم زائرًا تحوّل من عابر إلى ضيف يبيت. هذا هو الأثر الاقتصادي.»</p>
+  <p data-k="2">«وتُظهر الدخل عبر المواسم: الليالي والصيف تمدّ الدخل خارج الشتاء.»</p>
+  <p data-k="3">«والأهم: كل سؤال يسأله الزائر ولا يجد جوابًا، تجمعه بصيرة. مخيم عائلي تكرر 61 مرة، فصار تقرير فرصة جاهزًا للمستثمر، ويُطبع لملتقى الاستثمار.»</p>
+ </aside>
+</section>
+
+<!-- 6 · close -->
+<section class="slide" id="s6" data-steps="1">
+ <svg id="cons" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+ <div class="kick" style="position:absolute;left:0;right:0;top:150px">راوي · حكايات الأهالي</div>
+ <h1 style="position:absolute;left:0;right:0;top:200px">من زائر عابر إلى <span class="grad">ضيف يبيت</span><br>ومن حكاية إلى <span class="grad">دخل طوال السنة</span></h1>
+ <div class="nums s" data-s="1"><div><b class="grad">0</b><span>تطبيق للتحميل</span></div><div><b class="grad">5</b><span>لغات للزوار</span></div><div><b class="grad">~0</b><span>تكلفة تشغيل شهرية</span></div><div><b class="grad">100%</b><span>ملك للمحافظة</span></div></div>
+ <div class="closing s" data-s="1">جاهز للتشغيل غدًا في بدية ووادي بني خالد.</div>
+ <div class="qr" id="qr"></div><div>vsm-platform.github.io/rawi</div>
+ <aside class="notes">
+  <p data-k="0">«راوي: من زائر عابر إلى ضيف يبيت، ومن حكاية إلى دخل طوال السنة.»</p>
+  <p data-k="1">«لا تطبيق، خمس لغات، تكلفة تشغيل شبه صفرية، وملك كامل للمحافظة. جاهز للتشغيل غدًا. شكرًا.» (توقف، وانتظر الأسئلة.)</p>
+ </aside>
+</section>
+
+<div class="pg"><svg viewBox="10 4 222 112"><path d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="12" stroke-linecap="round"/></svg><span id="pgn"></span></div>
+</div></div>
+
+<div id="tools"><button id="bF" title="F">⛶ ملء الشاشة</button><button id="bP" title="P">🖥 المقدّم</button><button id="bR" title="R">📡 تحكم بالهاتف</button></div>
+<div id="rc"><div id="rcq"></div><div><span style="font-size:13px;color:#555">تحكم بالهاتف · Remote</span><b id="rcc">····</b><span style="font-size:12px;color:#777">امسح أو افتح pitch.html?remote</span></div></div>
+
+<!-- presenter / remote UI -->
+<div id="pv">
+ <div class="bar"><span>⏱</span><span class="tm" id="tm">0:00</span><span class="mut" style="font-size:16px">الهدف 3:00</span><span id="clk" style="font-size:16px;color:#8E8BB0"></span><button id="tmr" class="sm" style="background:#2A2C4A;color:#fff;border:0;border-radius:10px;padding:6px 12px">↺</button><span class="lk" id="lk">غير متصل</span></div>
+ <div id="takeback"><span>جهاز آخر يتحكم الآن.</span><button id="tbk" style="border:0;border-radius:10px;padding:8px 14px">استعادة التحكم</button></div>
+ <div class="pvl"><div class="prev cur"><span class="lab">الحالية · <span id="pcn"></span></span><iframe id="pc"></iframe></div><div class="prev"><span class="lab">التالية</span><iframe id="pn"></iframe></div></div>
+ <div class="nwrap" id="nw"></div>
+ <div class="ctl"><button class="bk" id="cb">→ السابق</button><button class="nx" id="cn">التالي ←</button><button class="sm" id="fm">A−</button><button class="sm" id="fp">A+</button></div>
+</div>
+<div id="join"><div style="text-align:center"><div style="font-size:22px;margin-bottom:14px">أدخل رمز العرض</div><input id="jc" maxlength="4" autocomplete="off"><br><button id="jb">اتصال</button><div id="jm" style="margin-top:10px;color:#F08A5A"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search);
+const MODE=Q.has('preview')?'preview':Q.has('presenter')?'presenter':Q.has('remote')?'remote':'audience';
+const BASE=location.href.split('?')[0].split('#')[0];
+const SL=$$('.slide'),N=SL.length;
+let cur=0,step=0;
+if(MODE==='preview')document.documentElement.classList.add('preview');
+
+/* ---------- stars ---------- */
+(()=>{let s='',r=1;const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<190;i++){const o=(R()*.7+.15).toFixed(2);s+=`<circle cx="${(R()*1600).toFixed(0)}" cy="${(R()*720).toFixed(0)}" r="${(R()*1.5+.4).toFixed(1)}" fill="#fff" style="--o:${o};animation-delay:${(R()*4).toFixed(1)}s"/>`}$('#sky').innerHTML=s})();
+/* constellation */
+(()=>{const P=[[230,640],[360,470],[520,560],[700,420],[860,510],[1030,380],[1190,470],[1340,330],[1430,170]];let h='<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".5" stop-color="#F0B66A"/><stop offset="1" stop-color="#B57AC8"/></linearGradient></defs>';
+ P.forEach((p,i)=>{if(!i)return;const q=P[i-1],L=Math.hypot(p[0]-q[0],p[1]-q[1]).toFixed(0);h+=`<line class="cl" x1="${q[0]}" y1="${q[1]}" x2="${p[0]}" y2="${p[1]}" stroke="url(#cg)" stroke-width="2" opacity=".35" style="--L:${L};transition-delay:${(i*.18).toFixed(2)}s"/>`});
+ P.forEach((p,i)=>h+=`<path class="cs" transform="translate(${p[0]-200*.5},${p[1]-30*.5}) scale(.5)" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="${i===P.length-1?'#FFE3A8':'#C9C3FF'}" style="transition-delay:${(i*.18).toFixed(2)}s"/>`);
+ $('#cons').innerHTML=h})();
+
+/* ---------- stage scaling ---------- */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- iframes: load only when near ---------- */
+function loadFrames(i){if(MODE==='preview')return;[i,i+1].forEach(k=>SL[k]?.querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.src)f.src=f.dataset.src}))}
+
+/* ---------- render ---------- */
+var ctrT=null;
+function show(){
+ SL.forEach((s,i)=>s.classList.toggle('active',i===cur));
+ SL[cur].querySelectorAll('.s').forEach(e=>e.classList.toggle('on',+(e.dataset.s||0)<=step));
+ $('#pgn').textContent=`${cur+1} / ${N}`;
+ loadFrames(cur);
+ if(SL[cur].id==='s4'&&step>=2){clearInterval(ctrT);let v=0;const to=Math.round(4*4.3*8+12);ctrT=setInterval(()=>{v=Math.min(to,v+3);$('#ctr').textContent=v;if(v>=to)clearInterval(ctrT)},25)}
+ if(MODE==='audience'){bcast();pushRemote()}
+}
+function steps(i){return +(SL[i].dataset.steps||0)}
+function next(){if(step<steps(cur))step++;else if(cur<N-1){cur++;step=0}show()}
+function prev(){if(step>0)step--;else if(cur>0){cur--;step=steps(cur)}show()}
+function go(i,s=0){cur=Math.max(0,Math.min(N-1,i));step=s;show()}
+function run(c,a){if(c==='next')next();else if(c==='prev')prev();else if(c==='goto')go(a?.cur||0,a?.step||0)}
+
+/* ---------- QR on close ---------- */
+try{new QRCode($('#qr'),{text:BASE.replace(/pitch\.html$/,''),width:140,height:140,colorDark:'#0B0D28',colorLight:'#ffffff'})}catch{}
+
+/* ================= AUDIENCE ================= */
+var pres=null;
+function bcast(){try{pres&&!pres.closed&&pres.postMessage({ams:'state',cur,step},'*')}catch{}}
+if(MODE==='audience'||MODE==='preview'){
+ if(MODE==='preview'){addEventListener('message',e=>{const d=e.data||{};if(d.ams==='set'){cur=d.cur;step=d.step;show()}});cur=+(Q.get('cur')||0);step=+(Q.get('step')||0);show()}
+ else{
+  show();
+  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key;
+   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+   else if(k==='f'||k==='F'||k==='ب')full();else if(k==='p'||k==='P'||k==='ح')openP();else if(k==='r'||k==='R'||k==='ق')toggleR();
+   else if(k==='Home')go(0);else if(k==='End')go(N-1)});
+  $('#stage').addEventListener('click',e=>{if(e.target.closest('a,button,iframe'))return;next()});
+  $('#bF').onclick=full;$('#bP').onclick=openP;$('#bR').onclick=toggleR;
+  addEventListener('message',e=>{const d=e.data||{};if(d.ams==='nav')run(d.cmd,d);if(d.ams==='hello'){pres=e.source;bcast()}});
+ }
+}
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+function openP(){pres=window.open(BASE+'?presenter','rawi_presenter','width=1200,height=760');setTimeout(bcast,800)}
+
+/* ---- Firestore remote ---- */
+var FS=null;
+async function fs(){if(FS)return FS;const {FIREBASE_CONFIG}=await import('./config.js');
+ const A=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),F=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+ const app=A.getApps().length?A.getApp():A.initializeApp(FIREBASE_CONFIG);FS={db:F.getFirestore(app),F};return FS}
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+var RCODE=sessionStorage.getItem('rawi_rc'),lastCmd=null,rUnsub=null,pushT=0;
+async function startR(){
+ if(!RCODE){RCODE=Array.from({length:4},()=>ALPH[Math.floor(Math.random()*ALPH.length)]).join('');sessionStorage.setItem('rawi_rc',RCODE)}
+ const {db,F}=await fs(),ref=F.doc(db,'remote',RCODE);
+ await F.setDoc(ref,{created:Date.now(),state:{cur,step,n:N,ts:Date.now()}},{merge:true});
+ $('#rcc').textContent=RCODE;$('#rcq').innerHTML='';try{new QRCode($('#rcq'),{text:BASE+'?remote='+RCODE,width:110,height:110})}catch{}
+ $('#rc').classList.add('on');
+ rUnsub?.();rUnsub=F.onSnapshot(ref,sn=>{const d=sn.data()||{};
+  if(d.cmd&&d.cmd.id!==lastCmd){const first=lastCmd===null&&Date.now()-(d.cmd.ts||0)>5000;lastCmd=d.cmd.id;if(!first)run(d.cmd.c,d.cmd)}
+  if(d.ctl&&Date.now()-(d.ctl.ts||0)<20000)$('#rc').classList.remove('on')});
+ setInterval(pushRemote,8000);
+}
+async function pushRemote(){if(!RCODE||!FS)return;const {db,F}=FS;try{await F.setDoc(F.doc(db,'remote',RCODE),{state:{cur,step,n:N,ts:Date.now()}},{merge:true})}catch{}}
+function toggleR(){if(!RCODE||!rUnsub)startR();else $('#rc').classList.toggle('on')}
+if(MODE==='audience'&&RCODE)startR();
+
+/* ================= PRESENTER + REMOTE CONTROLLER ================= */
+const NOTES=SL.map(s=>[...s.querySelectorAll('aside.notes p')].map(p=>({k:+p.dataset.k,t:p.innerHTML})));
+let T=null,S0={cur:0,step:0},t0=null,nf=+(localStorage.getItem('rawi_nf')||26);
+function pvInit(){
+ $('#wrap').style.display='none';$('#tools').style.display='none';$('#pv').classList.add('on');document.body.style.overflow='auto';
+ $('#pc').src=BASE+'?preview&cur=0&step=0';$('#pn').src=BASE+'?preview&cur=1&step=0';
+ $('#cn').onclick=()=>{T.send('next');tStart()};$('#cb').onclick=()=>T.send('prev');
+ $('#fm').onclick=()=>{nf=Math.max(14,nf-2);apNf()};$('#fp').onclick=()=>{nf=Math.min(48,nf+2);apNf()};apNf();
+ $('#tmr').onclick=()=>{t0=null;$('#tm').textContent='0:00'};
+ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();T.send('next');tStart()}else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();T.send('prev')}});
+ setInterval(()=>{const d=new Date();$('#clk').textContent=d.toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'});if(t0){const s=Math.floor((Date.now()-t0)/1000);$('#tm').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('#tm').style.color=s>180?'#F08A5A':s>150?'#F0B66A':''}
+  $('#lk').className='lk'+(T.alive()?' ok':'');$('#lk').textContent=T.alive()?'متصل':'غير متصل'},500);
+}
+function tStart(){if(!t0)t0=Date.now()}
+function apNf(){$('#nw').style.setProperty('--nf',nf+'px');localStorage.setItem('rawi_nf',nf)}
+function pvState(st){S0=st;
+ const send=(f,c,s)=>{try{f.contentWindow.postMessage({ams:'set',cur:c,step:s},'*')}catch{}};
+ send($('#pc'),st.cur,st.step);let nc=st.cur,ns=st.step+1;if(ns>steps(nc)){nc=Math.min(N-1,nc+1);ns=0}send($('#pn'),nc,ns);
+ $('#pcn').textContent=`${st.cur+1}/${N}`;
+ $('#nw').innerHTML=`<div class="tt"><span>الشريحة ${st.cur+1} من ${N}</span><span>خطوة ${st.step}/${steps(st.cur)}</span></div>`+NOTES[st.cur].map(p=>`<p class="${p.k===st.step?'hl':''}">${p.t}</p>`).join('');
+ $('#nw .hl')?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+if(MODE==='presenter'){
+ let last=0;const op=window.opener;
+ T={send:c=>op&&op.postMessage({ams:'nav',cmd:c},'*'),alive:()=>Date.now()-last<6000};
+ addEventListener('message',e=>{const d=e.data||{};if(d.ams==='state'){last=Date.now();pvState(d)}});
+ const hello=()=>{try{op&&op.postMessage({ams:'hello'},'*')}catch{}};hello();setInterval(hello,3000);
+ pvInit();pvState({cur:0,step:0});
+}
+if(MODE==='remote'){
+ const me=Math.random().toString(36).slice(2,9);let code=(Q.get('remote')||'').toUpperCase(),last=0;
+ const connect=async c=>{const {db,F}=await fs(),ref=F.doc(db,'remote',c);const sn=await F.getDoc(ref);if(!sn.exists()){$('#jm').textContent='الرمز غير صحيح';return}
+  $('#join').classList.remove('on');
+  T={send:cmd=>F.setDoc(ref,{cmd:{id:Math.random().toString(36).slice(2),c:cmd,ts:Date.now()}},{merge:true}),alive:()=>Date.now()-last<20000};
+  const beat=()=>F.setDoc(ref,{ctl:{id:me,ts:Date.now()}},{merge:true});beat();setInterval(()=>{if($('#takeback').classList.contains('on'))return;beat()},5000);
+  $('#tbk').onclick=()=>{beat();$('#takeback').classList.remove('on')};
+  F.onSnapshot(ref,s=>{const d=s.data()||{};if(d.state){last=Math.max(last,d.state.ts||0,Date.now()-1);pvState(d.state)}$('#takeback').classList.toggle('on',!!(d.ctl&&d.ctl.id!==me&&Date.now()-(d.ctl.ts||0)<15000))});
+  pvInit();};
+ if(code.length===4)connect(code);else{$('#join').classList.add('on');$('#jb').onclick=()=>connect($('#jc').value.trim().toUpperCase());$('#jc').onkeydown=e=>{if(e.key==='Enter')$('#jb').click()}}
+}
+</script>
+</body>
+</html>
