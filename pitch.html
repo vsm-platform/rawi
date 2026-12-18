@@ -247,7 +247,8 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 /* remote card */
 #rc{position:fixed;bottom:18px;left:18px;z-index:50;background:#fff;color:#111;border-radius:16px;padding:14px;display:none;gap:10px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:Alexandria}
 #rc.on{display:flex}
-#rc b{font:700 34px Outfit;letter-spacing:.18em;display:block}
+#rc b{font:700 34px Outfit;letter-spacing:.18em;display:block;direction:ltr}
+#rc .rl{display:block;font-size:12px;color:#666}#rc .ru{display:block;font:500 11px Outfit;color:#888;margin-top:2px}
 #tools{position:fixed;top:14px;left:14px;z-index:40;display:flex;gap:8px;opacity:.15;transition:opacity .3s}
 #tools:hover{opacity:1}
 #tools button{background:#1F2347;color:#fff;border:1px solid #3A3D6B;border-radius:12px;padding:8px 12px;font-size:14px}
@@ -458,7 +459,7 @@ html.preview #tools,html.preview #rc{display:none!important}
 </div></div>
 
 <div id="tools"><button id="bM" title="M">📚 المزيد</button><button id="bF" title="F">⛶ ملء الشاشة</button><button id="bP" title="P">🖥 المقدّم</button><button id="bR" title="R">📡 تحكم بالهاتف</button></div>
-<div id="rc"><div id="rcq"></div><b id="rcc" style="display:none"></b></div>
+<div id="rc"><div id="rcq"></div><div><span class="rl">رمز التحكم</span><b id="rcc"></b><span class="ru" dir="ltr">…/rawi/pitch.html?remote</span></div></div>
 
 <!-- presenter / remote UI -->
 <div id="pv">
