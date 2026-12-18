@@ -169,6 +169,27 @@ body{background:#0E1024}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><style>
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#2A2860 0%,#15163A 55%,#0E0F26 100%);transition:opacity .7s ease,visibility .7s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .lk{display:flex;align-items:center;gap:18px;direction:rtl;transform:translateY(-4vh)}
+#splash svg{width:150px;height:78px;overflow:visible}
+#splash .ln{stroke-dasharray:420;stroke-dashoffset:420;animation:spd 2s .2s cubic-bezier(.6,.1,.2,1) forwards}
+#splash .st{transform-origin:200px 30px;transform:scale(0);opacity:0;animation:sps .9s 2s cubic-bezier(.2,1.6,.4,1) forwards}
+#splash .wm{display:grid;justify-items:center;line-height:1;opacity:0;animation:spf 1s 1.2s forwards}
+#splash .wm b{font:800 84px Alexandria,system-ui,sans-serif;color:#fff;line-height:.95}
+#splash .wm small{font:500 15px Outfit,system-ui,sans-serif;letter-spacing:.62em;margin-inline-start:.62em;color:#3FD0C9;margin-top:12px;direction:ltr}
+#splash .dn{position:absolute;bottom:0;left:0;width:100%;height:28vh}
+@keyframes spd{to{stroke-dashoffset:0}}@keyframes sps{to{transform:none;opacity:1}}@keyframes spf{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .ln,#splash .st,#splash .wm{animation-duration:.01s;animation-delay:0s}}
+</style>
+<div class="lk"><svg viewBox="10 4 222 112"><defs><linearGradient id="spg" gradientUnits="userSpaceOnUse" x1="22" x2="198" y1="0" y2="0"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".48" stop-color="#F0B66A"/><stop offset=".68" stop-color="#F08A5A"/><stop offset=".84" stop-color="#B57AC8"/><stop offset="1" stop-color="#B57AC8"/></linearGradient></defs><path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#spg)" stroke-width="10" stroke-linecap="round"/><path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg><div class="wm"><b>راوي</b><small>RAWI</small></div></div>
+<svg class="dn" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,70 C80,40 160,60 240,48 C310,38 360,50 400,44 L400,120 L0,120Z" fill="#2B2A5E" opacity=".7"/><path d="M0,92 C90,72 170,96 260,80 C330,68 370,82 400,76 L400,120 L0,120Z" fill="#3A3570" opacity=".75"/></svg>
+</div>
+<script>(function(){var s=document.getElementById('splash'),t0=Date.now();if(/[?&]embed=/.test(location.search)||sessionStorage.getItem('rawi:splash')){s.remove();return}
+try{sessionStorage.setItem('rawi:splash','1')}catch(e){}
+function hide(){var w=Math.max(0,3100-(Date.now()-t0));setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},800)},w)}
+window.__rawiReady=hide;setTimeout(hide,6000)})();</script>
 <div class="app" id="app">
  <div class="scr" id="scr"><div class="jh"><h2>راوي</h2><p class="mut">جارٍ التحميل…</p></div></div>
  <nav class="tabs" id="tabs"></nav>
@@ -225,7 +246,7 @@ const CL=()=>CROWD?[{c:'#3B9A5B',t:T('هادئ الآن','Quiet now'),d:T('أف�
 const modal=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on')},closeM=()=>{$('#modal').classList.remove('on');stopScan()};
 let AU=null;
 
-store.watch('stories',a=>{const pub=a.filter(x=>!x.draft&&!/^s\d+$/.test(x.id));STORIES=pub.length?pub:SEED_STORIES;render()});
+store.watch('stories',a=>{const pub=a.filter(x=>!x.draft&&!/^s\d+$/.test(x.id));STORIES=pub.length?pub:SEED_STORIES;render();window.__rawiReady?.()});
 store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m}});
 store.watch('crowd',a=>{const c=a.find(x=>x.id==='wbk');CROWD=c||null;if(S.tab==='chat'||S.tab==='story')render()});
 
