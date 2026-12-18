@@ -92,11 +92,12 @@ import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
 $('#topbar').innerHTML=brand('BASIRA')+(new URLSearchParams(location.search).get('embed')?'':`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a class="on" href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`);
 const store=await getStore();
+const cl=v=>{const s=String(v||'').trim(),p=s.split(/\s*[|_–—·]\s*|\s+-\s*|\s*-\s+/).filter(Boolean);if(p.length<2)return s;const ar=p.filter(x=>/[\u0600-\u06FF]/.test(x)&&!/^(بدية|وادي بني خالد|وادي بنى خالد)$/.test(x));return (ar.length?ar:p).join(' - ')};
 let R=[],EV=[],RAD=[],ST=SEED_STORIES,SET={thr:50,fund:20,gov:10,demoNumbers:true},PER='all',CROWD=null;
 const BASE={listens:3912,books:412,income:2380,plans:540,night:167,tellers:18,langs:{hi:38,ml:24,ur:12,en:15,ar:11}};
 store.watch('events',a=>{EV=a.sort((x,y)=>y.ts-x.ts);draw()});
 store.watch('radar',a=>{RAD=a;draw()});
-store.watch('stories',a=>{ST=a.filter(x=>!x.draft).length?a.filter(x=>!x.draft):SEED_STORIES;draw()});
+store.watch('stories',a=>{ST=a.filter(x=>!x.draft&&!/^s\d+$/.test(x.id));draw()});
 store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m};draw()});
 store.watch('crowd',a=>{CROWD=a.find(x=>x.id==='wbk')||null;draw()});
 function draw(){
@@ -117,9 +118,9 @@ function draw(){
  $('#kp').innerHTML=[['استماعات',listens.toLocaleString('en'),''],['حجوزات من الحكايات',books,''],['تحويل استماع ← حجز',(listens?books/listens*100:0).toFixed(1)+'%',''],['مغامرات محجوزة',(demo?96:0)+Bk.filter(e=>ST.find(s=>s.id===e.story)?.adv).length,''],['صندوق الحكايات للمحافظة',fund.toLocaleString('en')+' ر.ع','fund',`${SET.gov??10}% من كل حجز · صيانة المواقع وتدريب الرواة`]].map(([a,v,c,sub])=>`<div class="k ${c}"><span class="small mut">${a}</span><b>${v}</b>${sub?`<span class="small mut">${sub}</span>`:''}</div>`).join('');
  $('#season').innerHTML=season(demo,bookRev);
  const per=s=>({l:L.filter(e=>e.story===s.id).length,b:Bk.filter(e=>e.story===s.id).length});
- const tl=ST.filter(s=>!s.extra).map(s=>{const p=per(s),f=demo?({s1:[960,0],s2:[842,71],s3:[430,38],s4:[511,58],s5:[540,0],s6:[380,0],s7:[610,58],s8:[1290,142],s9:[1269,141],s10:[210,0],s11:[260,22]}[s.id]||[0,0]):[0,0];return {s,l:p.l+f[0],b:p.b+f[1],inc:(p.b+f[1])*(s.exp?.p||0)}}).sort((a,c)=>c.inc-a.inc);
+ const tl=ST.filter(s=>!s.extra).map(s=>{const p=per(s),i=ST.filter(x=>!x.extra).indexOf(s),DL=[960,842,610,540,430,380,511,260,1290,210],DB=[71,58,38,142,22,30,41,18,60,12],f=demo?[s.audio?DL[i%DL.length]:Math.round(DL[i%DL.length]/4),s.exp?.p?DB[i%DB.length]:0]:[0,0];return {s,l:p.l+f[0],b:p.b+f[1],inc:(p.b+f[1])*(s.exp?.p||0)}}).sort((a,c)=>c.inc-a.inc);
  const mx=Math.max(1,...tl.map(x=>x.inc));
- $('#tellers').innerHTML=tl.map(x=>`<div class="row" style="grid-template-columns:auto minmax(0,1fr) 5em"><span class="av" style="background:${x.s.tcol||'#6E6A80'}">${esc(x.s.ini||x.s.teller?.[0])}</span><div><b style="font-size:14px">${esc(x.s.teller)}</b> <span class="small mut">· ${esc(x.s.title?.ar)}</span><div class="bar" style="margin-top:4px"><i style="width:${x.inc/mx*100}%"></i></div><span class="small mut">${x.l} استماع · ${x.b} حجز</span></div><b style="font:600 18px Outfit">${x.inc} ر.ع</b></div>`).join('');
+ $('#tellers').innerHTML=tl.map(x=>`<div class="row" style="grid-template-columns:auto minmax(0,1fr) 5em"><span class="av" style="background:${x.s.tcol||'#6E6A80'}">${esc((cl(x.s.teller)||cl(x.s.site)||'ر').replace(/^(ابو|أبو)\s+/,'').replace(/^ال(?=..)/,'')[0])}</span><div><b style="font-size:14px">${esc(cl(x.s.teller)||cl(x.s.site))}</b> <span class="small mut">· ${esc(cl(x.s.title?.ar))}</span><div class="bar" style="margin-top:4px"><i style="width:${x.inc/mx*100}%"></i></div><span class="small mut">${x.l} استماع · ${x.b} حجز</span></div><b style="font:600 18px Outfit">${x.inc} ر.ع</b></div>`).join('');
  const lg={...b.langs};L.forEach(e=>lg[e.lang]=(lg[e.lang]||0)+1);const tot=Object.values(lg).reduce((a,c)=>a+c,0)||1;
  $('#langs').innerHTML=Object.entries(lg).sort((a,c)=>c[1]-a[1]).map(([l,n])=>`<div class="row"><span>${LANGS[l]?.n||esc(l)}</span><div class="bar"><i style="width:${n/tot*100}%"></i></div><span>${Math.round(n/tot*100)}%</span></div>`).join('')||'<p class="mut">لا استماعات بعد.</p>';
  const D=Date.now(),day=864e5;
@@ -151,7 +152,7 @@ function season(demo,rev){
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-per]');if(!t)return;PER=t.dataset.per;document.querySelectorAll('[data-per]').forEach(b=>b.classList.toggle('on',b===t));
  document.querySelectorAll('.panel[data-for]').forEach(p=>p.classList.toggle('hidep',PER!=='all'&&!p.dataset.for.split(' ').includes(PER)));draw()});
-const nm=id=>ST.find(s=>s.id===id)?.title?.ar||id;
+const nm=id=>cl(ST.find(s=>s.id===id)?.title?.ar)||id;
 function map(tl){return `<svg viewBox="250 160 165 140" style="width:100%;height:auto;display:block;direction:ltr" direction="ltr"><defs><radialGradient id="g1"><stop offset="0" stop-color="#E3A55B" stop-opacity=".5"/><stop offset="1" stop-color="#E3A55B" stop-opacity="0"/></radialGradient></defs>
  <rect x="250" y="160" width="165" height="140" rx="10" fill="var(--soft)"/>
  <path d="M250,235 C285,222 320,232 355,220 C380,212 400,222 415,216 L415,300 L250,300Z" fill="#EFD9B4" opacity=".75"/><path d="M250,268 C290,256 340,266 415,250 L415,300 L250,300Z" fill="#E7C08A" opacity=".6"/>

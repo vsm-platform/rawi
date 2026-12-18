@@ -203,6 +203,9 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .slide.active .lock .st{animation:star .9s 2s cubic-bezier(.2,1.6,.4,1) forwards}
 .lock .wm{opacity:0}.slide.active .lock .wm{animation:fade 1s 1.2s forwards}
 #s3r .tag{font-size:46px;font-weight:600}
+.late{opacity:0}.slide.active .late{animation:late 1s var(--d,2s) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes late{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#s6 .cline.late{transform:translateY(18px)}
 .lock.top{position:absolute;top:40px;left:0;right:0;justify-content:center;gap:20px}
 .lock.top .sym{width:150px;height:78px}.lock.top .wm b{font-size:84px}.lock.top .wm small{font-size:17px;margin-top:32px}
 /* journey */
@@ -212,11 +215,11 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .route{position:absolute;left:100px;right:100px;top:350px;width:1400px;height:240px}
 .wl{position:absolute;top:346px;font-size:22px;color:var(--sand);letter-spacing:.04em}
 .stops{position:absolute;left:100px;right:100px;top:385px;height:240px}
-.stp{position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);width:236px;display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:22px;background:rgba(20,18,50,.75);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.stp{position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);width:256px;display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:22px;background:rgba(20,18,50,.75);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
 .stp.s{transform:translateX(-50%) translateY(26px)}.stp.s.on{transform:translateX(-50%)}
 .stp i{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(63,208,201,.25),rgba(240,138,90,.25))}
-.stp b{font-size:22px}.stp span{font-size:18px;color:var(--mut)}
-.stp em{font:700 26px Outfit,Alexandria;font-style:normal;color:#FFE3A8}
+.stp b{font-size:21px;white-space:nowrap}.stp span{font-size:18px;color:var(--mut)}
+.stp em{font:700 24px Outfit,Alexandria;font-style:normal;color:#FFE3A8}
 .sum{position:absolute;left:300px;right:300px;top:640px;display:flex;justify-content:center;gap:28px}
 .sum>div{display:grid;justify-items:center;gap:2px;flex:1;padding:14px 10px;border-radius:24px;background:rgba(10,9,32,.55);border:1px solid rgba(255,255,255,.12)}
 .sum span{font-size:22px;color:var(--mut)}
@@ -350,13 +353,12 @@ html.preview #tools,html.preview #rc{display:none!important}
 </section>
 
 <!-- 3 · reveal -->
-<section class="slide" id="s3r" data-steps="1">
+<section class="slide" id="s3r" data-steps="0">
  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lgd" gradientUnits="userSpaceOnUse" x1="22" x2="198" y1="0" y2="0"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".48" stop-color="#F0B66A"/><stop offset=".68" stop-color="#F08A5A"/><stop offset=".84" stop-color="#B57AC8"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs></svg>
  <div class="lock big"><svg class="sym" viewBox="10 4 222 112" aria-hidden="true"><path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="10" stroke-linecap="round"/><path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg><div class="wm"><b>راوي</b><small>RAWI</small></div></div>
- <div class="s tag" data-s="1">الأهالي يروون المكان، <span class="grad">والزائر يبقى أطول</span></div>
+ <div class="late tag" style="--d:4s">الأهالي يروون المكان، <span class="grad">والزائر يبقى أطول</span></div>
  <aside class="notes">
-  <p data-k="0">«لهذا صنعنا راوي.» (اترك الشعار يكتمل.)</p>
-  <p data-k="1">«راوي يجعل أهالي بدية ووادي بني خالد شركاء في السياحة: حكاياتهم تصل للزائر بلغته في مكانها، وتدعوه لتجارب يقدّمها أصحاب الحكايات أنفسهم.»</p>
+  <p data-k="0">«لهذا صنعنا راوي.» (اترك الشعار يكتمل؛ العبارة تظهر وحدها بعد ثانيتين.) «راوي يجعل أهالي بدية ووادي بني خالد شركاء في السياحة: حكاياتهم تصل للزائر بلغته في مكانها، وتدعوه لتجارب يقدّمها أصحاب الحكايات أنفسهم.»</p>
  </aside>
 </section>
 
@@ -368,21 +370,21 @@ html.preview #tools,html.preview #rc{display:none!important}
  <svg class="route" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path id="rpath" d="M1360,150 C1240,60 1120,220 1000,150 C880,80 760,210 640,150 C520,90 400,200 280,140 C200,100 120,160 40,120" fill="none" stroke="url(#lgd)" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12" opacity=".7"/></svg>
  <div class="wl" style="inset-inline-start:130px">وادي بني خالد</div><div class="wl" style="inset-inline-end:150px">بدية</div>
  <div class="stops">
-  <div class="stp s" data-s="1" style="--x:91%;--y:0px"><i>☕</i><b>9:00 · الفلج</b><span>شيخة · قهوة وحساب الأثر</span><em>3 ر.ع</em></div>
-  <div class="stp s" data-s="2" style="--x:71%;--y:26px"><i>🕯</i><b>10:30 · كهف مقل</b><span>هلال · المشي إلى الكهف</span><em>6 ر.ع</em></div>
-  <div class="stp s" data-s="3" style="--x:51%;--y:0px"><i>🍲</i><b>12:30 · بدعة</b><span>موزة · غداء هريس</span><em>5 ر.ع</em></div>
-  <div class="stp s" data-s="4" style="--x:31%;--y:26px"><i>🏍</i><b>16:00 · المنترب</b><span>يوسف · دراجات الرمال</span><em>20 ر.ع</em></div>
-  <div class="stp s" data-s="5" style="--x:11%;--y:0px"><i>✦</i><b>19:30 · رمال بدية</b><span>سيف · ليلة سهيل والمبيت</span><em>10 ر.ع</em></div>
+  <div class="stp s" data-s="1" style="--x:91%;--y:0px"><i>☕</i><b>9:00 · الفلج</b><span>الوكيل سليمان · قهوة وحساب الأثر</span><em>2 ر.ع للشخص</em></div>
+  <div class="stp s" data-s="2" style="--x:71%;--y:26px"><i>🕯</i><b>10:30 · كهف مقل</b><span>هلال · المشي إلى الكهف</span><em>3 ر.ع للشخص</em></div>
+  <div class="stp s" data-s="3" style="--x:51%;--y:0px"><i>🍲</i><b>12:30 · قرية بضعة</b><span>موزة · غداء هريس</span><em>2 ر.ع للشخص</em></div>
+  <div class="stp s" data-s="4" style="--x:31%;--y:26px"><i>🏍</i><b>16:00 · شجة اليريسة</b><span>يوسف · دراجات ½ ساعة</span><em>3 ر.ع للشخص</em></div>
+  <div class="stp s" data-s="5" style="--x:11%;--y:0px"><i>✦</i><b>19:30 · رمال بدية الذهبية</b><span>سيف · مبيت وشروق</span><em>70 ر.ع للعائلة</em></div>
  </div>
- <div class="sum"><div><span>لأهل المكان</span><b class="grad"><span id="tot">0</span> ر.ع</b></div><div class="s" data-s="5"><span>والإقامة</span><b class="grad">+ ليلة مبيت</b></div><div class="s" data-s="5"><span>المدة</span><b class="grad">يوم كامل</b></div></div>
- <div class="src">مثال توضيحي لرحلة واحدة بأسعار التجارب المعروضة في المنصة</div>
+ <div class="sum"><div><span>لأهل المكان · عائلة من 4</span><b class="grad"><span id="tot">0</span> ر.ع</b></div><div class="s" data-s="5"><span>والإقامة</span><b class="grad">+ ليلة مبيت</b></div><div class="s" data-s="5"><span>المدة</span><b class="grad">يوم كامل</b></div></div>
+ <div class="src">مثال توضيحي لعائلة من 4 أشخاص: 8 + 12 + 8 + 12 + 70 = 110 ر.ع</div>
  <aside class="notes">
-  <p data-k="0">«الآن نفس سوميش، مع راوي. عند الفلج يمسح رمزًا، فيسمع حكاية الوالدة شيخة بلغته.»</p>
-  <p data-k="1">«شيخة تدعوه لقهوة وتمر، وتعلّمه حساب الأثر بظل النخلة. ثلاث ريالات.»</p>
-  <p data-k="2">«في كهف مقل، هلال يقول له: لا تدخله وحدك، تعال معي. ست ريالات، ومعها سلامته.»</p>
-  <p data-k="3">«الغداء هريس في بيت الوالدة موزة في بدعة.»</p>
-  <p data-k="4">«العصر في بدية: يوسف يعلّمه قيادة الدراجة في رمال المنترب، بالخوذة وقبل الغروب.»</p>
-  <p data-k="5">«والليلة في مخيم الرمال مع سيف، تحت نجم سهيل. سوميش الذي كان سيغادر بعد ساعتين، بقي يومًا كاملًا وبات ليلة، و44 ريالًا ذهبت مباشرة لأهل المكان.»</p>
+  <p data-k="0">«الآن نفس سوميش، ومعه عائلته، أربعة أشخاص، مع راوي. عند الفلج يمسح رمزًا، فيسمع الحكاية بلغته.»</p>
+  <p data-k="1">«الوكيل سليمان يدعوهم لقهوة وتمر، ويعلّمهم حساب الأثر بظل النخلة. ريالان للشخص.»</p>
+  <p data-k="2">«في كهف مقل، هلال يقول لهم: لا تدخلوه وحدكم، تعالوا معي. ثلاث ريالات للشخص، ومعها سلامتهم.»</p>
+  <p data-k="3">«الغداء هريس في بيت الوالدة موزة في قرية بضعة، ريالان للشخص.»</p>
+  <p data-k="4">«العصر في بدية: يوسف يعلّمهم قيادة الدراجة في شجة اليريسة، نصف ساعة بثلاث ريالات للشخص، بالخوذة وقبل الغروب.»</p>
+  <p data-k="5">«والليلة مبيت في رمال بدية الذهبية مع سيف، والصبح شروق الشمس من فوق الرمال، 70 ريالًا للعائلة. سوميش الذي كان سيغادر بعد الظهر، بقي يومًا كاملًا وبات ليلة، و110 ريالات ذهبت مباشرة لأهل المكان.»</p>
  </aside>
 </section>
 
@@ -393,13 +395,13 @@ html.preview #tools,html.preview #rc{display:none!important}
  <div class="phones" style="top:215px"><div class="ph big live-ph"><div class="notch"></div><div class="scr"><iframe data-src="index.html?embed=1&tab=home&lang=ar" title="راوي" loading="lazy"></iframe></div></div></div>
  <div class="side" style="top:240px;width:660px">
   <div class="pt"><i>✓</i><div><b>بلا تطبيق، رمز QR عند المكان</b><span>والموقع يتحقق أن الزائر هناك فعلًا</span></div></div>
-  <div class="pt"><i>✓</i><div><b>11 حكاية من مواقع حقيقية</b><span>في الولايتين، بـ 5 لغات وتحذيرات سلامة</span></div></div>
+  <div class="pt"><i>✓</i><div><b>حكايات من مواقع حقيقية</b><span>في الولايتين، بـ 5 لغات وتحذيرات سلامة</span></div></div>
   <div class="pt"><i>✓</i><div><b>تجارب ومغامرات قابلة للحجز</b><span>عبر واتساب مع صاحب التجربة مباشرة</span></div></div>
   <div class="pt"><i>✓</i><div><b>«اسأل راوي» بالذكاء الاصطناعي</b><span>يجيب بأي لغة من خيارات المنصة، ثم من الإنترنت بعلامة «غير موثّق»</span></div></div>
   <div class="hint">الأصوات والأسماء نماذج، تُستبدل بأصوات الأهالي في التجربة الميدانية</div>
  </div>
  <aside class="notes">
-  <p data-k="0">(الهاتف في الشريحة حقيقي ويعمل بالفأرة: اضغط داخله. التسلسل: افتح «حكايات الأهالي» ← اختر حكاية الكهف ← اضغط زر اللغة واختر الهندية، ثم تشغيل وأرِهم الترجمة ← زر «احجز» ← ثم تبويب «اسأل راوي» واكتب: هل يوجد مرشد يتحدث المالايالامية؟ ← سيبحث راوي في الموقع ثم في الإنترنت (5 إلى 10 ثوانٍ)، ويعرض ما وجده بعلامة «غير موثّق»، ويسجّل الطلب ← بعد الجواب اضغط خارج الهاتف أو زر التالي.) «هذه ليست صورًا، هذه المنصة نفسها تعمل الآن.»</p>
+  <p data-k="0">(الهاتف في الشريحة حقيقي ويعمل بالفأرة: اضغط داخله. التسلسل: افتح «حكايات الأهالي» ← اختر إحدى حكايات وادي بني خالد المسجلة ← اضغط زر اللغة واختر الهندية، ثم تشغيل وأرِهم الترجمة ← زر «احجز» ← ثم تبويب «اسأل راوي» واكتب: هل يوجد مرشد يتحدث المالايالامية؟ ← سيبحث راوي في الموقع ثم في الإنترنت (5 إلى 10 ثوانٍ)، ويعرض ما وجده بعلامة «غير موثّق»، ويسجّل الطلب ← بعد الجواب اضغط خارج الهاتف أو زر التالي.) «هذه ليست صورًا، هذه المنصة نفسها تعمل الآن.»</p>
  </aside>
 </section>
 
@@ -407,7 +409,7 @@ html.preview #tools,html.preview #rc{display:none!important}
 <section class="slide" id="s5" data-steps="3">
  <div class="kick">للمحافظة</div>
  <h2 style="margin-top:8px">بصيرة: <span class="grad">سؤال سوميش يصبح فرصة</span></h2>
- <div class="lap live-lap s" data-s="0" style="top:250px"><div class="scr"><iframe data-src="basira.html?embed=1" title="بصيرة" loading="lazy"></iframe></div><div class="base"></div><div class="try">✦ لوحة حقيقية: تصفّحها بالفأرة</div></div>
+ <div class="lap live-lap s" data-s="0" style="top:250px"><div class="scr"><iframe data-src="basira.html?embed=1" title="بصيرة" loading="lazy"></iframe></div><div class="base"></div></div>
  <div class="callouts" style="top:250px">
   <div class="co s" data-s="1"><div class="n grad">سؤال ← فرصة</div><div class="t">«مرشد يتحدث المالايالامية» تكرر 61 مرة، فصار طلبًا جاهزًا لشباب الوادي</div></div>
   <div class="co s" data-s="2"><div class="n grad">½ ← 1 ليلة</div><div class="t">نقيس تحوّل الزائر العابر إلى ضيف يبيت</div></div>
@@ -422,17 +424,15 @@ html.preview #tools,html.preview #rc{display:none!important}
 </section>
 
 <!-- 7 · grand close -->
-<section class="slide" id="s6" data-steps="1">
+<section class="slide" id="s6" data-steps="0">
  <svg id="cons" viewBox="0 0 1600 900" aria-hidden="true"></svg>
  <div class="lock top"><svg class="sym" viewBox="10 4 222 112" aria-hidden="true"><path class="ln" d="M22,104 C32,95 43,94 54,99 C64,104 72,105 82,99 C106,85 132,56 158,45 C165,42 170,44 173,51 C179,67 186,90 198,104" fill="none" stroke="url(#lgd)" stroke-width="10" stroke-linecap="round"/><path class="st" d="M200,12 C201.8,26.5 203.5,28.2 218,30 C203.5,31.8 201.8,33.5 200,48 C198.2,33.5 196.5,31.8 182,30 C196.5,28.2 198.2,26.5 200,12 Z" fill="#FFE3A8"/></svg><div class="wm"><b>راوي</b><small>RAWI</small></div></div>
  <div class="qrbox"><div class="qrglow"></div><div class="qr2" id="qr"></div></div>
- <div class="scan">امسحوه الآن… <span class="grad">وابدؤوا رحلة سوميش</span></div>
+ <div class="scan">امسحوه الآن… <span class="grad">وابدؤوا الرحلة مع راوي</span></div>
  <div class="url" dir="ltr">vsm-platform.github.io/rawi</div>
- <div class="cline s" data-s="1">من زائر عابر إلى <span class="grad">ضيف يبيت</span>، ومن حكاية إلى <span class="grad">دخل للأهالي</span></div>
- <div class="ask s" data-s="1">نطلب تجربة ميدانية لثلاثة أشهر في وادي بني خالد وبدية</div>
- <aside class="notes">
-  <p data-k="0">«امسحوا الرمز الآن، وجرّبوا رحلة سوميش بأنفسكم.»</p>
-  <p data-k="1">«راوي: من زائر عابر إلى ضيف يبيت، ومن حكاية إلى دخل للأهالي. المنصة جاهزة وتعمل الآن، ونطلب تجربة ميدانية لثلاثة أشهر في وادي بني خالد وبدية. شكرًا.» (اترك هذه الشريحة ظاهرة طوال الأسئلة. للأسئلة اضغط «المزيد» أو حرف M.)</p>
+ <div class="cline late" style="--d:2s">من زائر عابر إلى <span class="grad">ضيف يبيت</span>، ومن حكاية إلى <span class="grad">دخل للأهالي</span></div>
+  <aside class="notes">
+  <p data-k="0">«امسحوا الرمز الآن، وابدؤوا الرحلة مع راوي بأنفسكم.» (العبارة الأخيرة تظهر وحدها بعد ثانيتين.) «راوي: من زائر عابر إلى ضيف يبيت، ومن حكاية إلى دخل للأهالي. المنصة جاهزة وتعمل الآن. شكرًا.» (اترك هذه الشريحة ظاهرة طوال الأسئلة. للأسئلة اضغط «المزيد» أو حرف M.)</p>
  </aside>
 </section>
 
@@ -519,7 +519,7 @@ function moreShow(i){const m=MORE[i];$('#mgrid').style.display='none';const d=$(
 $$('#mgrid [data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();moreShow(+b.dataset.m)});
 $('#mx').onclick=e=>{e.stopPropagation();moreClose()};
 $('#more').addEventListener('click',e=>e.stopPropagation());
-const JP=[0,3,9,14,34,44],JA=['سوميش يمسح رمزًا عند الفلج… فيسمع الحكاية بلغته','«تعال اشرب القهوة عندي، وأعلّمك كيف تحسب أثرك من ظل النخلة»','«لا تدخله وحدك. تعال معي، أعرف وين تحط رجلك»','«تعال تغدَّ عندنا في البيت، وخذ معك موز من البستان»','«نلبس الخوذة قبل المحرك، ونرجع قبل الغروب»','«ابقَ الليلة معنا، وأوريك سهيل قبل الفجر»'],JH=['','आइए मेरे यहाँ कॉफ़ी पीजिए, मैं आपको खजूर के पेड़ की छाया से अपनी बारी गिनना सिखाऊँगी।','इसमें अकेले मत जाइए। मेरे साथ चलिए, मुझे पता है कहाँ पैर रखना है।','आइए हमारे घर दोपहर का खाना खाइए, और बाग़ से केले साथ ले जाइए।','इंजन से पहले हेलमेट, और सूर्यास्त से पहले वापसी — यही अल मिंतिरिब का नियम है।','आज रात हमारे साथ रुकिए, मैं आपको भोर से पहले सुहैल तारा दिखाऊँगा।'];
+const JP=[0,8,20,28,40,110],JA=['سوميش يمسح رمزًا عند الفلج… فيسمع الحكاية بلغته','«تعال اشرب القهوة عندي، وأعلّمك كيف تحسب أثرك من ظل النخلة»','«لا تدخله وحدك. تعال معي، أعرف وين تحط رجلك»','«تعال تغدَّ عندنا في البيت، وخذ معك موز من البستان»','«نلبس الخوذة قبل المحرك، ونرجع قبل الغروب»','«باتوا الليلة معنا، والصبح نشوف الشروق من فوق الرمال»'],JH=['','आइए मेरे यहाँ कॉफ़ी पीजिए, मैं आपको खजूर के पेड़ की छाया से अपनी बारी गिनना सिखाऊँगा।','इसमें अकेले मत जाइए। मेरे साथ चलिए, मुझे पता है कहाँ पैर रखना है।','आइए हमारे घर दोपहर का खाना खाइए, और बाग़ से केले साथ ले जाइए।','इंजन से पहले हेलमेट, और सूर्यास्त से पहले वापसी — यही रेत का नियम है।','आज रात हमारे साथ रुकिए, सुबह हम रेत के टीलों से सूर्योदय देखेंगे।'];
 let jrT=null,jrV=0;
 function jr(){if(SL[cur].id!=='s4j')return;const to=JP[Math.min(step,5)];$('#cpa').textContent=JA[step]||'';$('#cph').textContent=JH[step]||'';
  clearInterval(jrT);jrT=setInterval(()=>{jrV+=jrV<to?1:jrV>to?-1:0;$('#tot').textContent=jrV;if(jrV===to)clearInterval(jrT)},40)}

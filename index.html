@@ -41,7 +41,7 @@ body{background:#0E1024}
 .pl{min-height:100dvh;display:flex;flex-direction:column;color:#fff;background:#0E1024}
 .pl .scene{height:46dvh;flex:none}
 .ctrl{flex:1;background:linear-gradient(#14162F,#0E1024);padding:18px 20px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;margin-top:-30px;position:relative;z-index:2;border-radius:28px 28px 0 0}
-.dune{position:relative;height:74px;margin:2px 0 -4px}
+.dune{position:relative;height:74px;margin:2px 0 -4px;cursor:pointer;touch-action:none;user-select:none}
 .dune svg{width:100%;height:100%;overflow:visible;display:block}
 .dune .ph{filter:drop-shadow(0 0 6px rgba(255,214,140,.85))}
 .dune .ph{transform-box:fill-box;transform-origin:center}
@@ -186,7 +186,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store=await getStore();
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('rawi:me:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rawi:me:'+k,JSON.stringify(v))}catch{}}};
 let STORIES=SEED_STORIES, SET={anywhere:true,thr:50,fund:20}, CROWD=null;
-const S={lang:QP.get('lang')||ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),time:'night',tab:QP.get('tab')||'home',mapW:null,sid:QP.get('sid'),cat:'all',cur:0,
+const S={lang:QP.get('lang')||ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),sub:ls.get('sub',null),time:'night',tab:QP.get('tab')||'home',mapW:null,sid:QP.get('sid'),cat:'all',cur:0,
  unlocked:ls.get('unlocked',{}),booked:ls.get('booked',{}),code:ls.get('code',null),chat:[],playing:false,prog:0,line:0,timer:null,speaking:false,typing:false};
 if(EMBED){if(S.sid){S.unlocked={...S.unlocked,[S.sid]:1};S.prog=+(QP.get('prog')||0);S.line=+(QP.get('line')||0)}
  if(QP.get('chat')==='demo')S.chat=[{u:1,t:'क्या अभी वादी में भीड़ है?'},{t:'अभी भीड़ मध्यम है, पार्किंग के पास थोड़ा इंतज़ार हो सकता है। सुबह 9 बजे से पहले या शाम 4 बजे के बाद आना बेहतर है।'},{u:1,t:'Is there a family camp near the pools?'},{t:'There is no confirmed family camp near the pools yet — your request has been recorded for the governorate and local hosts.',miss:1}];
@@ -225,7 +225,7 @@ const CL=()=>CROWD?[{c:'#3B9A5B',t:T('هادئ الآن','Quiet now'),d:T('أف�
 const modal=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on')},closeM=()=>{$('#modal').classList.remove('on');stopScan()};
 let AU=null;
 
-store.watch('stories',a=>{const pub=a.filter(x=>!x.draft);STORIES=pub.length?pub:SEED_STORIES;render()});
+store.watch('stories',a=>{const pub=a.filter(x=>!x.draft&&!/^s\d+$/.test(x.id));STORIES=pub.length?pub:SEED_STORIES;render()});
 store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m}});
 store.watch('crowd',a=>{const c=a.find(x=>x.id==='wbk');CROWD=c||null;if(S.tab==='chat'||S.tab==='story')render()});
 
@@ -294,7 +294,7 @@ function render(){
   ${s.w==='wbk'&&CROWD?`<div class="warn" style="background:${['#1F5A4E','#5A4A1F','#5A2238'][CROWD.level]}">${['🟢','🟡','🔴'][CROWD.level]} ${CL().t} · ${ago(CROWD.ts)}</div>`:''}
   <div class="dune ${S.playing?'play':''}" id="dune" data-id="${s.id}">${duneSVG(s)}</div>
   <div class="sub" id="sub">${subHTML(s)}</div>
-  <div style="display:flex;align-items:center;gap:12px"><button class="pbtn" id="play" aria-label="play">${S.playing?'❚❚':'▶'}</button><div style="flex:1;font-size:13px;opacity:.75">${s.audio?'🎙 ':''}${open?esc(nm(s.teller)||nm(s.site)):L('unlock')}</div>${open?`<button class="ghost trp" data-modal="lang" aria-label="subtitles">${S.lang==='ar'?'💬 '+T('الترجمة','Subtitles'):'💬 '+LANGS[S.lang].n}</button>`:''}</div>
+  <div style="display:flex;align-items:center;gap:12px"><button class="pbtn" id="play" aria-label="play">${S.playing?'❚❚':'▶'}</button><div style="flex:1;font-size:13px;opacity:.75">${s.audio?'🎙 ':''}${open?esc(nm(s.teller)||nm(s.site)):L('unlock')}</div>${open?`<button class="ghost trp" data-modal="sub" aria-label="subtitles">💬 ${SL()==='ar'?T('الترجمة','Subtitles'):LANGS[SL()].n}</button>`:''}</div>
   ${open?'':`<button class="cta" id="scan" style="margin-top:0">⌗ ${L('unlock')}</button>`}
   ${open&&s.exp?.p&&(S.prog>=.99||S.booked[s.id])?`<div class="inv"><b>${esc(s.teller)} ${L('invite')}: ${esc(s.exp.t)}</b><span class="small" style="opacity:.75">${esc(s.exp.d)} · ${s.exp.p} ر.ع</span><button class="btn2" data-book="${s.id}">${S.booked[s.id]?'✓ ':'💬 '}${L('book')}</button></div>`:''}
   <div style="display:flex;gap:8px"><button class="ghost" data-tab="chat" style="border-radius:999px;flex:1">✦ ${T('اسأل راوي','Ask Rawi')}</button><a class="ghost" style="border-radius:999px;flex:1;display:grid;place-items:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">🧭 ${T('الطريق','Directions')}</a></div>
@@ -311,7 +311,8 @@ function render(){
 }
 // ترجمة فورية بـ Claude لأي حكاية تنقصها لغة الزائر، وتُحفظ في الجهاز
 const TRQ={};
-function ensureTr(s){const lg=S.lang;if(lg==='ar'||!CLAUDE_ENDPOINT||!s.lines?.length||s.lines.every(l=>l[lg])||TRQ[s.id+lg])return;
+const SL=()=>S.sub||S.lang;
+function ensureTr(s){const lg=SL();if(lg==='ar'||!CLAUDE_ENDPOINT||!s.lines?.length||s.lines.every(l=>l[lg])||TRQ[s.id+lg])return;
  let hs=0;for(const ch of s.lines.map(l=>l.ar).join('|'))hs=(hs*31+ch.charCodeAt(0))|0;const k='tr:'+s.id+':'+hs,c=ls.get(k,null);if(c&&c.lines?.every(l=>l[lg])){apply(c);return}
  TRQ[s.id+lg]=1;fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:[s.title?.ar||'',...s.lines.map(l=>l.ar)]})}).then(r=>r.json()).then(j=>{if(j.lines?.length===s.lines.length+1){ls.set(k,j);apply(j);if(S.tab==='story')render()}}).catch(()=>{});
  function apply(j){s.title={...j.lines[0],...s.title};s.lines=s.lines.map((l,i)=>({...j.lines[i+1],...l}))}}
@@ -373,8 +374,8 @@ function duneSVG(s){const P=dunePts(s),d=duneD(P),p=Math.min(1,Math.max(0,S.prog
  <div id="dhead" style="position:absolute;left:${(hx/DW*100).toFixed(2)}%;top:${(hy/DH*100).toFixed(2)}%;width:0;height:0">
  <svg viewBox="-30 -30 60 60" style="position:absolute;width:44px;height:44px;left:-22px;top:-36px;overflow:visible" aria-hidden="true"><circle class="glow" cx="0" cy="4" r="16" fill="#F0B66A" opacity=".35" style="filter:blur(6px)"/><g class="gr">${gr}</g><g class="ph"><g transform="translate(-200,-30)"><path d="${STAR}" fill="#FFE3A8"/></g></g></svg></div>`}
 function subHTML(s){const open=!!S.unlocked[s.id],ln=s.lines||[],cur=ln[Math.min(S.line,ln.length-1)]||{};
- if(!(S.prog>0))return `<span class="o">${open?'✦ '+T('الحكاية كاملة','Full story'):L('lock')} · ${esc(s.min)}${S.lang!=='ar'?' · 💬 '+LANGS[S.lang].n:''}</span>`;
- const lg=S.lang,txt=lg==='ar'?cur.ar:(cur[lg]||cur.en||cur.ar),dir=lg==='ar'||!(cur[lg]||cur.en)?'rtl':LANGS[lg].dir;
+ if(!(S.prog>0))return `<span class="o">${open?'✦ '+T('الحكاية كاملة','Full story'):L('lock')} · ${esc(s.min)}${SL()!=='ar'?' · 💬 '+LANGS[SL()].n:''}</span>`;
+ const lg=SL(),txt=lg==='ar'?cur.ar:(cur[lg]||cur.ar),dir=lg==='ar'||!cur[lg]?'rtl':LANGS[lg].dir;
  return `<span class="${isQ(cur)?'q':'t'}" dir="${dir}">${esc(clQ(txt))}</span>`}
 // تحديث المشغّل فقط أثناء التشغيل: بلا إعادة بناء الصفحة ولا قفز
 function updPlayer(){const s=plan()[S.cur],el=$('#dune');if(S.tab!=='story'||!s||!el||el.dataset.id!==s.id)return render();
@@ -383,19 +384,32 @@ function updPlayer(){const s=plan()[S.cur],el=$('#dune');if(S.tab!=='story'||!s|
  const hd=el.querySelector('#dhead');hd.style.left=(hx/DW*100).toFixed(2)+'%';hd.style.top=(hy/DH*100).toFixed(2)+'%';
  const sb=$('#sub'),nh=subHTML(s);if(sb.innerHTML!==nh)sb.innerHTML=nh;$('#play').textContent=S.playing?'❚❚':'▶'}
 function listened(s){track('listen',{story:s.id,lang:S.lang,full:!!S.unlocked[s.id]})}
+// حد المقطع المسموح: الحكاية كاملة إن فُتحت، وإلا السطر الأول فقط
+function lim(s){if(S.unlocked[s.id])return Infinity;const timed=s.lines.some(l=>l.t!=null);return timed&&s.lines[1]?.t!=null?s.lines[1].t:(AU&&isFinite(AU.duration)?AU.duration/Math.max(1,s.lines.length):Infinity)}
+function syncLine(s){const ct=AU.currentTime,timed=s.lines.some(l=>l.t!=null);S.prog=isFinite(AU.duration)?Math.min(1,ct/AU.duration):0;S.line=timed?Math.max(0,s.lines.reduce((k,l,i)=>l.t!=null&&l.t<=ct?i:k,0)):Math.min(s.lines.length-1,Math.floor(S.prog*s.lines.length))}
+async function ensureAU(s){if(AU&&AU.dataset.id===s.id)return AU;if(AU)AU.pause();AU=new Audio(await audioSrc(s.audio));AU.preload='auto';AU.dataset.id=s.id;
+ AU.ontimeupdate=()=>{if(!isFinite(AU.duration))return;syncLine(s);if(AU.currentTime>=lim(s)&&S.playing){AU.pause();S.playing=false;return render()}updPlayer()};
+ AU.onended=()=>{S.playing=false;S.prog=1;updPlayer()};AU.onpause=()=>{if(S.playing&&!AU.ended){S.playing=false;updPlayer()}};return AU}
+async function seekTo(p){const s=plan()[S.cur];if(!s)return;p=Math.min(1,Math.max(0,p));
+ if(s.audio){const a=await ensureAU(s);const go=()=>{let t=p*a.duration;const L=lim(s);if(t>=L)t=Math.max(0,L-.3);a.currentTime=t;syncLine(s);updPlayer()};if(isFinite(a.duration))go();else a.addEventListener('loadedmetadata',go,{once:true});return}
+ const n=S.unlocked[s.id]?s.lines.length:1;S.prog=Math.min(p,n/s.lines.length);S.line=Math.min(n-1,Math.floor(S.prog*s.lines.length));updPlayer()}
 async function playToggle(){
  const s=plan()[S.cur],open=!!S.unlocked[s.id],n=open?s.lines.length:1;
- if(s.audio){
-  if(!AU||AU.dataset.id!==s.id){if(AU)AU.pause();AU=new Audio(await audioSrc(s.audio));AU.dataset.id=s.id;
-   AU.ontimeupdate=()=>{if(!isFinite(AU.duration))return;S.prog=Math.min(1,AU.currentTime/AU.duration);const ct=AU.currentTime,timed=s.lines.some(l=>l.t!=null);S.line=timed?Math.max(0,s.lines.reduce((k,l,i)=>l.t!=null&&l.t<=ct?i:k,0)):Math.min(s.lines.length-1,Math.floor(S.prog*s.lines.length));const stop=timed&&s.lines[1]?.t!=null?ct>=s.lines[1].t:S.prog>=1/s.lines.length;if(!open&&stop){AU.pause();S.playing=false;return render()}updPlayer()};
-   AU.onended=()=>{S.playing=false;S.prog=1;render()}}
-  if(S.playing){AU.pause();S.playing=false;return updPlayer()}
-  if(S.prog===0)listened(s);S.playing=true;AU.play().catch(()=>{S.playing=false;toast('تعذّر تشغيل الصوت');render()});return updPlayer()}
+ if(s.audio){const a=await ensureAU(s);
+  if(S.playing){a.pause();S.playing=false;return updPlayer()}
+  // من البداية إن انتهى المقطع أو وصل حد المعاينة
+  if(a.ended||(isFinite(a.duration)&&a.currentTime>=Math.min(a.duration,lim(s))-.35)){a.currentTime=0;S.prog=0;S.line=0}
+  if(a.currentTime<.1)listened(s);S.playing=true;a.play().catch(()=>{S.playing=false;toast('تعذّر تشغيل الصوت');render()});return updPlayer()}
  if(S.playing){S.playing=false;clearInterval(S.timer);return render()}
  if(S.prog>=.99){S.prog=0;S.line=0}
  if(S.prog===0)listened(s);S.playing=true;S.prog=Math.max(S.prog,.02);render();
  S.timer=setInterval(()=>{S.prog=Math.min(1,S.prog+.025/n);S.line=Math.min(n-1,Math.floor(S.prog*n));if(S.prog>=1){S.playing=false;clearInterval(S.timer)}if(S.tab==='story')updPlayer()},140);
 }
+// السحب على كثيب الصوت للتقديم والتأخير (التقدم من اليمين لليسار)
+{let drag=null;const pf=(e,el)=>{const r=el.getBoundingClientRect();return (r.right-e.clientX)/r.width};
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('#dune');if(!el)return;e.preventDefault();drag=el;try{el.setPointerCapture(e.pointerId)}catch{}seekTo(pf(e,el))});
+ document.addEventListener('pointermove',e=>{if(drag)seekTo(pf(e,drag))});
+ document.addEventListener('pointerup',()=>{drag=null});document.addEventListener('pointercancel',()=>{drag=null})}
 /* ---------------- unlock (QR + location) ---------------- */
 let scanner=null;
 function stopScan(){if(scanner){scanner.stop().catch(()=>{});scanner=null}}
@@ -488,11 +502,13 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,g[data-sid],g[data-wil],g[data-open]');if(!t)return;
  if(t.matches('[data-close]'))return closeM();
  if(t.dataset.lang){S.lang=t.dataset.lang;ls.set('lang',S.lang);closeM();return render()}
+ if(t.dataset.subl){S.sub=t.dataset.subl;ls.set('sub',S.sub);closeM();const s=plan()[S.cur];if(s)ensureTr(s);return S.tab==='story'?updPlayer():render()}
  if(t.dataset.time){S.time=t.dataset.time;S.cur=0;return render()}
  if(t.dataset.cat){S.cat=t.dataset.cat;if(t.dataset.tab){S.tab=t.dataset.tab;window.scrollTo(0,0)}return render()}
  if(t.dataset.sid)return openSid(t.dataset.sid);
  if(t.dataset.wil){S.mapW=S.mapW===t.dataset.wil&&S.tab==='map'?null:t.dataset.wil;S.tab='map';return render()}
  if(t.dataset.scan)return openScan(true);
+ if(t.dataset.modal==='sub')return modal(`<h3 style="font-size:20px;margin-bottom:4px">${T('لغة الترجمة','Subtitle language')}</h3><p class="small mut" style="margin:0 0 12px">${T('يبقى صوت الراوي كما هو، وتتغير الترجمة المكتوبة فقط','The storyteller’s voice stays; only the subtitles change')}</p><div class="chips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip ${SL()===k?'on':''}" data-subl="${k}">${v.n}</button>`).join('')}</div>`);
  if(t.dataset.modal==='lang')return modal(`<h3 style="font-size:20px;margin-bottom:12px">${T('اختر لغتك','Choose your language')}</h3><div class="chips">${Object.entries(LANGS).map(([k,v])=>`<button class="chip ${S.lang===k?'on':''}" data-lang="${k}">${v.n}</button>`).join('')}</div>`);
  if(t.dataset.modal==='crowd'){const c=CL();return modal(`<h3 style="font-size:20px">${T('الزحام في برك وادي بني خالد','Crowd at Wadi Bani Khalid pools')}</h3><div class="now" style="margin:14px 0"><span class="dot" style="background:${c.c}"></span><div><b>${c.t}</b><div class="small mut">${c.d}${CROWD?' · '+ago(CROWD.ts):''}</div></div></div><p class="small mut">${T('يبلّغ عنه الأهالي وأصحاب المنشآت القريبة من الموقف.','Reported by locals and nearby businesses.')}</p><button class="btn" data-close style="width:100%">${T('حسنًا','OK')}</button>`)}
  if(t.dataset.modal==='safety')return modal(`<div class="okstar">🛟</div><h3 style="text-align:center;font-size:20px">${T('سلامتك أولًا','Safety first')}</h3><p style="line-height:1.8">${L('safety')}</p><a class="cta" href="tel:9999" style="display:grid;place-items:center;text-decoration:none;background:#A32D2D">📞 9999</a><button data-close style="width:100%;margin-top:8px">${T('إغلاق','Close')}</button>`);

@@ -77,7 +77,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
 });
 function mine(){const n=$('#n').value.trim();$('#me').textContent=n?'· '+n:'';const my=ST.filter(s=>n&&s.teller===n);
  $('#mine').innerHTML=my.length?my.map(s=>{const l=EV.filter(e=>e.type==='listen'&&e.story===s.id).length,b=EV.filter(e=>e.type==='book'&&e.story===s.id).length;return `<div class="ri"><b>«${esc(s.title?.ar)}»</b><span class="small mut">${l} استماع · ${b} حجز · ${b*(s.exp?.p||0)} ر.ع</span></div>`}).join(''):'<p class="mut">اكتب اسمك أعلاه لترى حكاياتك المنشورة وأرقامها.</p>'}
-store.watch('stories',a=>{const p=a.filter(x=>!x.draft);ST=p.length?p:SEED_STORIES;mine()});
+store.watch('stories',a=>{const p=a.filter(x=>!x.draft&&!/^s\d+$/.test(x.id));ST=p.length?p:SEED_STORIES;mine()});
 store.watch('events',a=>{EV=a;mine()});
 $('#n').oninput=mine;
 </script>

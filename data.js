@@ -61,7 +61,7 @@ export const UI={
  t1:{ar:'البداية',en:'Start',hi:'शुरू',ur:'شروع',ml:'തുടക്കം'},t2:{ar:'رحلتي',en:'Journey',hi:'यात्रा',ur:'سفر',ml:'യാത്ര'},t3:{ar:'الحكاية',en:'Story',hi:'कहानी',ur:'کہانی',ml:'കഥ'},t4:{ar:'سمائي',en:'My sky',hi:'मेरा आसमान',ur:'میرا آسمان',ml:'എന്റെ ആകാശം'},
  ask:{ar:'اكتب سؤالك…',en:'Type your question…',hi:'अपना सवाल लिखें…',ur:'اپنا سوال لکھیں…',ml:'ചോദ്യം എഴുതൂ…'}
 };
-export const SEED_STORIES=[
+export const OLD_SAMPLES=[
 {
 "id": "s1",
 "site": "برك مقل · وادي بني خالد",
@@ -565,3 +565,6 @@ export const SEED_STORIES=[
 ];
 
 export const LC={ar:'ar-SA',en:'en-US',hi:'hi-IN',ur:'ur-PK',ml:'ml-IN'};
+
+// لا حكايات نموذجية: الموقع يعرض ما أضافه المدير فقط
+export const SEED_STORIES=[];
