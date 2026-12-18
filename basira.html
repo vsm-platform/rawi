@@ -90,7 +90,7 @@ import {esc,proj,FOCUS,WIL,LANGS,SEED_STORIES,KN,KC,brand} from './data.js';
 import {getStore} from './store.js';
 import {CLAUDE_ENDPOINT} from './config.js';
 const $=s=>document.querySelector(s);
-$('#topbar').innerHTML=brand('BASIRA')+`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a class="on" href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`;
+$('#topbar').innerHTML=brand('BASIRA')+(new URLSearchParams(location.search).get('embed')?'':`<nav><a href="index.html">الزائر</a><a href="teller.html">الراوي</a><a class="on" href="basira.html">بصيرة</a><a href="admin.html">لوحة التحكم</a></nav>`);
 const store=await getStore();
 let R=[],EV=[],RAD=[],ST=SEED_STORIES,SET={thr:50,fund:20,gov:10,demoNumbers:true},PER='all',CROWD=null;
 const BASE={listens:3912,books:412,income:2380,plans:540,night:167,tellers:18,langs:{hi:38,ml:24,ur:12,en:15,ar:11}};
