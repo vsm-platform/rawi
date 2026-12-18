@@ -14,7 +14,7 @@ html,body{height:100%;background:#05061A;color:var(--ink);font-family:Alexandria
 button{font:inherit;cursor:pointer}
 /* ===== stage ===== */
 #wrap{position:fixed;inset:0;display:grid;place-items:center;background:#05061A}
-#stage{position:relative;width:1600px;height:900px;transform-origin:center;overflow:hidden;background:radial-gradient(1200px 700px at 70% 0%,#232858 0%,transparent 60%),linear-gradient(#0B0D28,#141638 55%,#2A2150)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;transform:translate(-50%,-50%);overflow:hidden;background:radial-gradient(1200px 700px at 70% 0%,#232858 0%,transparent 60%),linear-gradient(#0B0D28,#141638 55%,#2A2150)}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 #sky circle{animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o)*.25)}}
@@ -410,7 +410,7 @@ html.preview #tools,html.preview #rc{display:none!important}
   <div class="hint">الأصوات والأسماء نماذج، تُستبدل بأصوات الأهالي في التجربة الميدانية</div>
  </div>
  <aside class="notes">
-  <p data-k="0">(الهاتف في الشريحة حقيقي ويعمل بالفأرة: اضغط داخله. التسلسل: افتح «حكايات الأهالي» ← اختر إحدى حكايات وادي بني خالد المسجلة ← اضغط زر اللغة واختر الهندية، ثم تشغيل وأرِهم الترجمة ← زر «احجز» ← ثم تبويب «اسأل راوي» واكتب: هل يوجد مرشد يتحدث المالايالامية؟ ← سيبحث راوي في الموقع ثم في الإنترنت (5 إلى 10 ثوانٍ)، ويعرض ما وجده بعلامة «غير موثّق»، ويسجّل الطلب ← بعد الجواب اضغط خارج الهاتف أو زر التالي.) «هذه ليست صورًا، هذه المنصة نفسها تعمل الآن.»</p>
+  <p data-k="0">(الهاتف في الشريحة حقيقي ويعمل بالفأرة: اضغط داخله. التسلسل: افتح «حكايات الأهالي» ← اختر إحدى حكايات وادي بني خالد المسجلة ← اضغط زر اللغة واختر الهندية، ثم تشغيل وأرِهم الترجمة ← زر «احجز» ← ثم تبويب «اسأل راوي» واكتب: هل يوجد مرشد يتحدث المالايالامية؟ ← سيبحث راوي في الموقع ثم في الإنترنت خلال 5 إلى 10 ثوانٍ، ويعرض ما وجده بعلامة «غير موثّق»، ويسجّل الطلب ← بعد الجواب اضغط خارج الهاتف أو زر التالي.) «هذه ليست صورًا، هذه المنصة نفسها تعمل الآن.»</p>
  </aside>
 </section>
 
@@ -490,11 +490,11 @@ if(MODE==='preview')document.documentElement.classList.add('preview');
  $('#cons').innerHTML=h})();
 
 /* ---------- stage scaling ---------- */
-function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`scale(${s})`}
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 
 /* ---------- iframes: load only when near ---------- */
-function loadFrames(i){if(MODE==='preview')return;[i,i+1].forEach(k=>SL[k]?.querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.src)f.src=f.dataset.src}))}
+function loadFrames(i){(MODE==='preview'?[i]:[i,i+1]).forEach(k=>SL[k]?.querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.src)f.src=f.dataset.src}))}
 
 /* ---------- render ---------- */
 var ctrT=null;
@@ -599,7 +599,7 @@ function pvState(st){S0=st;
  send($('#pc'),st.cur,st.step);let nc=st.cur,ns=st.step+1;if(ns>steps(nc)){nc=Math.min(N-1,nc+1);ns=0}send($('#pn'),nc,ns);
  $('#pcn').textContent=`${st.cur+1}/${N}`;
  const SN={s0:'البداية',s1:'سوميش',s2:'الرحلة الأولى',s3r:'الشعار',s4j:'الرحلة الثانية',s3:'جرّبه الآن',s5:'بصيرة',s6:'الختام'},nst=steps(st.cur);
- const fmt=t=>t.replace(/\s*[\(\[]([^\)\]]*)[\)\]]\s*/g,(m,x)=>`<span class="dir">${x}</span>`);
+ const fmt=t=>t.replace(/\s*\[([^\]]*)\]\s*|\s*\(([^)]*)\)\s*/g,(m,a,b)=>`<span class="dir">${(a||b).replace(/\s*←\s*/g,'<br>← ').replace(/:\s*(?=افتح)/,':<br>')}</span>`);
  $('#nw').innerHTML=`<div class="tt"><b>${st.cur+1}/${N} · ${SN[SL[st.cur]?.id]||''}</b>${nst?`<span class="dts">${Array.from({length:nst+1},(_,i)=>`<i class="${i===st.step?'now':i<st.step?'on':''}"></i>`).join('')}</span>`:''}</div>`+NOTES[st.cur].map(p=>`<p class="${p.k===st.step?'hl':p.k<st.step?'past':''}">${fmt(p.t)}</p>`).join('');
  const hl=$('#nw .hl');if(hl){const w=$('#nw');w.scrollTop=hl.offsetTop-w.offsetTop-60}
 }
