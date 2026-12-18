@@ -67,6 +67,11 @@ body{background:#0E1024}
 .m{max-width:85%;padding:10px 13px;border-radius:18px;font-size:14px}
 .m.u{justify-self:start;background:#1F2347;color:#fff;border-end-start-radius:5px}
 .m.r{justify-self:end;background:#fff;border:1px solid #EDE3D4;border-end-end-radius:5px;color:#1F2347}
+.m.web{background:#F4F1FB;border-color:#DCD5F0}
+.m .wh{display:block;font-size:11.5px;font-weight:600;color:#5B4C9A;margin-bottom:4px}
+.m .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.m .src a{font-size:11.5px;color:#5B4C9A;background:#fff;border:1px solid #DCD5F0;border-radius:999px;padding:3px 9px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m .srch{font-size:12px;opacity:.7;margin-inline-start:6px}
 .mlinks{justify-self:end;display:flex;flex-wrap:wrap;gap:6px;max-width:85%;margin-top:-2px}
 .mlinks button{min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;background:#E3F5F3;color:#16706E;border:1px solid #BFE6E2}
 .m.r.miss{background:#FFF3E0}
@@ -300,7 +305,7 @@ function render(){
   scr.innerHTML=`<div class="chatw">${top()}<div class="jh" style="padding-top:0"><h2 style="font-size:24px">${T('اسأل راوي','Ask Rawi')}</h2><span style="opacity:.65;font-size:13px">${T('يجيب من بيانات المحافظة وحكايات الأهالي','Answers from governorate data and local stories')}</span></div>
   <div class="welcome">${starSvg('#E3A55B')}<div>${T('أهلًا! أنا راوي. اسألني عن الحكايات والغداء والزحام والطريق، بأي لغة.','Hi! I’m Rawi. Ask me about stories, food, crowds or directions, in any language.')}</div></div>
   <div class="msgs" id="msgs">${msgsHTML()}</div>
-  <div class="dock"><div class="sugs">${['أين أتغدى قرب الوادي؟','هل الوادي مزدحم الآن؟','كم تبعد بدية عن الوادي؟','Is there a family café open after 10 pm?'].map(q=>`<button class="chip" data-sug="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+  <div class="dock"><div class="sugs">${['أين أتغدى قرب الوادي؟','هل الوادي مزدحم الآن؟','كم تبعد بدية عن الوادي؟','هل يوجد مرشد يتحدث المالايالامية؟','Is there a family café open after 10 pm?'].map(q=>`<button class="chip" data-sug="${esc(q)}">${esc(q)}</button>`).join('')}</div>
   <form class="ask" id="askf"><input id="askq" placeholder="${L('ask')}" autocomplete="off" dir="auto" enterkeyhint="send"><button class="btn" type="submit" aria-label="send">↵</button></form></div></div>`;
   requestAnimationFrame(()=>scrollChat(false))}
 }
@@ -310,7 +315,8 @@ function ensureTr(s){const lg=S.lang;if(lg==='ar'||!CLAUDE_ENDPOINT||!s.lines?.l
  let hs=0;for(const ch of s.lines.map(l=>l.ar).join('|'))hs=(hs*31+ch.charCodeAt(0))|0;const k='tr:'+s.id+':'+hs,c=ls.get(k,null);if(c&&c.lines?.every(l=>l[lg])){apply(c);return}
  TRQ[s.id+lg]=1;fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:[s.title?.ar||'',...s.lines.map(l=>l.ar)]})}).then(r=>r.json()).then(j=>{if(j.lines?.length===s.lines.length+1){ls.set(k,j);apply(j);if(S.tab==='story')render()}}).catch(()=>{});
  function apply(j){s.title={...j.lines[0],...s.title};s.lines=s.lines.map((l,i)=>({...j.lines[i+1],...l}))}}
-function msgsHTML(){return S.chat.map(m=>`<div class="m ${m.u?'u':'r'} ${m.miss?'miss':''}" dir="auto">${esc(m.t)}</div>${m.ids?.length?`<div class="mlinks">${m.ids.map(id=>STORIES.find(x=>x.id===id)).filter(Boolean).map(x=>`<button data-sid="${x.id}">${soon(x)?'📍 '+esc(nm(x.site)):'▶ '+esc(tt(x.title))}</button>`).join('')}</div>`:''}`).join('')+(S.typing?'<div class="m r" id="live" dir="auto"><span class="dots"><i></i><i></i><i></i></span></div>':'')}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
+function msgsHTML(){return S.chat.map(m=>`<div class="m ${m.u?'u':'r'} ${m.web?'web':m.miss?'miss':''}" dir="auto">${m.web?`<span class="wh">🌐 ${T('من الإنترنت · غير موثّق من المحافظة','From the web · not verified by the governorate')}</span>`:''}${esc(m.t)}${m.src?.length?`<span class="src">${m.src.filter(s=>/^https?:\/\//.test(s.u)).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener" title="${esc(s.t||'')}">↗ ${esc(host(s.u))}</a>`).join('')}</span>`:''}</div>${m.ids?.length?`<div class="mlinks">${m.ids.map(id=>STORIES.find(x=>x.id===id)).filter(Boolean).map(x=>`<button data-sid="${x.id}">${soon(x)?'📍 '+esc(nm(x.site)):'▶ '+esc(tt(x.title))}</button>`).join('')}</div>`:''}`).join('')+(S.typing?'<div class="m r" id="live" dir="auto"><span class="dots"><i></i><i></i><i></i></span></div>':'')}
 // تحديث الرسائل فقط: لا يقفز التمرير ولا تختفي لوحة المفاتيح
 function chatUpdate(){const el=$('#msgs');if(S.tab==='chat'&&el){el.innerHTML=msgsHTML();scrollChat()}else render()}
 function mapSvg(all){
@@ -439,26 +445,29 @@ async function ask(q){
  const g=greet(q);if(g){S.chat.push({t:g,ids:linkIds(g)});track('ask',{q,lang:S.lang,found:true});return chatUpdate()}
  S.typing=true;chatUpdate();
  const hist=S.chat.slice(-7,-1).map(m=>({u:m.u?1:0,t:m.t}));let r=null;
- if(CLAUDE_ENDPOINT){for(let i=0;i<2&&!r;i++){try{r=await streamAsk(q,hist)}catch{}}}
+ if(CLAUDE_ENDPOINT){const t0=Date.now();for(let i=0;i<2&&!r&&Date.now()-t0<12000;i++){try{r=await streamAsk(q,hist)}catch{}}}
  if(!r)r=offline(q);
- S.typing=false;S.chat.push({t:r.answer,miss:!r.found,ids:linkIds(r.answer,r.ids)});
+ S.typing=false;S.chat.push({t:r.answer,miss:!r.found,ids:linkIds(r.answer,r.ids),web:!!(r.web||r.src?.length),src:r.src||[]});
  track('ask',{q,lang:S.lang,found:!!r.found});
  if(!r.found){const topic=r.topic||q,k=['x','o','s'].includes(r.k)?r.k:'o',key=keyOf(topic);store.inc('radar',key,'n',1,{q:topic,w:'wbk',k,last:Date.now(),sq:q.slice(0,140)});store.inc('radar',key,'l_'+S.lang,1)}
  chatUpdate();
 }
 async function streamAsk(q,hist){
- const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),35000);
+ // إن تأخر النص: راوي يبحث في الإنترنت
+ const hint=setTimeout(()=>{const el=$('#live');if(el&&!el.dataset.got)el.innerHTML=`<span class="dots"><i></i><i></i><i></i></span><span class="srch">🌐 ${T('يبحث في الإنترنت…','Searching the web…')}</span>`},3500);
  try{
   const res=await fetch(CLAUDE_ENDPOINT,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'ask',q,lang:LANGS[S.lang].n,kb:kb(),hist})});
   if(!res.ok||!res.body)return null;
   const rd=res.body.getReader(),dec=new TextDecoder();let txt='';
   for(;;){const {done,value}=await rd.read();if(done)break;txt+=dec.decode(value,{stream:true});
-   const shown=txt.split('§')[0].trim(),el=$('#live');if(el&&shown){el.textContent=shown;scrollChat()}}
-  const [ans,meta]=txt.split('§');const answer=(ans||'').trim();
+   const shown=txt.split('¤')[0].split('§')[0].trim(),el=$('#live');if(el&&shown){el.dataset.got=1;el.textContent=shown;scrollChat()}}
+  const [body,srcj]=txt.split('¤');let src=[];try{src=JSON.parse((srcj||'').trim())||[]}catch{}
+  const [ans,meta]=body.split('§');const answer=(ans||'').trim();
   if(!answer.replace(/[.…\s]/g,''))return null;
   let m={found:true,k:null};try{m={...m,...JSON.parse((meta||'').trim())}}catch{}
-  return {answer,found:m.found!==false,k:m.k,topic:m.topic,ids:m.ids};
- }finally{clearTimeout(to)}
+  return {answer,found:m.found!==false,k:m.k,topic:m.topic,ids:m.ids,web:m.web===true,src:Array.isArray(src)?src.slice(0,3):[]};
+ }finally{clearTimeout(to);clearTimeout(hint)}
 }
 function scrollChat(smooth=true){window.scrollTo({top:document.documentElement.scrollHeight,behavior:smooth?'smooth':'auto'})}
 function greet(q){

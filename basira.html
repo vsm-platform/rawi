@@ -124,7 +124,8 @@ function draw(){
  $('#langs').innerHTML=Object.entries(lg).sort((a,c)=>c[1]-a[1]).map(([l,n])=>`<div class="row"><span>${LANGS[l]?.n||esc(l)}</span><div class="bar"><i style="width:${n/tot*100}%"></i></div><span>${Math.round(n/tot*100)}%</span></div>`).join('')||'<p class="mut">لا استماعات بعد.</p>';
  const D=Date.now(),day=864e5;
  const seedR=demo?[
-  {id:'d2',q:'تخييم عائلي مجهّز قرب الوادي',w:'wbk',k:'o',n:61,first:D-26*day,last:D-2*36e5,l_hi:21,l_ml:14,l_en:13,l_ar:8,l_ur:5,demo:1,samples:['Is there a family camp near the wadi with tents ready?','हमारे परिवार के लिए वादी के पास रात रुकने की जगह है?','هل يوجد مخيم عائلي مجهز قريب من البرك؟','Can we camp near the pools with kids?']},
+  {id:'d2',q:'مرشد محلي يتحدث المالايالامية أو الهندية',w:'wbk',k:'x',n:61,first:D-26*day,last:D-2*36e5,l_ml:24,l_hi:19,l_en:10,l_ur:5,l_ar:3,demo:1,samples:['Is there a local guide who speaks Malayalam?','വാദിയിൽ മലയാളം സംസാരിക്കുന്ന ഗൈഡ് ഉണ്ടോ?','क्या हिंदी बोलने वाला गाइड मिलेगा?','هل يوجد مرشد يتحدث المالايالامية؟']},
+  {id:'d4',q:'مقهى عائلي مفتوح بعد العاشرة ليلًا',w:'bid',k:'o',n:34,first:D-21*day,last:D-6*36e5,l_hi:12,l_en:9,l_ml:7,l_ar:6,demo:1,samples:['Is there a family café open after 10 pm?','रात 10 बजे के बाद कोई फैमिली कैफ़े खुला है?','هل يوجد مقهى عائلي يفتح بعد العاشرة؟']},
   {id:'d1',q:'جولة نجوم بمرشد في بدية',w:'bid',k:'x',n:53,first:D-19*day,last:D-5*36e5,l_en:19,l_hi:15,l_ar:11,l_ml:8,demo:1,samples:['Is there a stargazing tour with a guide tonight?','रात में तारे देखने का टूर है?','أبغى جولة نجوم مع مرشد في الرمال']},
   {id:'d3',q:'دورات المياه مغلقة يوم الجمعة',w:'wbk',k:'s',n:17,first:D-9*day,last:D-1*36e5,l_ml:6,l_hi:5,l_ar:4,l_en:2,demo:1,samples:['Toilets are closed, where else?','دورات المياه مقفلة اليوم الجمعة']}]:[];
  R=[...RAD,...seedR.filter(d=>!RAD.some(r=>r.q===d.q))].sort((a,c)=>(c.last||0)-(a.last||0)||c.n-a.n);
