@@ -67,6 +67,8 @@ body{background:#0E1024}
 .m{max-width:85%;padding:10px 13px;border-radius:18px;font-size:14px}
 .m.u{justify-self:start;background:#1F2347;color:#fff;border-end-start-radius:5px}
 .m.r{justify-self:end;background:#fff;border:1px solid #EDE3D4;border-end-end-radius:5px;color:#1F2347}
+.mlinks{justify-self:end;display:flex;flex-wrap:wrap;gap:6px;max-width:85%;margin-top:-2px}
+.mlinks button{min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;background:#E3F5F3;color:#16706E;border:1px solid #BFE6E2}
 .m.r.miss{background:#FFF3E0}
 .ask{display:flex;gap:8px;padding:10px 16px}
 .ask input{border-radius:999px}
@@ -308,7 +310,7 @@ function ensureTr(s){const lg=S.lang;if(lg==='ar'||!CLAUDE_ENDPOINT||!s.lines?.l
  let hs=0;for(const ch of s.lines.map(l=>l.ar).join('|'))hs=(hs*31+ch.charCodeAt(0))|0;const k='tr:'+s.id+':'+hs,c=ls.get(k,null);if(c&&c.lines?.every(l=>l[lg])){apply(c);return}
  TRQ[s.id+lg]=1;fetch(CLAUDE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'translate',lines:[s.title?.ar||'',...s.lines.map(l=>l.ar)]})}).then(r=>r.json()).then(j=>{if(j.lines?.length===s.lines.length+1){ls.set(k,j);apply(j);if(S.tab==='story')render()}}).catch(()=>{});
  function apply(j){s.title={...j.lines[0],...s.title};s.lines=s.lines.map((l,i)=>({...j.lines[i+1],...l}))}}
-function msgsHTML(){return S.chat.map(m=>`<div class="m ${m.u?'u':'r'} ${m.miss?'miss':''}" dir="auto">${esc(m.t)}</div>`).join('')+(S.typing?'<div class="m r" id="live" dir="auto"><span class="dots"><i></i><i></i><i></i></span></div>':'')}
+function msgsHTML(){return S.chat.map(m=>`<div class="m ${m.u?'u':'r'} ${m.miss?'miss':''}" dir="auto">${esc(m.t)}</div>${m.ids?.length?`<div class="mlinks">${m.ids.map(id=>STORIES.find(x=>x.id===id)).filter(Boolean).map(x=>`<button data-sid="${x.id}">${soon(x)?'📍 '+esc(nm(x.site)):'▶ '+esc(tt(x.title))}</button>`).join('')}</div>`:''}`).join('')+(S.typing?'<div class="m r" id="live" dir="auto"><span class="dots"><i></i><i></i><i></i></span></div>':'')}
 // تحديث الرسائل فقط: لا يقفز التمرير ولا تختفي لوحة المفاتيح
 function chatUpdate(){const el=$('#msgs');if(S.tab==='chat'&&el){el.innerHTML=msgsHTML();scrollChat()}else render()}
 function mapSvg(all){
@@ -416,19 +418,30 @@ async function tryUnlock(id){
 }
 
 /* ---------------- ask Rawi ---------------- */
-function kb(){return {crowd_wadi_pools:CROWD?['quiet','moderate','car park full'][CROWD.level]:'unknown',safety:UI.safety.en,emergency:'9999',
- stories:STORIES.filter(x=>!x.extra).map(x=>({place:x.site,wilayat:WIL[x.w]?.ar,time:x.time,storyteller:x.teller,title:x.title?.ar,summary:(x.lines||[]).map(l=>l.en||l.ar).join(' '),experience:x.exp?.p?{name:x.exp.t,duration:x.exp.d,price_omr:x.exp.p}:null}))}}
+const VIS=()=>STORIES.filter(x=>!x.extra&&!x.hidden);
+function kb(){return {
+ rules:'Recommend ONLY items listed in places. The app has nothing else.',
+ app_features:['Stories told by local people in their own voice, with subtitles in Arabic, English, Hindi, Urdu, Malayalam','Book an experience directly with the storyteller on WhatsApp (button inside the story)','Crowd level at the wadi pools','Safety tips; emergency 9999','Story map and directions to each place','My sky: collect stars at places for a reward from local people'],
+ crowd_wadi_pools:CROWD?['quiet','moderate','car park full'][CROWD.level]:'unknown',safety:UI.safety.en,emergency:'9999',
+ places:VIS().map(x=>({id:x.id,name:nm(x.site),wilayat:WIL[x.w]?.ar,title:x.title?.ar,storyteller:nm(x.teller)||null,best_time:x.time&&x.time!=='—'?x.time:null,
+  voice_story:!soon(x),about:String(soon(x)?(x.desc||''):(x.lines||[]).map(l=>l.ar).join(' ')).slice(0,260),
+  experience:x.exp?.p?{name:x.exp.t,duration:x.exp.d,price_omr:x.exp.p}:null}))}}
+// روابط الأماكن المذكورة في رد راوي: من الوسيط (ids) أو بالبحث عن أسمائها في النص
+function linkIds(answer,ids){const v=VIS(),out=[];
+ for(const id of (Array.isArray(ids)?ids:[]))if(v.some(x=>x.id===id)&&!out.includes(id))out.push(id);
+ for(const x of v){if(out.length>=3)break;const n=nm(x.site),t=nm(x.title?.ar);if(!out.includes(x.id)&&((n&&n.length>2&&answer.includes(n))||(t&&answer.includes(t))))out.push(x.id)}
+ return out.slice(0,3)}
 async function ask(q){
  if(S.typing)return;
  if(S.tab!=='chat'){S.tab='chat';render()}
  const inp=$('#askq');if(inp)inp.value='';
  S.chat.push({u:1,t:q});
- const g=greet(q);if(g){S.chat.push({t:g});track('ask',{q,lang:S.lang,found:true});return chatUpdate()}
+ const g=greet(q);if(g){S.chat.push({t:g,ids:linkIds(g)});track('ask',{q,lang:S.lang,found:true});return chatUpdate()}
  S.typing=true;chatUpdate();
  const hist=S.chat.slice(-7,-1).map(m=>({u:m.u?1:0,t:m.t}));let r=null;
  if(CLAUDE_ENDPOINT){for(let i=0;i<2&&!r;i++){try{r=await streamAsk(q,hist)}catch{}}}
  if(!r)r=offline(q);
- S.typing=false;S.chat.push({t:r.answer,miss:!r.found});
+ S.typing=false;S.chat.push({t:r.answer,miss:!r.found,ids:linkIds(r.answer,r.ids)});
  track('ask',{q,lang:S.lang,found:!!r.found});
  if(!r.found){const topic=r.topic||q,k=['x','o','s'].includes(r.k)?r.k:'o',key=keyOf(topic);store.inc('radar',key,'n',1,{q:topic,w:'wbk',k,last:Date.now(),sq:q.slice(0,140)});store.inc('radar',key,'l_'+S.lang,1)}
  chatUpdate();
@@ -444,17 +457,17 @@ async function streamAsk(q,hist){
   const [ans,meta]=txt.split('§');const answer=(ans||'').trim();
   if(!answer.replace(/[.…\s]/g,''))return null;
   let m={found:true,k:null};try{m={...m,...JSON.parse((meta||'').trim())}}catch{}
-  return {answer,found:m.found!==false,k:m.k,topic:m.topic};
+  return {answer,found:m.found!==false,k:m.k,topic:m.topic,ids:m.ids};
  }finally{clearTimeout(to)}
 }
 function scrollChat(smooth=true){window.scrollTo({top:document.documentElement.scrollHeight,behavior:smooth?'smooth':'auto'})}
 function greet(q){
  if(/^\s*(السلام|سلام|مرحب|اهلا|أهلا|هلا|صباح|مساء|شكرا|شكرًا|hi\b|hello|hey|thanks|من انت|من أنت|who are you)/i.test(q)&&q.length<40)
-  return /شكر|thank/i.test(q)?'العفو! رحلة سعيدة، والأهالي بانتظارك 🌙':'وعليكم السلام وأهلًا بك! أنا راوي، صوت حكايات أهالي شمال الشرقية. ابدأ رحلتك واسمع حكاية أم سالم عن الفلج، أو اسألني عن الغداء والزحام.';
+  {const f=VIS().find(x=>!soon(x));return /شكر|thank/i.test(q)?'العفو! رحلة سعيدة، والأهالي بانتظارك 🌙':`وعليكم السلام وأهلًا بك! أنا راوي، صوت حكايات أهالي بدية ووادي بني خالد.${f?` ابدأ بحكاية «${tt(f.title)}»${nm(f.teller)?' من '+nm(f.teller):''}،`:''} أو اسألني عن التجارب والزحام والطريق.`}
  return null;
 }
 function offline(q){
- if(/غد|أكل|اكل|مطعم|lunch|food|eat/i.test(q))return {found:true,answer:'أم خالد تطبخ الهريس في بيتها بالوادي (12:30، 5 ر.ع). اسمع حكايتها في رحلتك واحجز عبر واتساب.'};
+ if(/غد|أكل|اكل|مطعم|lunch|food|eat/i.test(q)){const ex=VIS().filter(x=>x.exp?.p),f=ex.find(x=>/غداء|هريس|طبخ|عشاء/.test(x.exp.t+(x.exp.d||'')))||ex.find(x=>/أكل|قهوة/.test(x.exp.t+(x.exp.d||'')));if(f)return {found:true,answer:`${f.exp.t}${nm(f.teller)?' مع '+nm(f.teller):''} (${f.exp.p} ر.ع). اسمع الحكاية واحجز عبر واتساب.`,ids:[f.id]}}
  if(/زحم|ازدحام|مزدحم|crowd|busy/i.test(q))return {found:true,answer:CROWD?['البرك هادئة الآن.','الزحام متوسط الآن.','الموقف ممتلئ حسب آخر بلاغ. اذهب بعد الرابعة.'][CROWD.level]:'لا يوجد بلاغ زحام حديث. أهدأ الأوقات قبل التاسعة وبعد الرابعة.'};
  if(/حمام|دورة مياه|toilet|wc/i.test(q))return {found:true,answer:'دورات المياه عند الموقف الرئيسي للبرك.'};
  const k=/مغلق|لوح|مواقف|نظاف|closed/i.test(q)?'s':/جولة|تجربة|طبخ|نجوم|مرشد|tour|experience/i.test(q)?'x':'o';
