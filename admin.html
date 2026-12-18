@@ -68,7 +68,9 @@ textarea{min-height:90px}
     <div><label for="fund">حصة الراوي لكل استماع (بيسة)</label><input id="fund" type="number" min="0"></div><div><label for="gov">حصة صندوق الحكايات من كل حجز (%)</label><input id="gov" type="number" min="0" max="50"></div>
    </div><button class="btn" style="margin-top:12px">حفظ الإعدادات</button><span class="small mut" id="setm"></span></form>
    <div class="panel"><h3>رموز QR للطباعة <span class="mut small">ضعها على الخريطة والمواقع</span></h3><button class="btn2" id="mkqr" style="width:100%">إنشاء الرموز</button><div id="qrsheet" style="margin-top:12px"></div></div>
-   <div class="panel"><h3>بيانات التجربة</h3><p class="small mut">امسح الأحداث والرادار ورموز المكافأة قبل العرض لتبدأ اللوحة من الصفر.</p><button id="wipe" style="width:100%">مسح بيانات التجربة</button><p class="small" id="wm"></p></div>
+   <div class="panel"><h3>إعادة تعيين بصيرة <span class="mut small">كل جزء وحده، قبل العرض أو بعد التجربة</span></h3>
+    <div id="rsts" style="display:grid;gap:8px"></div>
+    <button id="wipe" style="width:100%;margin-top:10px">مسح كل بيانات التجربة دفعة واحدة</button><p class="small" id="wm"></p></div>
   </div>
  </div>
 </main>
@@ -84,10 +86,19 @@ const isAdmin=()=>store.mode==='local'||(store.user&&ADMINS.map(x=>x.toLowerCase
 function gate(){const ok=isAdmin();$('#gate').hidden=ok;$('#main').hidden=!ok;if(ok){$('#who').textContent=store.mode==='local'?'وضع محلي (بدون Firebase) · لا حاجة لتسجيل الدخول':'مسجّل: '+store.user.email;start()}}
 $('#login').onclick=async()=>{try{await store.signInAdmin();if(!isAdmin())$('#gm').textContent='هذا البريد غير مسجّل كمسؤول. أضفه إلى ADMINS في config.js.';gate()}catch(e){$('#gm').textContent='تعذّر الدخول: '+e.message}};
 $('#logout').onclick=async()=>{await store.signOut();location.reload()};
+const delWhere=async(c,f=()=>true)=>{let n=0;for(const d of await store.list(c))if(f(d)){await store.del(c,d.id);n++}return n};
+const RST=[
+ {k:'radar',t:'أسئلة الزوار والفرص',d:'رادار الأسئلة بلا جواب وتقارير الفرص',run:async()=>await delWhere('radar')+await delWhere('events',e=>e.type==='ask')},
+ {k:'listen',t:'الاستماع وفتح الحكايات',d:'عدد الاستماعات، ومسح الرموز، وخطط الرحلة',run:()=>delWhere('events',e=>['listen','unlock','unlock_far','plan'].includes(e.type))},
+ {k:'book',t:'الحجوزات والدخل',d:'طلبات الحجز عبر واتساب وما بُني عليها من دخل',run:()=>delWhere('events',e=>e.type==='book')},
+ {k:'codes',t:'سمائي ورموز المكافأة',d:'النجوم المجمّعة ورموز الاستبدال',run:async()=>await delWhere('codes')+await delWhere('events',e=>['code','redeem'].includes(e.type))},
+ {k:'crowd',t:'حالة الزحام',d:'آخر تقرير زحام من الرواة',run:async()=>await delWhere('crowd')+await delWhere('events',e=>e.type==='crowd')},
+ {k:'set',t:'الإعدادات الافتراضية',d:'وضع العرض مفعّل، والأرقام التجريبية ظاهرة، وحد الفرصة 50، وحصة الراوي 20 بيسة، والصندوق 10%',run:async()=>{await store.set('settings','main',{anywhere:true,demoNumbers:true,thr:50,fund:20,gov:10},false);return 0}}];
 let started=false,ST=[],SUB=[],SET={anywhere:true,thr:50,fund:20,gov:10,demoNumbers:true};
 function start(){if(started)return;started=true;
  store.watch('stories',a=>{ST=a;drawStories()});
  store.watch('submissions',a=>{SUB=a.filter(x=>x.status==='pending').sort((x,y)=>y.ts-x.ts);drawQueue()});
+ $('#rsts').innerHTML=RST.map(r=>`<div class="rst" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #EDE3D4;border-radius:14px"><div style="flex:1"><b style="font-size:15px">${r.t}</b><div class="small mut">${r.d} <span class="rm" style="color:#16706E;font-weight:600"></span></div></div><button class="btn2" data-rst="${r.k}" style="min-height:40px;white-space:nowrap">إعادة تعيين</button></div>`).join('');
  store.watch('settings',a=>{const m=a.find(x=>x.id==='main');if(m)SET={...SET,...m};$('#anywhere').checked=!!SET.anywhere;$('#demoNumbers').checked=SET.demoNumbers!==false;$('#thr').value=SET.thr;$('#fund').value=SET.fund;$('#gov').value=SET.gov??10});
 }
 const wopts=v=>Object.entries(WIL).filter(([k])=>FOCUS.includes(k)).map(([k,w])=>`<option value="${k}" ${k===v?'selected':''}>${w.ar}</option>`).join('');
@@ -133,6 +144,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
    f.en.value=L.map(l=>l.en).join('\n');f.more.value=JSON.stringify(L);if(f.ttr)f.ttr.value=JSON.stringify(j.lines[0]);
    t.textContent='✓ تُرجمت '+TS.length+' سطرًا · احفظ الآن'}catch{t.textContent='تعذّرت الترجمة · أعد المحاولة'}t.disabled=false;return}
  if(t.id==='mkqr'){return qrs()}
+ if(t.dataset.rst){const R=RST.find(x=>x.k===t.dataset.rst);if(!t.dataset.sure){t.dataset.sure=1;t.textContent='تأكيد؟';t.style.background='#FFDCD0';setTimeout(()=>{delete t.dataset.sure;t.textContent='إعادة تعيين';t.style.background=''},4000);return}
+  t.disabled=true;t.textContent='…';let n=0;try{n=await R.run()}catch(err){t.textContent='تعذّر';t.disabled=false;return}
+  delete t.dataset.sure;t.style.background='';t.disabled=false;t.textContent='إعادة تعيين';t.closest('.rst').querySelector('.rm').textContent='✓ تم'+(n?` · حُذف ${n}`:'');return}
  if(t.id==='wipe'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='تأكيد المسح؟';t.style.background='#FFDCD0';return}
   for(const c of ['events','radar','codes','crowd']){for(const d of await store.list(c))await store.del(c,d.id)}$('#wm').textContent='✓ مُسحت بيانات التجربة.';t.textContent='مسح بيانات التجربة';delete t.dataset.sure;t.style.background=''}
 });

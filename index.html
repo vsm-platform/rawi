@@ -229,7 +229,7 @@ function meta(x){const t=nm(x.teller),site=nm(x.site),ti=tt(x.title);const place
 // سطر سؤال المحاور: يبدأ بـ «س:» أو يحوي «(؟)»
 const isQ=l=>/^\s*(س\s*[:：]|Q\s*:)/.test(l?.ar||'')||/\(\s*[؟?]\s*\)/.test(l?.ar||'');
 const clQ=t=>String(t||'').replace(/^\s*(س\s*[:：]|Q\s*:)\s*/,'').replace(/\s*\(\s*[؟?]\s*\)\s*/g,' ').trim();
-const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&!s.side&&!soon(s)&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||tnum(s)<13)).sort((a,b)=>tnum(a)-tnum(b)||(a.order??0)-(b.order??0));
+const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&!s.side&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||tnum(s)<13)).sort((a,b)=>tnum(a)-tnum(b)||FOCUS.indexOf(a.w)-FOCUS.indexOf(b.w)||(soon(a)?1:0)-(soon(b)?1:0)||(a.order??0)-(b.order??0));
 const tnum=s=>{const m=String(s.time||'').match(/(\d+):(\d+)/);return m?+m[1]+m[2]/60:99};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 const isAr=()=>S.lang==='ar'||S.lang==='ur';
@@ -288,7 +288,7 @@ function render(){
  }else if(S.tab==='jour'){
   scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><h2>${L('jt')}</h2><span style="opacity:.6;font-size:13px">${pl.length} · ${[...new Set(pl.map(s=>WIL[s.w]?.ar))].join(' ← ')}</span>
   <div class="chips" style="margin-top:12px">${[['hours',T('ساعات','Hours')],['day',T('يوم كامل','Full day')],['night',T('يوم + ليلة في الرمال','Day + desert night')]].map(([k,l])=>`<button class="chip ${S.time===k?'on':''}" data-time="${k}">${l}</button>`).join('')}</div></div>
-  ${pl.map((s,i)=>`<button class="card" data-open="${i}" style="height:${i===0?220:180}px">${scene(s.kind,s.ph)}<span class="ov"></span><span class="tm">${esc(s.time)}</span><span class="lk">${S.unlocked[s.id]?'✦':'🔒 '+L('lock')}</span><span class="ct"><span class="who"><span class="av" style="background:${s.tcol}">${esc(ini(s))}</span>${esc(meta(s))}</span><b style="font-size:20px">${esc(tt(s.title))}</b><span style="font-size:13px;opacity:.85">${esc(nm(s.site))} · ${esc(s.min)}${s.exp?.p?` · ${esc(s.exp.t)} ${s.exp.p} ر.ع`:''}</span></span></button>`).join('')}`;
+  ${pl.map((s,i)=>`<button class="card" data-open="${i}" style="height:${i===0?220:180}px">${scene(s.kind,s.ph)}<span class="ov"></span>${s.time&&s.time!=='—'?`<span class="tm">${esc(s.time)}</span>`:''}<span class="lk">${soon(s)?'🎙 '+T('حكاية قادمة','Story soon'):S.unlocked[s.id]?'✦':'🔒 '+L('lock')}</span><span class="ct"><span class="who"><span class="av" style="background:${s.tcol}">${esc(ini(s))}</span>${esc(meta(s))}</span><b style="font-size:20px">${esc(tt(s.title))}</b><span style="font-size:13px;opacity:.85">${[soon(s)?'':s.min,s.exp?.p?`${s.exp.t} · ${s.exp.p} ر.ع`:''].filter(x=>x&&String(x).trim()&&x!=='—').map(esc).join(' · ')||esc(WIL[s.w]?.ar||'')}</span></span></button>`).join('')}`;
  }else if(S.tab==='exp'){
   const CATS=[['all',T('الكل','All')],['adv',T('مغامرات','Adventure')],['her',T('تراث وطعام','Heritage & food')],['night',T('ليالي الرمال','Desert nights')]],xs=all.filter(x=>x.exp?.p&&(S.cat==='all'||(x.exp.c||'her')===S.cat));
   scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><button class="chip" data-tab="home" style="margin-bottom:8px">${T('→ الرئيسية','← Home')}</button><h2>${T('تجارب مع الأهالي','Experiences with locals')}</h2><span style="opacity:.6;font-size:13px">${T('احجز مباشرة مع صاحب الحكاية عبر واتساب','Book directly with the storyteller on WhatsApp')}</span>
