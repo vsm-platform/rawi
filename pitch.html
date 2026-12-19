@@ -562,7 +562,7 @@ let jrT=null,jrV=0;
 function jr(){if(SL[cur].id!=='s4j')return;const to=JP[Math.min(step,5)];$('#cpa').textContent=JA[step]||'';$('#cph').textContent=JH[step]||'';
  clearInterval(jrT);jrT=setInterval(()=>{jrV+=jrV<to?1:jrV>to?-1:0;$('#tot').textContent=jrV;if(jrV===to)clearInterval(jrT)},40)}
 /* ---------- QR on close ---------- */
-try{new QRCode($('#qr'),{text:BASE.replace(/pitch\.html$/,''),width:300,height:300,colorDark:'#0B0D28',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch{}
+try{new QRCode($('#qr'),{text:(/vsm-platform\.github\.io/.test(location.host)?'https://vsm-platform.github.io/rawi/index.html':BASE.replace(/[^/]*$/,'')+'index.html'),width:300,height:300,colorDark:'#0B0D28',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch{}
 
 /* ================= AUDIENCE ================= */
 var pres=null;
