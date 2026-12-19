@@ -192,6 +192,15 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 .res b{font:800 64px/1.15 Outfit,Alexandria}
 .res span{font-size:26px;color:var(--mut)}
 .note2{position:absolute;left:0;right:0;top:735px;text-align:center;font-size:28px;font-weight:600}
+#sx .big3{position:absolute;left:120px;right:120px;top:265px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+#sx .big3>div{padding:30px 24px 26px;border-radius:30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);text-align:center;display:grid;gap:10px;align-content:start}
+#sx .big3 b{font:800 84px/1.1 Outfit,Alexandria}
+#sx .big3 span{font-size:27px;color:#DCD8F0;line-height:1.45}
+#sx .big3 small{font-size:18px;color:var(--mut)}
+#sx .scn{position:absolute;left:170px;right:170px;top:590px;padding:26px 34px;border-radius:30px;background:linear-gradient(90deg,rgba(63,208,201,.12),rgba(240,182,106,.14),rgba(181,122,200,.12));border:1px solid rgba(240,182,106,.35);text-align:center;display:grid;gap:8px}
+#sx .scn .l1{font-size:34px;font-weight:700}
+#sx .scn .l1 b{font:800 64px Outfit,Alexandria}
+#sx .scn .l2{font-size:22px;color:var(--mut)}
 #s3r{display:grid;place-items:center;align-content:center;gap:36px;padding-bottom:170px}
 .lock{display:flex;align-items:center;gap:34px;direction:rtl}
 .lock .sym{width:300px;height:156px}
@@ -233,7 +242,7 @@ h2{font-size:58px;font-weight:700;line-height:1.2}
 #more .mhd{display:flex;justify-content:space-between;align-items:center}
 #more .mhd b{font-size:44px}
 #more .mhd button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:28px}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:50px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
 .mgrid button{display:grid;justify-items:start;gap:8px;text-align:start;padding:34px;border-radius:28px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#fff}
 .mgrid button:hover{border-color:var(--teal)}
 .mgrid i{font-style:normal;font-size:40px}.mgrid b{font-size:36px}.mgrid span{font-size:24px;color:var(--mut)}
@@ -361,6 +370,25 @@ html.preview #tools,html.preview #rc{display:none!important}
  </aside>
 </section>
 
+<!-- 2b · scale -->
+<section class="slide" id="sx" data-steps="1">
+ <div class="kick">حجم المشكلة</div>
+ <h2 style="margin-top:8px">سوميش <span class="grad">ليس وحده</span></h2>
+ <div class="big3">
+  <div class="late" style="--d:.6s"><b class="grad">220,230</b><span>زائرًا لوادي بني خالد<br>في عام واحد</span><small>2019</small></div>
+  <div class="late" style="--d:1.8s"><b class="grad">197 ألف</b><span>ليلة فقط لـ394 ألف نزيل<br>في فنادق المحافظة</span><small>المركز الوطني للإحصاء · 2025</small></div>
+  <div class="late" style="--d:3s"><b class="grad">11</b><span>عملية إنقاذ في الوادي<br>خلال إجازة عيد واحد</span><small>عيد الأضحى 2025</small></div>
+ </div>
+ <div class="scn s" data-s="1">
+  <div class="l1">لو ترك كل زائر <b class="grad">5</b> ريالات فقط لأهل المكان: <b class="grad">1.1 مليون</b> ريال سنويًا</div>
+  <div class="l2">سيناريو محسوب: 220,230 زائرًا × 5 ر.ع · ولو صار متوسط الإقامة ليلة واحدة: 394 ألف ليلة بدل 197 ألفًا</div>
+ </div>
+ <aside class="notes">
+  <p data-k="0">(الأرقام الثلاثة تظهر وحدها.) «وسوميش ليس وحده. الوادي وحده يستقبل أكثر من 220 ألف زائر في السنة. والمحافظة كلها، بفنادقها، لم تحقق إلا 197 ألف ليلة لـ394 ألف نزيل. وفي إجازة عيد واحدة، 11 عملية إنقاذ في الوادي: زوار لا يعرفون المكان ولا أحد يحدّثهم بلغتهم.»</p>
+  <p data-k="1">«تخيّلوا لو ترك كل زائر خمسة ريالات فقط لأهل المكان: أكثر من مليون ريال في السنة تمرّ اليوم ولا تبقى. ولو صار متوسط الإقامة ليلة واحدة، تتضاعف ليالي المحافظة. هذه هي القيمة التي نستهدفها.»</p>
+ </aside>
+</section>
+
 <!-- 3 · reveal -->
 <section class="slide" id="s3r" data-steps="0">
  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lgd" gradientUnits="userSpaceOnUse" x1="22" x2="198" y1="0" y2="0"><stop offset="0" stop-color="#3FD0C9"/><stop offset=".48" stop-color="#F0B66A"/><stop offset=".68" stop-color="#F08A5A"/><stop offset=".84" stop-color="#B57AC8"/><stop offset="1" stop-color="#C9C3FF"/></linearGradient></defs></svg>
@@ -452,6 +480,7 @@ html.preview #tools,html.preview #rc{display:none!important}
   <button data-m="1"><i>⚙</i><b>التشغيل والتكلفة</b><span>بلا تطبيق، وتكلفة شبه صفرية</span></button>
   <button data-m="2"><i>🛡</i><b>الثقة والسلامة ومنع الغش</b><span>مراجعة، ترخيص، QR + الموقع</span></button>
   <button data-m="3"><i>📊</i><b>لماذا بدية ووادي بني خالد؟</b><span>أرقام المركز الوطني للإحصاء</span></button>
+  <button data-m="4"><i>💳</i><b>نموذج الإيراد</b><span>مجاني أولًا، ثم باقة «مميز»</span></button>
  </div>
  <div class="mdet" id="mdet"></div>
 </div>
@@ -519,6 +548,7 @@ const MORE=[
  {t:'التشغيل والتكلفة',c:[['بلا تطبيق','صفحة ويب على أي هاتف، وتعمل بدون إنترنت بعد أول فتح'],['≈ 0 ر.ع شهريًا','استضافة مجانية (GitHub + Firebase)، والذكاء الاصطناعي بالبيسات لكل سؤال'],['لوحة تحكم','إضافة موقع أو حكاية جديدة في دقائق، والتوسع لأي ولاية بنفس الطريقة'],['ملك المحافظة','البيانات والحكايات والمنصة للمحافظة، و10% من كل حجز لصندوق الحكايات']]},
  {t:'الثقة والسلامة ومنع الغش',c:[['مراجعة قبل النشر','لا تُنشر حكاية قبل مراجعتها في لوحة التحكم'],['مرشد مكاني مرخّص','تجارب المغامرة (الكهف، الدراجات) مع مرشد مرخّص حسب اللائحة'],['سلامة بلغته','تحذيرات البرك والدراجات ورقم 9999 تظهر للزائر بلغته في مكانها'],['QR + الموقع','الحكاية لا تُفتح كاملة إلا عند الوصول فعلًا، فلا غش في النجوم والمكافآت']]},
  {t:'لماذا بدية ووادي بني خالد؟',c:[['394 ألف نزيل','في فنادق شمال الشرقية في 2025، مقابل 125 ألفًا في 2021'],['197 ألف ليلة فقط','نصف ليلة لكل نزيل، مقابل 0.8 في الداخلية، وهنا الفرصة'],['267 ألف أوروبي','نزلوا في فنادق المحافظة في 2025، ثلثا النزلاء'],,['103 منشآت','سياحية وإيوائية في المحافظة اليوم']],src:'المركز الوطني للإحصاء والمعلومات، نشرة إحصاءات السياحة 2025، الجدولان 6 و7 · وزارة التراث والسياحة'}];
+MORE.push({t:'نموذج الإيراد والاستدامة',c:[['مجاني للبداية','كل راوٍ يظهر مجانًا، وأول 3 أشهر كل المزايا بلا مقابل'],['باقة «مميز» باشتراك','بعدها يظهر المشترك أولًا في مخطط رحلة الزائر، بشارة «مميز» واضحة للزائر'],['الدفع داخل المنصة','الحجز والاشتراك مباشرة عبر بوابة دفع محلية (المرحلة القادمة)'],['تقارير بصيرة','تقارير الفرص للمستثمرين والجهات مصدر دخل إضافي']]});
 let MOREON=false;
 function moreOpen(){MOREON=true;$('#more').classList.add('on');$('#mdet').classList.remove('on');$('#mgrid').style.display=''}
 function moreClose(){MOREON=false;$('#more').classList.remove('on')}
@@ -598,7 +628,7 @@ function pvState(st){S0=st;
  const send=(f,c,s)=>{try{f.contentWindow.postMessage({ams:'set',cur:c,step:s},'*')}catch{}};
  send($('#pc'),st.cur,st.step);let nc=st.cur,ns=st.step+1;if(ns>steps(nc)){nc=Math.min(N-1,nc+1);ns=0}send($('#pn'),nc,ns);
  $('#pcn').textContent=`${st.cur+1}/${N}`;
- const SN={s0:'البداية',s1:'سوميش',s2:'الرحلة الأولى',s3r:'الشعار',s4j:'الرحلة الثانية',s3:'جرّبه الآن',s5:'بصيرة',s6:'الختام'},nst=steps(st.cur);
+ const SN={s0:'البداية',s1:'سوميش',s2:'الرحلة الأولى',sx:'حجم المشكلة',s3r:'الشعار',s4j:'الرحلة الثانية',s3:'جرّبه الآن',s5:'بصيرة',s6:'الختام'},nst=steps(st.cur);
  const fmt=t=>t.replace(/\s*\[([^\]]*)\]\s*|\s*\(([^)]*)\)\s*/g,(m,a,b)=>`<span class="dir">${(a||b).replace(/\s*←\s*/g,'<br>← ').replace(/:\s*(?=افتح)/,':<br>')}</span>`);
  $('#nw').innerHTML=`<div class="tt"><b>${st.cur+1}/${N} · ${SN[SL[st.cur]?.id]||''}</b>${nst?`<span class="dts">${Array.from({length:nst+1},(_,i)=>`<i class="${i===st.step?'now':i<st.step?'on':''}"></i>`).join('')}</span>`:''}</div>`+NOTES[st.cur].map(p=>`<p class="${p.k===st.step?'hl':p.k<st.step?'past':''}">${fmt(p.t)}</p>`).join('');
  const hl=$('#nw .hl');if(hl){const w=$('#nw');w.scrollTop=hl.offsetTop-w.offsetTop-60}

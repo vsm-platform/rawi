@@ -54,8 +54,13 @@ textarea{min-height:90px}
      <div class="w"><label>وصف قصير للزائر</label><input name="desc" required placeholder="عين ماء قديمة يجتمع عندها أهل القرية صباحًا"></div>
      <div class="w"><label>نص الحكاية بالعربية (اختياري الآن): سطر لكل جملة، ويمكن أن يبدأ بوقته مثل 0:22. سؤال المحاور: اكتب قبله «س:» فيظهر باهتًا</label><textarea name="ar"></textarea><button type="button" class="chip" data-tr style="margin-top:6px">ترجم بـ Claude</button></div>
      <div><label>التجربة (اختياري)</label><input name="et"></div><div><label>المدة</label><input name="ed" placeholder="ساعة"></div>
-     <div><label>السعر (ر.ع)</label><input name="ep" type="number" step="0.5"></div><div><label>نوع التجربة</label><select name="ec"><option value="her">تراث وطعام</option><option value="adv">مغامرة</option><option value="night">ليالي الرمال</option></select></div>
-     <div class="w" style="display:flex;gap:8px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="side" style="width:20px;height:20px"> خارج خطة اليوم (يظهر في الخريطة والرئيسية فقط)</label></div>
+     <div><label>السعر (ر.ع)</label><input name="ep" type="number" step="0.5"></div><div><label>السعر لكل</label><select name="eu"><option value="p">شخص</option><option value="g">مجموعة / عائلة</option></select></div>
+     <div><label>نوع التجربة</label><select name="ec"><option value="her">تراث وطعام</option><option value="adv">مغامرة</option><option value="night">ليالي الرمال</option></select></div>
+     <div><label>الباقة</label><select name="tier"><option value="free">مجانية · ظهور عادي</option><option value="feat">مميز · اشتراك (يظهر أولًا)</option></select></div>
+     <div class="w" style="display:grid;gap:8px">
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="need4" style="width:20px;height:20px"> يتطلب سيارة دفع رباعي للوصول</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="hard" style="width:20px;height:20px"> مشي طويل أو جهد: غير مناسب للأطفال الصغار وكبار السن</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="side" style="width:20px;height:20px"> خارج خطة اليوم (يظهر في الخريطة والرئيسية فقط)</label></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="submit" id="sitesave">حفظ الموقع</button><button type="button" id="sitenew">جديد</button><span class="small mut" id="sitem"></span></div>
    </form>
@@ -123,14 +128,14 @@ function drawStories(){
  const pub=ST.filter(s=>!s.draft);$('#sn').textContent=pub.length+' حكاية';
  {const old=ST.filter(s=>/^s\d+$/.test(s.id));$('#seedbox').innerHTML=old.length?`<button class="btn2" id="delold" style="background:#FFE9E1;color:#A8461F">حذف الحكايات النموذجية القديمة (${old.length}) وإبقاء حكاياتك فقط</button><p class="small mut">يُحذف: ${old.map(s=>esc(s.title?.ar||s.site)).join('، ')}</p>`:(pub.length?'':`<p class="mut">لا توجد حكايات بعد. أضف موقعًا من نموذج «إضافة موقع للزوار».</p>`)}
  $('#stbl').innerHTML=pub.map(s=>`<tr><td data-l="الحكاية"><b>${esc(s.title?.ar)}</b>${s.hidden?' <span class="tg t-s">مخفية</span>':''}</td><td data-l="الراوي">${esc(s.teller)}</td><td data-l="المكان">${esc(s.site)} · ${WIL[s.w]?.ar||''}</td><td data-l="الصوت">${s.audio?'🎙 حقيقي':s.place?'⏳ موقع بلا حكاية':'—'}</td>
-  <td><div class="acts"><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">رفع صوت<input type="file" accept="audio/*" data-aud="${s.id}" hidden></label><button data-edit="${s.id}">تعديل</button><button data-hide="${s.id}">${s.hidden?'إظهار':'إخفاء'}</button><button data-del="${s.id}">حذف</button></div></td></tr>`).join('');
+  <td><div class="acts"><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">رفع صوت<input type="file" accept="audio/*" data-aud="${s.id}" hidden></label><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer;font-size:13px;min-height:36px">${s.photo?'✓ صورة':'رفع صورة'}<input type="file" accept="image/*" data-img="${s.id}" hidden></label><button data-edit="${s.id}">تعديل</button><button data-hide="${s.id}">${s.hidden?'إظهار':'إخفاء'}</button><button data-del="${s.id}">حذف</button></div></td></tr>`).join('');
 }
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='sitenew'){const f=$('#sitef');f.reset();f.sid.value='';$('#sith').firstChild.textContent='إضافة موقع للزوار ';$('#sitem').textContent='';return}
  if(t.dataset.edit){const s=ST.find(x=>x.id===t.dataset.edit);if(!s)return;const f=$('#sitef');f.reset();
   f.sid.value=s.id;f.ttr.value='';f.site.value=s.site||'';f.w.value=s.w||'wbk';f.title.value=s.title?.ar||'';f.teller.value=s.teller||'';f.kind.value=s.kind||'wadi';f.ph.value=s.ph||'morning';f.time.value=s.time||'';f.r.value=s.r||300;f.lat.value=s.lat??'';f.lng.value=s.lng??'';f.desc.value=s.desc||'';
   f.ar.value=(s.lines||[]).map(l=>(l.t!=null?`${Math.floor(l.t/60)}:${String(l.t%60).padStart(2,'0')} `:'')+l.ar).join('\n');f.more.value=JSON.stringify((s.lines||[]).map(({ar,t,...o})=>o));
-  f.et.value=s.exp?.t||'';f.ed.value=s.exp?.d||'';f.ep.value=s.exp?.p||'';f.ec.value=s.exp?.c||'her';f.side.checked=!!s.side;
+  f.et.value=s.exp?.t||'';f.ed.value=s.exp?.d||'';f.ep.value=s.exp?.p||'';f.ec.value=s.exp?.c||'her';f.eu.value=s.exp?.u||'p';f.tier.value=s.tier||'free';f.need4.checked=!!s.need4;f.hard.checked=!!s.hard;f.side.checked=!!s.side;
   $('#sith').firstChild.textContent='تعديل: '+(s.title?.ar||s.site)+' ';f.scrollIntoView({behavior:'smooth'});return}
  if(t.id==='delold'){const old=ST.filter(s=>/^s\d+$/.test(s.id));if(!confirm('سيُحذف '+old.length+' من الحكايات النموذجية القديمة نهائيًا، وتبقى حكاياتك. متابعة؟'))return;t.disabled=true;t.textContent='يحذف…';
   for(const s of old){await store.del('stories',s.id)}t.textContent='✓ حُذفت';return}
@@ -150,7 +155,10 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.id==='wipe'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='تأكيد المسح؟';t.style.background='#FFDCD0';return}
   for(const c of ['events','radar','codes','crowd']){for(const d of await store.list(c))await store.del(c,d.id)}$('#wm').textContent='✓ مُسحت بيانات التجربة.';t.textContent='مسح بيانات التجربة';delete t.dataset.sure;t.style.background=''}
 });
-document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.aud&&i.files[0]){const f=i.files[0],id=i.dataset.aud;i.closest('label').firstChild.textContent='يرفع…';
+document.addEventListener('change',async e=>{const i=e.target;if(i.dataset.img&&i.files[0]){const f=i.files[0],id=i.dataset.img;i.closest('label').firstChild.textContent='يضغط ويرفع…';
+  try{const bm=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+   const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));const url=await store.upload(`photos/${id}-${Date.now()}.jpg`,blob);await store.set('stories',id,{photo:url})}catch(err){alert('تعذّر رفع الصورة: '+(err.message||err))}return}
+ if(i.dataset.aud&&i.files[0]){const f=i.files[0],id=i.dataset.aud;i.closest('label').firstChild.textContent='يرفع…';
  try{const url=await store.upload(`stories/${id}-${Date.now()}.${(f.name.split('.').pop()||'mp3')}`,f);await store.set('stories',id,{audio:url})}catch(err){alert('تعذّر الرفع: '+err.message)}}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(f.getAttribute('id')==='sitef'){const old=ST.find(x=>x.id===f.sid.value)||null,id=old?.id||('p'+Date.now().toString(36));
@@ -159,7 +167,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   const cols=['#1FA8A6','#E07A55','#E3A55B','#7A3F78','#3B9A5B','#B8752F'],tel=f.teller.value.trim();
   const d={site:f.site.value.trim(),w:f.w.value,kind:f.kind.value,ph:f.ph.value,time:f.time.value.trim()||'—',r:+f.r.value||300,lat:+f.lat.value,lng:+f.lng.value,desc:f.desc.value.trim(),
    title:(()=>{let tt={};try{tt=JSON.parse(f.ttr.value||'{}')}catch{}return {...(old?.title||{}),...tt,ar:f.title.value.trim()||f.site.value.trim()}})(),teller:tel,ini:(tel||f.site.value.trim())[0]||'ر',tcol:old?.tcol||cols[Math.floor(Math.random()*cols.length)],village:WIL[f.w.value]?.ar||'',min:old?.min||'—',
-   lines,exp:f.et.value.trim()?{t:f.et.value.trim(),d:f.ed.value.trim(),p:+f.ep.value||0,c:f.ec.value}:null,adv:f.ec.value==='adv'&&f.et.value.trim()?1:0,side:f.side.checked?1:0,
+   lines,exp:f.et.value.trim()?{t:f.et.value.trim(),d:f.ed.value.trim(),p:+f.ep.value||0,c:f.ec.value,u:f.eu.value}:null,adv:f.ec.value==='adv'&&f.et.value.trim()?1:0,side:f.side.checked?1:0,tier:f.tier.value,need4:f.need4.checked?1:0,hard:f.hard.checked?1:0,
    place:old?(old.place||0):1,audio:old?.audio||'',wa:old?.wa||'',listens:old?.listens||0,books:old?.books||0,order:old?.order??ST.length};
   if(!isFinite(d.lat)||!isFinite(d.lng)||!d.lat){$('#sitem').textContent='أدخل الإحداثيات بشكل صحيح';return}
   await store.set('stories',id,d,false);$('#sitem').textContent=' ✓ حُفظ «'+d.site+'»';f.sid.value=id;return}

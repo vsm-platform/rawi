@@ -32,6 +32,7 @@ body{background:#0E1024}
 .jh h2{font-size:28px}
 .card{position:relative;margin:0 16px 14px;border-radius:24px;overflow:hidden;display:block;width:calc(100% - 32px);padding:0;text-align:start;background:#000;color:#fff;height:190px}
 .card svg{position:absolute;inset:0;width:100%;height:100%}
+.phx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.phx.ok{opacity:1}
 .card .ov{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,10,30,.8))}
 .card .ct{position:absolute;inset-inline:16px;bottom:14px;display:grid;gap:4px}
 .card .tm{position:absolute;top:12px;inset-inline-start:14px;font:600 12px Outfit;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:999px}
@@ -72,6 +73,17 @@ body{background:#0E1024}
 .m .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .m .src a{font-size:11.5px;color:#5B4C9A;background:#fff;border:1px solid #DCD5F0;border-radius:999px;padding:3px 9px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .m .srch{font-size:12px;opacity:.7;margin-inline-start:6px}
+.pf{margin-top:12px;background:#fff;border:1px solid #EDE3D4;border-radius:18px;padding:12px;display:grid;gap:10px}
+.pf .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pf .ct2{display:flex;align-items:center;gap:6px;background:#F7EFE2;border-radius:999px;padding:3px 4px 3px 10px;font-size:13px}
+.pf .ct2 button{width:30px;height:30px;min-height:30px;border-radius:50%;border:0;background:#fff;font-size:17px;line-height:1;padding:0;color:#1F2347}
+.pf .ct2 b{min-width:14px;text-align:center}
+.pf .lbl{font-size:12px;color:#7A7690;font-weight:600}
+.cost{margin-top:10px;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#E3F5F3,#FDF0DE);border-radius:16px;padding:10px 14px;font-size:13px;color:#1F2347}
+.cost b{font:800 22px Outfit,Alexandria}
+.wn{display:inline-block;margin-top:4px;background:rgba(255,255,255,.92);color:#A8461F;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600}
+.ft{align-self:flex-start;width:max-content;background:linear-gradient(90deg,#F0B66A,#E07A55);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;z-index:2}
+.card.dim{opacity:.78}
 .mlinks{justify-self:end;display:flex;flex-wrap:wrap;gap:6px;max-width:85%;margin-top:-2px}
 .mlinks button{min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;background:#E3F5F3;color:#16706E;border:1px solid #BFE6E2}
 .m.r.miss{background:#FFF3E0}
@@ -166,6 +178,24 @@ body{background:#0E1024}
 .dots{display:inline-flex;gap:5px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:#1FA8A6;animation:dot 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s;background:#E3A55B}.dots i:nth-child(3){animation-delay:.3s;background:#E07A55}@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
 .okstar{font-size:66px;text-align:center;color:var(--sand)}
 #reader{border-radius:18px;overflow:hidden}
+
+/* الكمبيوتر والشاشات الكبيرة: يتمدد الموقع تلقائيًا */
+@media (min-width:900px){
+ .app{max-width:1180px;box-shadow:0 0 80px rgba(0,0,0,.35)}
+ .tabs{max-width:560px;bottom:14px;border-radius:22px;border:1px solid #EDE3D4;box-shadow:0 12px 40px -12px rgba(31,35,71,.35)}
+ .scr{padding-bottom:110px}
+ .jh,.scr>.pf{padding-inline:28px}
+ .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;padding:0 28px}
+ .cards .card{margin:0;width:auto;height:230px!important}
+ .rc{width:300px;max-width:300px;height:200px}
+ .pl{max-width:760px;margin:0 auto;min-height:100dvh}
+ .pl .scene{height:52vh}
+ .xc{max-width:none}
+ .scr>div[style*="padding:0 16px"]{padding:0 28px!important}
+ #exps,.xcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .dock{max-width:860px;margin:0 auto}
+ .msgs{max-width:860px;margin:0 auto}
+}
 </style>
 </head>
 <body>
@@ -207,7 +237,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store=await getStore();
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('rawi:me:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rawi:me:'+k,JSON.stringify(v))}catch{}}};
 let STORIES=SEED_STORIES, SET={anywhere:true,thr:50,fund:20}, CROWD=null;
-const S={lang:QP.get('lang')||ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),sub:ls.get('sub',null),time:'night',tab:QP.get('tab')||'home',mapW:null,sid:QP.get('sid'),cat:'all',cur:0,
+const S={lang:QP.get('lang')||ls.get('lang',null)||(['ar','en','hi','ur','ml'].find(l=>(navigator.language||'').startsWith(l))||'ar'),sub:ls.get('sub',null),pf:Object.assign({ad:2,kd:0,el:0,car:'s'},ls.get('pf',{})),time:'night',tab:QP.get('tab')||'home',mapW:null,sid:QP.get('sid'),cat:'all',cur:0,
  unlocked:ls.get('unlocked',{}),booked:ls.get('booked',{}),code:ls.get('code',null),chat:[],playing:false,prog:0,line:0,timer:null,speaking:false,typing:false};
 if(EMBED){if(S.sid){S.unlocked={...S.unlocked,[S.sid]:1};S.prog=+(QP.get('prog')||0);S.line=+(QP.get('line')||0)}
  if(QP.get('chat')==='demo')S.chat=[{u:1,t:'क्या अभी वादी में भीड़ है?'},{t:'अभी भीड़ मध्यम है, पार्किंग के पास थोड़ा इंतज़ार हो सकता है। सुबह 9 बजे से पहले या शाम 4 बजे के बाद आना बेहतर है।'},{u:1,t:'Is there a family camp near the pools?'},{t:'There is no confirmed family camp near the pools yet — your request has been recorded for the governorate and local hosts.',miss:1}];
@@ -217,6 +247,9 @@ const stars=()=>Object.keys(S.unlocked).length;
 const L=k=>UI[k][S.lang]||UI[k].en||UI[k].ar;
 const tr=o=>o?.[S.lang]||(S.lang==='ar'?o?.ar:o?.en)||o?.ar||'';
 const soon=s=>s.place&&!s.audio;
+// صورة حقيقية للمكان إن رُفعت من لوحة التحكم، وإلا الرسم
+const pic=x=>scene(x.kind,x.ph)+(x.photo?`<img class="phx" data-ph="${esc(x.photo)}" alt="" loading="lazy">`:'');
+new MutationObserver(()=>document.querySelectorAll('img.phx[data-ph]:not([data-go])').forEach(im=>{im.dataset.go=1;audioSrc(im.dataset.ph).then(src=>{if(src){im.onload=()=>im.classList.add('ok');im.src=src}})})).observe(document.documentElement,{childList:true,subtree:true});
 // تنظيف الأسماء المدخلة: «Bidiyah Domes - بدية دومز» ← «بدية دومز»، وحذف اسم الولاية المكرر
 const HASAR=/[\u0600-\u06FF]/,WNAMES=new Set(Object.values(WIL).map(v=>v.ar.replace(/ى/g,'ي')));
 function nm(v){const s=String(v||'').trim();if(!s)return '';const parts=s.split(/\s*[|_–—·]\s*|\s+-\s*|\s*-\s+/).map(x=>x.trim()).filter(Boolean);if(parts.length<2)return s;
@@ -229,7 +262,11 @@ function meta(x){const t=nm(x.teller),site=nm(x.site),ti=tt(x.title);const place
 // سطر سؤال المحاور: يبدأ بـ «س:» أو يحوي «(؟)»
 const isQ=l=>/^\s*(س\s*[:：]|Q\s*:)/.test(l?.ar||'')||/\(\s*[؟?]\s*\)/.test(l?.ar||'');
 const clQ=t=>String(t||'').replace(/^\s*(س\s*[:：]|Q\s*:)\s*/,'').replace(/\s*\(\s*[؟?]\s*\)\s*/g,' ').trim();
-const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&!s.side&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||tnum(s)<13)).sort((a,b)=>tnum(a)-tnum(b)||FOCUS.indexOf(a.w)-FOCUS.indexOf(b.w)||(soon(a)?1:0)-(soon(b)?1:0)||(a.order??0)-(b.order??0));
+// ملاءمة المكان لمعطيات الزائر: السيارة والأطفال وكبار السن
+function warn(s){const w=[];if(s.need4&&S.pf.car!=='4')w.push(T('🚙 يحتاج دفع رباعي · اسأل صاحب التجربة عن النقل','🚙 Needs a 4x4 · ask the host about pickup'));if(s.hard&&(S.pf.kd>0||S.pf.el>0))w.push(T('⚠️ مشي صعب للأطفال وكبار السن','⚠️ Hard walk for kids and elderly'));return w}
+const people=()=>Math.max(1,(+S.pf.ad||0)+(+S.pf.kd||0)+(+S.pf.el||0));
+const costOf=s=>s.exp?.p?(s.exp.u==='g'?+s.exp.p:+s.exp.p*people()):0;
+const plan=()=>STORIES.filter(s=>!s.extra&&!s.hidden&&!s.side&&(S.time==='night'||s.ph!=='night')&&(S.time!=='hours'||tnum(s)<13)).sort((a,b)=>(warn(a).length?1:0)-(warn(b).length?1:0)||(b.tier==='feat'?1:0)-(a.tier==='feat'?1:0)||tnum(a)-tnum(b)||FOCUS.indexOf(a.w)-FOCUS.indexOf(b.w)||(soon(a)?1:0)-(soon(b)?1:0)||(a.order??0)-(b.order??0));
 const tnum=s=>{const m=String(s.time||'').match(/(\d+):(\d+)/);return m?+m[1]+m[2]/60:99};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 const isAr=()=>S.lang==='ar'||S.lang==='ur';
@@ -279,7 +316,7 @@ function render(){
   </div>
   <button class="advb" data-tab="exp" data-cat="adv"><span><b>${T('مغامرات مع أهل المكان','Adventures with locals')}</b><span class="small">${T('دراجات الرمال في المنترب · المشي إلى كهف مقل','Dune bikes in Al Mintirib · Hike to Muqal cave')}</span></span><span class="go">←</span></button>
   <div class="sec"><h3>${T('حكايات تنتظرك','Stories waiting for you')}</h3><button data-tab="jour">${T('الكل','All')}</button></div>
-  <div class="rail">${all.map(x=>`<button class="rc" data-sid="${x.id}">${scene(x.kind,x.ph)}<span class="ov"></span><span class="lk">${soon(x)?'🎙 '+T('حكاية قادمة','Story soon'):(S.unlocked[x.id]?'✦':'🔒')+' '+esc(x.time)}</span><span class="ct"><b style="font-size:17px">${esc(tt(x.title))}</b><span style="font-size:12px;opacity:.85">${esc(meta(x))}</span></span></button>`).join('')}</div>
+  <div class="rail">${all.map(x=>`<button class="rc" data-sid="${x.id}">${pic(x)}<span class="ov"></span><span class="lk">${soon(x)?'🎙 '+T('حكاية قادمة','Story soon'):(S.unlocked[x.id]?'✦':'🔒')+' '+esc(x.time)}</span><span class="ct"><b style="font-size:17px">${esc(tt(x.title))}</b><span style="font-size:12px;opacity:.85">${esc(meta(x))}</span></span></button>`).join('')}</div>
   <div class="sec"><h3>${T('الوادي الآن','The wadi now')}</h3><span class="small mut">${CROWD?ago(CROWD.ts):''}</span></div>
   <div class="now"><span class="dot" style="background:${CL().c}"></span><div style="flex:1"><b>${CL().t}</b><div class="small mut">${T('برك وادي بني خالد','Wadi Bani Khalid pools')} · ${CL().d}</div></div></div>
   <div class="sec"><h3>${T('وجهتان، حكايات كثيرة','Two destinations, many stories')}</h3></div>
@@ -287,20 +324,24 @@ function render(){
   <p class="note" style="text-align:center;margin:22px 0 4px">${T('لا تسجيل ولا بيانات شخصية','No sign-up, no personal data')} · ${T('حكايات حقيقية بأصوات أهلها','Real stories, local voices')}</p></div>`;
  }else if(S.tab==='jour'){
   scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><h2>${L('jt')}</h2><span style="opacity:.6;font-size:13px">${pl.length} · ${[...new Set(pl.map(s=>WIL[s.w]?.ar))].join(' ← ')}</span>
-  <div class="chips" style="margin-top:12px">${[['hours',T('ساعات','Hours')],['day',T('يوم كامل','Full day')],['night',T('يوم + ليلة في الرمال','Day + desert night')]].map(([k,l])=>`<button class="chip ${S.time===k?'on':''}" data-time="${k}">${l}</button>`).join('')}</div></div>
-  ${pl.map((s,i)=>`<button class="card" data-open="${i}" style="height:${i===0?220:180}px">${scene(s.kind,s.ph)}<span class="ov"></span>${s.time&&s.time!=='—'?`<span class="tm">${esc(s.time)}</span>`:''}<span class="lk">${soon(s)?'🎙 '+T('حكاية قادمة','Story soon'):S.unlocked[s.id]?'✦':'🔒 '+L('lock')}</span><span class="ct"><span class="who"><span class="av" style="background:${s.tcol}">${esc(ini(s))}</span>${esc(meta(s))}</span><b style="font-size:20px">${esc(tt(s.title))}</b><span style="font-size:13px;opacity:.85">${[soon(s)?'':s.min,s.exp?.p?`${s.exp.t} · ${s.exp.p} ر.ع`:''].filter(x=>x&&String(x).trim()&&x!=='—').map(esc).join(' · ')||esc(WIL[s.w]?.ar||'')}</span></span></button>`).join('')}`;
+  <div class="chips" style="margin-top:12px">${[['hours',T('ساعات','Hours')],['day',T('يوم كامل','Full day')],['night',T('يوم + ليلة في الرمال','Day + desert night')]].map(([k,l])=>`<button class="chip ${S.time===k?'on':''}" data-time="${k}">${l}</button>`).join('')}</div>
+  <div class="pf"><div class="lbl">${T('رحلتك تُبنى حسب من معك وسيارتك','Your trip adapts to your group and car')}</div>
+   <div class="r">${[['ad','👨',T('بالغون','Adults'),1],['kd','🧒',T('أطفال','Kids'),0],['el','👵',T('كبار سن','Elderly'),0]].map(([k,ic,l,mn])=>`<span class="ct2">${ic} ${l} <button data-pf="${k}" data-d="-1" data-mn="${mn}" aria-label="-">−</button><b>${S.pf[k]}</b><button data-pf="${k}" data-d="1" data-mn="${mn}" aria-label="+">+</button></span>`).join('')}</div>
+   <div class="r"><span class="lbl">${T('السيارة','Car')}</span>${[['s','🚗 '+T('صالون','Sedan')],['4','🚙 '+T('دفع رباعي','4x4')]].map(([k,l])=>`<button class="chip ${S.pf.car===k?'on':''}" data-car="${k}" style="min-height:34px">${l}</button>`).join('')}</div></div>
+  ${(()=>{const xs=pl.filter(s=>s.exp?.p),tot=xs.reduce((a,s)=>a+costOf(s),0);return xs.length?`<div class="cost">💰 <span>${T('التكلفة التقديرية لـ','Estimated cost for ')}${people()} ${T('أشخاص','people')} · ${xs.length} ${T('تجارب','experiences')}</span><b style="margin-inline-start:auto">${Math.round(tot*10)/10} ${T('ر.ع','OMR')}</b></div>`:''})()}</div>
+  <div class="cards">${pl.map((s,i)=>`<button class="card ${warn(s).length?'dim':''}" data-open="${i}" style="height:${i===0?220:180}px">${pic(s)}<span class="ov"></span>${s.time&&s.time!=='—'?`<span class="tm">${esc(s.time)}</span>`:''}<span class="lk">${soon(s)?'🎙 '+T('حكاية قادمة','Story soon'):S.unlocked[s.id]?'✦':'🔒 '+L('lock')}</span><span class="ct">${s.tier==='feat'?`<span class="ft">⭐ ${T('مميز','Featured')}</span>`:''}<span class="who"><span class="av" style="background:${s.tcol}">${esc(ini(s))}</span>${esc(meta(s))}</span><b style="font-size:20px">${esc(tt(s.title))}</b><span style="font-size:13px;opacity:.85">${[soon(s)?'':s.min,s.exp?.p?`${s.exp.t} · ${s.exp.p} ر.ع`:''].filter(x=>x&&String(x).trim()&&x!=='—').map(esc).join(' · ')||esc(WIL[s.w]?.ar||'')}${s.exp?.p?` <small>(${s.exp.u==='g'?T('للمجموعة','per group'):T('للشخص','pp')})</small>`:''}</span>${warn(s).map(w=>`<span class="wn">${esc(w)}</span>`).join(' ')}</span></button>`).join('')}</div>`;
  }else if(S.tab==='exp'){
   const CATS=[['all',T('الكل','All')],['adv',T('مغامرات','Adventure')],['her',T('تراث وطعام','Heritage & food')],['night',T('ليالي الرمال','Desert nights')]],xs=all.filter(x=>x.exp?.p&&(S.cat==='all'||(x.exp.c||'her')===S.cat));
   scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><button class="chip" data-tab="home" style="margin-bottom:8px">${T('→ الرئيسية','← Home')}</button><h2>${T('تجارب مع الأهالي','Experiences with locals')}</h2><span style="opacity:.6;font-size:13px">${T('احجز مباشرة مع صاحب الحكاية عبر واتساب','Book directly with the storyteller on WhatsApp')}</span>
   <div class="chips" style="margin-top:12px">${CATS.map(([k,l])=>`<button class="chip ${S.cat===k?'on':''}" data-cat="${k}">${l}</button>`).join('')}</div></div>
-  <div style="padding:0 16px">${xs.map(x=>`<div class="xc"><button class="th" data-sid="${x.id}" aria-label="${esc(tt(x.title))}">${scene(x.kind,x.ph)}</button><div class="bd"><b>${esc(x.exp.t)}</b><span class="small mut">${esc(meta(x))} · ${esc(x.exp.d)}</span><span class="small" style="opacity:.8">«${esc(tt(x.title))}»</span>${x.exp.c==='adv'?`<span class="tg" style="background:#FDE6DC;color:#A8461F;width:max-content">⚡ ${T('مغامرة','Adventure')}</span>`:''}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span class="pr">${x.exp.p} <small style="font-size:12px">ر.ع</small></span><button class="btn2" style="min-height:38px;border-radius:999px;font-size:13px" data-book="${x.id}">${S.booked[x.id]?'✓ ':'💬 '}${T('احجز','Book')}</button></div></div></div>`).join('')}</div>`;
+  <div style="padding:0 16px">${xs.map(x=>`<div class="xc"><button class="th" data-sid="${x.id}" aria-label="${esc(tt(x.title))}">${pic(x)}</button><div class="bd"><b>${esc(x.exp.t)}</b><span class="small mut">${esc(meta(x))} · ${esc(x.exp.d)}</span><span class="small" style="opacity:.8">«${esc(tt(x.title))}»</span>${x.exp.c==='adv'?`<span class="tg" style="background:#FDE6DC;color:#A8461F;width:max-content">⚡ ${T('مغامرة','Adventure')}</span>`:''}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span class="pr">${x.exp.p} <small style="font-size:12px">ر.ع</small></span><button class="btn2" style="min-height:38px;border-radius:999px;font-size:13px" data-book="${x.id}">${S.booked[x.id]?'✓ ':'💬 '}${T('احجز','Book')}</button></div></div></div>`).join('')}</div>`;
  }else if(S.tab==='map'){
   scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><button class="chip" data-tab="home" style="margin-bottom:8px">${T('→ الرئيسية','← Home')}</button><h2>${T('خريطة الحكايات','Story map')}</h2><span style="opacity:.6;font-size:13px">${T('بدية ووادي بني خالد · اضغط على راوٍ لتسمع حكايته','Bidiya and Wadi Bani Khalid · tap a storyteller')}</span></div>
   <div style="padding:0 16px">${mapSvg(all)}<div class="wchips" style="margin-top:12px">${FOCUS.map(k=>[k,WIL[k]]).map(([k,v])=>`<button class="chip ${S.mapW===k?'on':''}" data-wil="${k}">${v.ar} · ${all.filter(x=>x.w===k).length}</button>`).join('')}</div>
   ${S.mapW?`<div style="margin-top:12px">${all.filter(x=>x.w===S.mapW).map(x=>`<button class="now" style="width:100%;margin-bottom:8px;text-align:start" data-sid="${x.id}"><span class="av" style="background:${x.tcol}">${esc(ini(x))}</span><div style="flex:1"><b>${esc(tt(x.title))}</b><div class="small mut">${esc(meta(x))}</div></div><span>←</span></button>`).join('')||`<p class="note">${T('لا توجد حكايات منشورة في هذه الولاية بعد. هل تعرف راويًا منها؟','No stories here yet.')}</p>`}</div>`:''}</div>`;
  }else if(S.tab==='story'){
   if(!st){S.tab='jour';return render()}
-  if(soon(st)){const s=st;scr.innerHTML=`<div class="pl"><button class="back" data-tab="home">→ ${T('الرئيسية','Home')}</button><div class="scene">${scene(s.kind,s.ph)}</div><div class="ctrl">
+  if(soon(st)){const s=st;scr.innerHTML=`<div class="pl"><button class="back" data-tab="home">→ ${T('الرئيسية','Home')}</button><div class="scene">${pic(s)}</div><div class="ctrl">
    <div><b style="font-size:22px;display:block">${esc(nm(s.site))}</b><span style="opacity:.7">${esc(WIL[s.w]?.ar||'')}</span></div>
    <p style="margin:0;line-height:1.8;opacity:.9">${esc(s.desc||'')}</p>
    <div class="warn" style="background:rgba(255,255,255,.08)">🎙 ${T('حكاية هذا المكان بصوت أهله قادمة قريبًا. هل تعرف راويًا من هنا؟ أخبرنا.','The local story for this place is coming soon.')}</div>
@@ -309,7 +350,7 @@ function render(){
    <button class="ghost" data-tab="chat" style="border-radius:999px">✦ ${T('اسأل راوي عن هذا المكان','Ask Rawi about this place')}</button></div></div>`;return}
   ensureTr(st);
   const s=st,open=!!S.unlocked[s.id];
-  scr.innerHTML=`<div class="pl"><button class="back" data-tab="jour">→ ${L('t2')}</button><div class="scene">${scene(s.kind,s.ph)}</div><div class="ctrl">
+  scr.innerHTML=`<div class="pl"><button class="back" data-tab="jour">→ ${L('t2')}</button><div class="scene">${pic(s)}</div><div class="ctrl">
   <div class="who" style="font-size:14px"><span class="av" style="background:${s.tcol};width:44px;height:44px;font-size:18px">${esc(ini(s))}</span><div><b style="font-size:20px;display:block">${esc(tt(s.title))}</b><span style="opacity:.7">${esc(meta(s))}</span></div></div>
   ${s.bike?`<div class="warn">🪖 ${L('bikesafe')}</div>`:s.safe?`<div class="warn">⚠️ ${L('safety')}</div>`:''}
   ${s.w==='wbk'&&CROWD?`<div class="warn" style="background:${['#1F5A4E','#5A4A1F','#5A2238'][CROWD.level]}">${['🟢','🟡','🔴'][CROWD.level]} ${CL().t} · ${ago(CROWD.ts)}</div>`:''}
@@ -461,12 +502,14 @@ async function tryUnlock(id){
 /* ---------------- ask Rawi ---------------- */
 const VIS=()=>STORIES.filter(x=>!x.extra&&!x.hidden);
 function kb(){return {
- rules:'Recommend ONLY items listed in places. The app has nothing else.',
+ rules:'Recommend ONLY items listed in places. The app has nothing else. Respect visitor: if car is sedan, warn about places with needs_4x4; with kids or elderly, avoid hard_walk places.',
+ visitor:{adults:S.pf.ad,kids:S.pf.kd,elderly:S.pf.el,car:S.pf.car==='4'?'4x4':'sedan'},
  app_features:['Stories told by local people in their own voice, with subtitles in Arabic, English, Hindi, Urdu, Malayalam','Book an experience directly with the storyteller on WhatsApp (button inside the story)','Crowd level at the wadi pools','Safety tips; emergency 9999','Story map and directions to each place','My sky: collect stars at places for a reward from local people'],
  crowd_wadi_pools:CROWD?['quiet','moderate','car park full'][CROWD.level]:'unknown',safety:UI.safety.en,emergency:'9999',
  places:VIS().map(x=>({id:x.id,name:nm(x.site),wilayat:WIL[x.w]?.ar,title:x.title?.ar,storyteller:nm(x.teller)||null,best_time:x.time&&x.time!=='—'?x.time:null,
   voice_story:!soon(x),about:String(soon(x)?(x.desc||''):(x.lines||[]).map(l=>l.ar).join(' ')).slice(0,260),
-  experience:x.exp?.p?{name:x.exp.t,duration:x.exp.d,price_omr:x.exp.p}:null}))}}
+  needs_4x4:!!x.need4,hard_walk:!!x.hard,featured:x.tier==='feat',
+  experience:x.exp?.p?{name:x.exp.t,duration:x.exp.d,price_omr:x.exp.p,per:x.exp.u==='g'?'group':'person'}:null}))}}
 // روابط الأماكن المذكورة في رد راوي: من الوسيط (ids) أو بالبحث عن أسمائها في النص
 function linkIds(answer,ids){const v=VIS(),out=[];
  for(const id of (Array.isArray(ids)?ids:[]))if(v.some(x=>x.id===id)&&!out.includes(id))out.push(id);
@@ -525,6 +568,8 @@ document.addEventListener('click',e=>{
  if(t.dataset.lang){S.lang=t.dataset.lang;ls.set('lang',S.lang);closeM();return render()}
  if(t.dataset.subl){S.sub=t.dataset.subl;ls.set('sub',S.sub);closeM();const s=plan()[S.cur];if(s)ensureTr(s);return S.tab==='story'?updPlayer():render()}
  if(t.dataset.time){S.time=t.dataset.time;S.cur=0;return render()}
+ if(t.dataset.pf){const k=t.dataset.pf;S.pf[k]=Math.max(+t.dataset.mn,Math.min(12,(+S.pf[k]||0)+(+t.dataset.d)));ls.set('pf',S.pf);S.cur=0;return render()}
+ if(t.dataset.car){S.pf.car=t.dataset.car;ls.set('pf',S.pf);S.cur=0;return render()}
  if(t.dataset.cat){S.cat=t.dataset.cat;if(t.dataset.tab){S.tab=t.dataset.tab;window.scrollTo(0,0)}return render()}
  if(t.dataset.sid)return openSid(t.dataset.sid);
  if(t.dataset.wil){S.mapW=S.mapW===t.dataset.wil&&S.tab==='map'?null:t.dataset.wil;S.tab='map';return render()}
