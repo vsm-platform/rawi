@@ -106,8 +106,9 @@ body{background:#0E1024}
 .tile .art{position:absolute;inset:0;z-index:1}
 .tile .art svg{width:100%;height:100%;display:block}
 .t-big{height:178px;background:#E3F4F1}
-.t-big .fade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 30%,rgba(227,244,241,.92) 70%)}
-[dir=ltr] .t-big .fade{background:linear-gradient(270deg,transparent 30%,rgba(227,244,241,.92) 70%)}
+.t-big .fade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,16,40,0) 20%,rgba(14,16,40,.72) 72%)}
+.t-big h3,.t-big p{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.4)}.t-big .art{position:absolute;inset:0}.t-big .go{background:#fff;color:#1F2347}
+[dir=ltr] .t-big .fade{background:linear-gradient(270deg,rgba(14,16,40,0) 20%,rgba(14,16,40,.72) 72%)}
 .t-big .go{position:absolute;z-index:2;bottom:14px;inset-inline-start:16px;background:#1F2347;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .tiles3 .tile{height:132px;padding:12px;border-radius:22px}
@@ -200,7 +201,7 @@ body{background:#0E1024}
 </head>
 <body>
 <div id="splash" aria-hidden="true"><style>
-#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#2A2860 0%,#15163A 55%,#0E0F26 100%);transition:opacity .7s ease,visibility .7s}
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(21,22,58,.35),rgba(14,15,38,.82) 78%),url(ph-bid3.jpg) center/cover,#15163A;transition:opacity .7s ease,visibility .7s}
 #splash.out{opacity:0;visibility:hidden}
 #splash .lk{display:flex;align-items:center;gap:18px;direction:rtl;transform:translateY(-4vh)}
 #splash svg{width:150px;height:78px;overflow:visible}
@@ -248,7 +249,10 @@ const L=k=>UI[k][S.lang]||UI[k].en||UI[k].ar;
 const tr=o=>o?.[S.lang]||(S.lang==='ar'?o?.ar:o?.en)||o?.ar||'';
 const soon=s=>s.place&&!s.audio;
 // صورة حقيقية للمكان إن رُفعت من لوحة التحكم، وإلا الرسم
-const pic=x=>scene(x.kind,x.ph)+(x.photo?`<img class="phx" data-ph="${esc(x.photo)}" alt="" loading="lazy">`:'');
+// صور حقيقية افتراضية من الولايتين، إلى أن تُرفع صورة خاصة بكل موقع
+const PH={wbk:['ph-wbk1.jpg','ph-wbk2.jpg','ph-wbk3.jpg'],bid:['ph-bid1.jpg','ph-bid2.jpg','ph-bid3.jpg']};
+function defPh(x){if(x.ph==='night'||/camp|night|مخيم|مبيت/.test((x.kind||'')+(x.exp?.t||'')))return 'ph-bid3.jpg';const L=PH[x.w]||PH.wbk;let n=0;for(const c of String(x.id||''))n=(n*31+c.charCodeAt(0))>>>0;return L[n%L.length]}
+const pic=x=>scene(x.kind,x.ph)+`<img class="phx" data-ph="${esc(x.photo||defPh(x))}" alt="" loading="lazy">`;
 new MutationObserver(()=>document.querySelectorAll('img.phx[data-ph]:not([data-go])').forEach(im=>{im.dataset.go=1;audioSrc(im.dataset.ph).then(src=>{if(src){im.onload=()=>im.classList.add('ok');im.src=src}})})).observe(document.documentElement,{childList:true,subtree:true});
 // تنظيف الأسماء المدخلة: «Bidiyah Domes - بدية دومز» ← «بدية دومز»، وحذف اسم الولاية المكرر
 const HASAR=/[\u0600-\u06FF]/,WNAMES=new Set(Object.values(WIL).map(v=>v.ar.replace(/ى/g,'ي')));
@@ -301,7 +305,7 @@ function render(){
  if(S.tab==='home'){
   const nx=all.find(x=>!S.unlocked[x.id])||all[0];
   scr.innerHTML=`${top()}<div class="home">
-  <button class="tile t-big" data-tab="jour"><span class="art">${scene('wadi','morning')}</span><span class="fade"></span><h3>${T('حكايات الأهالي','Stories of the locals')}</h3><p>${L('hello')}</p><span class="go">${L('go')} ←</span></button>
+  <button class="tile t-big" data-tab="jour"><span class="art">${scene('wadi','morning')}<img class="phx" data-ph="ph-wbk1.jpg" alt=""></span><span class="fade"></span><h3>${T('حكايات الأهالي','Stories of the locals')}</h3><p>${L('hello')}</p><span class="go">${L('go')} ←</span></button>
   <div class="tiles3">
    <button class="tile t-exp" data-tab="exp"><h3>${T('تجارب مع الأهالي','Experiences with locals')}</h3><span class="ic"><svg viewBox="0 0 80 80"><circle cx="48" cy="50" r="30" fill="#E3A55B" opacity=".35"/><path d="M28 58h40M34 58c0-10 6-18 14-18s14 8 14 18" stroke="#B8752F" stroke-width="4" fill="#F4C98E" stroke-linecap="round"/><path d="M48 30v-6M42 32l-3-5M54 32l3-5" stroke="#E07A55" stroke-width="3" stroke-linecap="round"/></svg></span></button>
    <button class="tile t-ask" data-tab="chat"><h3>${T('اسأل راوي','Ask Rawi')}</h3><span class="ic" style="width:46px;height:46px;bottom:10px;inset-inline-end:10px">${starSvg('#F0B66A')}</span></button>
@@ -320,7 +324,7 @@ function render(){
   <div class="sec"><h3>${T('الوادي الآن','The wadi now')}</h3><span class="small mut">${CROWD?ago(CROWD.ts):''}</span></div>
   <div class="now"><span class="dot" style="background:${CL().c}"></span><div style="flex:1"><b>${CL().t}</b><div class="small mut">${T('برك وادي بني خالد','Wadi Bani Khalid pools')} · ${CL().d}</div></div></div>
   <div class="sec"><h3>${T('وجهتان، حكايات كثيرة','Two destinations, many stories')}</h3></div>
-  <div class="dest">${FOCUS.map(k=>{const xs=all.filter(x=>x.w===k);return `<button class="dst" data-wil="${k}"><span class="art">${scene(k==='wbk'?'wadi':'dunes',k==='wbk'?'morning':'sunset')}</span><span class="ov"></span><span class="ct"><b>${WIL[k].ar}</b><span>${k==='wbk'?T('أودية وأفلاج وكهوف','Wadis, falaj and caves'):T('رمال ونجوم ومغامرات','Sands, stars and adventure')}</span><span class="small">${xs.length} ${T('حكايات','stories')} · ${xs.filter(x=>x.exp?.p).length} ${T('تجارب','experiences')}</span></span></button>`}).join('')}</div>
+  <div class="dest">${FOCUS.map(k=>{const xs=all.filter(x=>x.w===k);return `<button class="dst" data-wil="${k}"><span class="art">${scene(k==='wbk'?'wadi':'dunes',k==='wbk'?'morning':'sunset')}<img class="phx" data-ph="${k==='wbk'?'ph-wbk2.jpg':'ph-bid1.jpg'}" alt=""></span><span class="ov"></span><span class="ct"><b>${WIL[k].ar}</b><span>${k==='wbk'?T('أودية وأفلاج وكهوف','Wadis, falaj and caves'):T('رمال ونجوم ومغامرات','Sands, stars and adventure')}</span><span class="small">${xs.length} ${T('حكايات','stories')} · ${xs.filter(x=>x.exp?.p).length} ${T('تجارب','experiences')}</span></span></button>`}).join('')}</div>
   <p class="note" style="text-align:center;margin:22px 0 4px">${T('لا تسجيل ولا بيانات شخصية','No sign-up, no personal data')} · ${T('حكايات حقيقية بأصوات أهلها','Real stories, local voices')}</p></div>`;
  }else if(S.tab==='jour'){
   scr.innerHTML=`${top()}<div class="jh" style="padding-top:4px"><h2>${L('jt')}</h2><span style="opacity:.6;font-size:13px">${pl.length} · ${[...new Set(pl.map(s=>WIL[s.w]?.ar))].join(' ← ')}</span>
